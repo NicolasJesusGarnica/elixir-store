@@ -75,29 +75,63 @@ app.get('/sitemap.xml', (_req, res) => {
 });
 
 /**
- * Endpoint de sincronización en desarrollo local:
- * Permite que los cambios guardados desde el admin actualicen inmediatamente
- * src/assets/perfumes.json en disco para que el SSR no sirva precios antiguos al reiniciar.
+ * Endpoint de sincronización exclusivamente para desarrollo local:
+ * En producción este endpoint no existe (retorna 404 por omisión).
+ * En desarrollo, valida estrictamente origen local de bucle invertido (loopback IP),
+ * formato del ID, existencia del producto y sanitiza respuestas para no exponer rutas del sistema.
  */
-app.post('/api/sync-perfume-local', express.json(), (req, res) => {
-  try {
-    const { id, cambios } = req.body as { id: string; cambios: Record<string, unknown> };
-    if (id && cambios) {
-      const jsonPath = join(process.cwd(), 'src/assets/perfumes.json');
-      if (fs.existsSync(jsonPath)) {
-        const catalog = JSON.parse(fs.readFileSync(jsonPath, 'utf8')) as Record<string, unknown>[];
-        const idx = catalog.findIndex((x) => x['id'] === id);
-        if (idx !== -1) {
-          catalog[idx] = { ...catalog[idx], ...cambios };
-          fs.writeFileSync(jsonPath, JSON.stringify(catalog, null, 2), 'utf8');
-        }
-      }
+if (process.env['NODE_ENV'] !== 'production' && !process.env['VERCEL'] && !process.env['NETLIFY']) {
+  app.post('/api/sync-perfume-local', express.json(), (req, res) => {
+    // 1. Verificación estricta de loopback: solo peticiones originadas en la misma máquina
+    const remoteIp = req.ip || req.socket.remoteAddress || '';
+    const isLoopback =
+      remoteIp === '127.0.0.1' ||
+      remoteIp === '::1' ||
+      remoteIp === '::ffff:127.0.0.1' ||
+      remoteIp === 'localhost';
+
+    if (!isLoopback) {
+      res.status(403).json({ error: 'Acceso denegado' });
+      return;
     }
-    res.json({ ok: true });
-  } catch (e) {
-    res.status(500).json({ error: String(e) });
-  }
-});
+
+    try {
+      const { id, cambios } = req.body as { id?: unknown; cambios?: unknown };
+
+      if (!id || typeof id !== 'string' || !cambios || typeof cambios !== 'object' || Array.isArray(cambios)) {
+        res.status(400).json({ error: 'Petición inválida' });
+        return;
+      }
+
+      // 2. Sanitizar ID contra path traversal
+      if (!/^[a-zA-Z0-9_-]+$/.test(id)) {
+        res.status(400).json({ error: 'Identificador no válido' });
+        return;
+      }
+
+      const jsonPath = join(process.cwd(), 'src/assets/perfumes.json');
+      if (!fs.existsSync(jsonPath)) {
+        res.status(404).json({ error: 'Archivo de catálogo no encontrado' });
+        return;
+      }
+
+      const catalog = JSON.parse(fs.readFileSync(jsonPath, 'utf8')) as Record<string, unknown>[];
+      const idx = catalog.findIndex((x) => x['id'] === id);
+      if (idx === -1) {
+        res.status(404).json({ error: 'Producto no encontrado' });
+        return;
+      }
+
+      catalog[idx] = { ...catalog[idx], ...(cambios as Record<string, unknown>) };
+      fs.writeFileSync(jsonPath, JSON.stringify(catalog, null, 2), 'utf8');
+
+      res.json({ ok: true });
+    } catch {
+      // 3. Respuesta sanitizada: nunca exponer rutas internas ni trazas de error
+      res.status(500).json({ error: 'Error interno del servidor' });
+    }
+  });
+}
 
 app.use((_req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
