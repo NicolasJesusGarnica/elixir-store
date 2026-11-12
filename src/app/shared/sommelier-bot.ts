@@ -70,8 +70,16 @@ export class SommelierBot {
   formatearMarkdown(texto: string): string {
     if (!texto) return '';
 
+    // Sanitización estricta anti-XSS: neutralizar entidades HTML antes de aplicar marcado editorial
+    const seguro = texto
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
     // Formatear negritas con acento refinado
-    const formateado = texto.replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-white tracking-wide">$1</strong>');
+    const formateado = seguro.replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-white tracking-wide">$1</strong>');
 
     // Separar por líneas y detectar viñetas editoriales
     const lineas = formateado.split('\n');

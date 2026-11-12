@@ -59,7 +59,9 @@ function obtenerCorsHeaders(request, env) {
   if (origin) {
     const esValido =
       permitidos.includes(origin) ||
-      /^https:\/\/[a-z0-9-]+--elixir-store\.(web\.app|firebaseapp\.com)$/.test(origin);
+      /^https:\/\/[a-z0-9-]+--elixir-store\.(web\.app|firebaseapp\.com)$/.test(origin) ||
+      /^https:\/\/[a-z0-9-]+--elixir-store\.vercel\.app$/.test(origin) ||
+      /^https:\/\/elixir-store(-[a-z0-9-]+)?\.vercel\.app$/.test(origin);
 
     if (esValido) {
       allowOrigin = origin;
