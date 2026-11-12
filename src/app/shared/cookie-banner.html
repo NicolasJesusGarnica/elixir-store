@@ -21,10 +21,17 @@
       <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
         <button
           type="button"
-          (click)="aceptar()"
-          class="rounded-full bg-[#C8A96A] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#191410] shadow-sm transition hover:bg-[#d8bd7e] active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#C8A96A]"
+          (click)="rechazar()"
+          class="rounded-full border border-white/20 bg-transparent px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-neutral-300 transition hover:bg-white/10 active:scale-95 focus:outline-none focus:ring-1 focus:ring-white/40"
         >
-          Entendido
+          Solo Esenciales
+        </button>
+        <button
+          type="button"
+          (click)="aceptar()"
+          class="rounded-full bg-[#C8A96A] px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#191410] shadow-sm transition hover:bg-[#d8bd7e] active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#C8A96A]"
+        >
+          Aceptar
         </button>
       </div>
     </div>

@@ -43,6 +43,59 @@ const DEFAULT_ALLOWED_ORIGINS = [
   'http://127.0.0.1:4201',
 ];
 
+// ============================================================================
+// RATE LIMITING EN MEMORIA (POR IP)
+// ============================================================================
+const IP_RATE_LIMIT = new Map();
+
+function verificarRateLimit(ip, maxPeticiones = 15, ventanaMs = 60000) {
+  const ahora = Date.now();
+  const registro = IP_RATE_LIMIT.get(ip);
+
+  // Limpieza periódica si el mapa crece demasiado
+  if (IP_RATE_LIMIT.size > 2000) {
+    for (const [k, v] of IP_RATE_LIMIT.entries()) {
+      if (ahora > v.resetTime) IP_RATE_LIMIT.delete(k);
+    }
+  }
+
+  if (!registro || ahora > registro.resetTime) {
+    IP_RATE_LIMIT.set(ip, { count: 1, resetTime: ahora + ventanaMs });
+    return true;
+  }
+
+  if (registro.count >= maxPeticiones) {
+    return false;
+  }
+
+  registro.count++;
+  return true;
+}
+
+/**
+ * Valida si el origen o referer pertenece a la lista blanca oficial de Elixir.
+ */
+function esOrigenAutorizado(request, env) {
+  const origin = request.headers.get('Origin') || '';
+  const referer = request.headers.get('Referer') || '';
+  const cabecera = origin || referer;
+  if (!cabecera) return false;
+
+  const configurados = (env?.ALLOWED_ORIGINS || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const permitidos = [...DEFAULT_ALLOWED_ORIGINS, ...configurados];
+
+  return (
+    permitidos.some((p) => cabecera.startsWith(p)) ||
+    /^https:\/\/[a-z0-9-]+--elixir-store\.(web\.app|firebaseapp\.com)/.test(cabecera) ||
+    /^https:\/\/[a-z0-9-]+--elixir-store\.vercel\.app/.test(cabecera) ||
+    /^https:\/\/elixir-store(-[a-z0-9-]+)?\.vercel\.app/.test(cabecera)
+  );
+}
+
 /**
  * Genera cabeceras CORS dinámicas basadas en la lista blanca de orígenes autorizados.
  */
@@ -257,11 +310,31 @@ export default {
         });
       }
 
+      // 1. Verificación de Origen / Referer: bloquear scripts automatizados (curl, bots sin origen)
+      if (!esOrigenAutorizado(request, env)) {
+        return new Response(JSON.stringify({ error: 'Acceso no autorizado' }), {
+          status: 403,
+          headers: { 'Content-Type': 'application/json', ...corsHeaders },
+        });
+      }
+
+      // 2. Rate Limiting por IP: máx 15 consultas por minuto por cliente
+      const clientIp = request.headers.get('cf-connecting-ip') || 'anonimo';
+      if (!verificarRateLimit(clientIp, 15, 60000)) {
+        return new Response(
+          JSON.stringify({ error: 'Has alcanzado el límite de consultas. Por favor espera un momento.' }),
+          {
+            status: 429,
+            headers: { 'Content-Type': 'application/json', 'Retry-After': '60', ...corsHeaders },
+          },
+        );
+      }
+
       const apiKey = env?.GEMINI_API_KEY;
       if (!apiKey) {
         return new Response(
           JSON.stringify({
-            error: 'Servicio de IA no disponible: GEMINI_API_KEY no configurada en Cloudflare Worker.',
+            error: 'Servicio de IA no disponible temporalmente.',
           }),
           {
             status: 500,
@@ -270,7 +343,7 @@ export default {
         );
       }
 
-      // Validación estricta de tamaño de cuerpo (anti-abuso: máx 60 KB)
+      // 3. Validación estricta de tamaño de cuerpo (anti-abuso: máx 60 KB)
       const bodyText = await request.text();
       if (bodyText.length > 60 * 1024) {
         return new Response(
@@ -295,7 +368,7 @@ export default {
         );
       }
 
-      // Parámetros de generación controlados desde el Edge
+      // Parámetros de generación controlados estrictamente desde el Edge
       const geminiPayload = {
         systemInstruction: payload.systemInstruction,
         contents: payload.contents,
@@ -305,27 +378,28 @@ export default {
         },
       };
 
-      // Cascada de modelos en caso de saturación temporal de Google (503 / 429)
-      // gemini-2.0-flash tiene la menor latencia y prácticamente 0 saturación 503
-      const modelosCandidatos = [
-        url.searchParams.get('model'),
-        env?.GEMINI_MODEL,
-        'gemini-2.0-flash',
-        'gemini-1.5-flash-8b',
-        'gemini-1.5-flash',
-      ].filter(Boolean);
+      // 4. Whitelist estricta de modelos: se ignora cualquier modelo no autorizado enviado por cliente
+      // Solo modelos Flash de alta velocidad y costo mínimo; NUNCA modelos Pro
+      const MODELOS_PERMITIDOS = ['gemini-2.0-flash', 'gemini-1.5-flash-8b', 'gemini-1.5-flash'];
+      const modeloSolicitado = url.searchParams.get('model');
+      const modelos = MODELOS_PERMITIDOS.includes(modeloSolicitado)
+        ? [modeloSolicitado, ...MODELOS_PERMITIDOS.filter((m) => m !== modeloSolicitado)]
+        : MODELOS_PERMITIDOS;
 
-      const modelos = [...new Set(modelosCandidatos)];
       let ultimoError = null;
 
       for (const modelo of modelos) {
-        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent?key=${apiKey}`;
+        // 5. La API Key se envía en cabecera 'x-goog-api-key' (NO en la URL) para no dejar huella en access logs
+        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`;
         try {
           const geminiRes = await fetch(geminiUrl, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': apiKey,
+            },
             body: JSON.stringify(geminiPayload),
-            signal: AbortSignal.timeout(6000), // Máximo 6s por intento para evitar errores 524
+            signal: AbortSignal.timeout(6000), // Máximo 6s por intento
           });
 
           if (geminiRes.ok) {
@@ -337,28 +411,26 @@ export default {
           }
 
           if (geminiRes.status === 503 || geminiRes.status === 429) {
-            const errBody = await geminiRes.text().catch(() => '');
-            ultimoError = `Modelo ${modelo} saturado (${geminiRes.status}): ${sanitizarTexto(errBody.slice(0, 100), apiKey)}`;
+            ultimoError = `Modelo ${modelo} saturado (${geminiRes.status})`;
+            console.warn(`[Sommelier] ${ultimoError}`);
             continue;
           }
 
-          // Error definitivo (ej: 400 bad request)
-          const errorData = await geminiRes.text();
-          return new Response(sanitizarTexto(errorData, apiKey), {
-            status: geminiRes.status,
-            headers: { 'Content-Type': 'application/json', ...corsHeaders },
-          });
+          // Error definitivo del proveedor
+          console.error(`[Sommelier Error ${geminiRes.status}]`, await geminiRes.text().catch(() => ''));
+          break;
         } catch (err) {
-          ultimoError = `Fallo de conexión con ${modelo}: ${sanitizarTexto(err.message, apiKey)}`;
+          ultimoError = `Fallo de conexión con ${modelo}`;
+          console.warn(`[Sommelier Fallo]`, err);
           continue;
         }
       }
 
+      // 6. Respuesta limpia y sanitizada: NUNCA fugar errores de red ni trazas de Google al cliente
       return new Response(
         JSON.stringify({
           error: {
-            message: 'El servicio de IA se encuentra temporalmente ocupado. Por favor intenta en unos segundos.',
-            detalle: ultimoError,
+            message: 'El Asesor Olfativo se encuentra temporalmente ocupado. Por favor intenta en unos segundos.',
           },
         }),
         {
@@ -425,6 +497,36 @@ export default {
           status: 413,
           headers: { 'Content-Type': 'application/json', ...corsHeaders },
         });
+      }
+
+      if (body.byteLength < 16) {
+        return new Response(JSON.stringify({ error: 'Archivo WebP incompleto o corrupto' }), {
+          status: 400,
+          headers: { 'Content-Type': 'application/json', ...corsHeaders },
+        });
+      }
+
+      // Validación estricta de Magic Bytes: contenedor RIFF (offset 0) y formato WEBP (offset 8)
+      const cabeceraBytes = new Uint8Array(body.slice(0, 12));
+      const esRiff =
+        cabeceraBytes[0] === 0x52 &&
+        cabeceraBytes[1] === 0x49 &&
+        cabeceraBytes[2] === 0x46 &&
+        cabeceraBytes[3] === 0x46; // "RIFF"
+      const esWebp =
+        cabeceraBytes[8] === 0x57 &&
+        cabeceraBytes[9] === 0x45 &&
+        cabeceraBytes[10] === 0x42 &&
+        cabeceraBytes[11] === 0x50; // "WEBP"
+
+      if (!esRiff || !esWebp) {
+        return new Response(
+          JSON.stringify({ error: 'Firma binaria inválida: el archivo no es un contenedor WebP genuino' }),
+          {
+            status: 415,
+            headers: { 'Content-Type': 'application/json', ...corsHeaders },
+          },
+        );
       }
 
       if (!env?.IMAGENES) {

@@ -16,21 +16,8 @@ export interface CartItem {
   opciones?: CartOpcion[];
 }
 
-export interface ConsentLogEntry {
-  id: string;
-  timestamp: string;
-  fechaLegible: string;
-  terminosVersion: string;
-  privacidadVersion: string;
-  reembolsosVersion: string;
-  totalBs: number;
-  itemsCount: number;
-  userAgent?: string;
-}
-
 /** Version del formato guardado: si cambia, la cache vieja se descarta. */
 const CLAVE_CARRITO = 'elixir-carrito-v1';
-const CLAVE_CONSENTIMIENTO = 'elixir_consent_log';
 
 @Injectable({ providedIn: 'root' })
 export class CartService {
@@ -233,44 +220,6 @@ export class CartService {
     }
   }
 
-  /**
-   * Registra documentalmente la aceptación informada de los Términos, Política
-   * de Privacidad y Política de Reembolsos en localStorage con timestamp y código
-   * único verificable (trazabilidad legal).
-   */
-  registrarConsentimiento(): { id: string; stamp: string } {
-    const ahora = new Date();
-    const id = `ELX-${Math.random().toString(36).substring(2, 6).toUpperCase()}-${Date.now().toString(36).toUpperCase()}`;
-    const fechaLegible = ahora.toLocaleString('es-BO', {
-      timeZone: 'America/La_Paz',
-      dateStyle: 'short',
-      timeStyle: 'short',
-    });
-    const stamp = `[Consentimiento legal registrado: Términos v1.0, Privacidad v1.0 y Reembolsos aceptados el ${fechaLegible} · Ref: #${id}]`;
-
-    if (typeof window !== 'undefined') {
-      try {
-        const existente = window.localStorage.getItem(CLAVE_CONSENTIMIENTO);
-        const lista: ConsentLogEntry[] = existente ? JSON.parse(existente) : [];
-        lista.push({
-          id,
-          timestamp: ahora.toISOString(),
-          fechaLegible,
-          terminosVersion: '1.0',
-          privacidadVersion: '1.0',
-          reembolsosVersion: '1.0',
-          totalBs: this.total(),
-          itemsCount: this.count(),
-          userAgent: typeof navigator !== 'undefined' ? navigator.userAgent : undefined,
-        });
-        window.localStorage.setItem(CLAVE_CONSENTIMIENTO, JSON.stringify(lista.slice(-25)));
-      } catch {
-        /* localStorage seguro */
-      }
-    }
-
-    return { id, stamp };
-  }
 
   whatsappUrl(phone: string): string {
     const lines = this.items().map(

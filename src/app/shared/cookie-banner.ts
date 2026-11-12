@@ -37,4 +37,15 @@ export class CookieBanner {
       /* nada que hacer */
     }
   }
+
+  rechazar() {
+    this.visible.set(false);
+    if (!isPlatformBrowser(this.platformId)) return;
+
+    try {
+      window.localStorage.setItem(CLAVE_COOKIES_OK, 'essential_only');
+    } catch {
+      /* nada que hacer */
+    }
+  }
 }
