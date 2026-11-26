@@ -17,6 +17,10 @@ if (!fs.existsSync(envFile)) {
     .map((e) => `'${e.trim()}'`)
     .join(', ');
 
+  const sommelierApiUrl =
+    process.env.SOMMELIER_API_URL || 'https://delicate-snow-6226.njgarnicaz.workers.dev/sommelier';
+  const siteUrl = process.env.SITE_URL || 'https://elixir-store.web.app';
+
   const content = `export const firebaseConfig = {
   apiKey: '${apiKey}',
   authDomain: '${authDomain}',
@@ -28,10 +32,10 @@ if (!fs.existsSync(envFile)) {
 
 export const ADMIN_EMAILS = [${adminEmails}];
 
-export const SOMMELIER_API_URL = process.env.SOMMELIER_API_URL || 'https://delicate-snow-6226.njgarnicaz.workers.dev/sommelier';
+export const SOMMELIER_API_URL = '${sommelierApiUrl}';
 
 export const SITE = {
-  url: process.env.SITE_URL || 'https://elixir-store.web.app',
+  url: '${siteUrl}',
   nombre: 'Elixir Perfumería',
   lema: 'El Lujo Tiene Aroma',
   descripcion:
