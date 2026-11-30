@@ -17,7 +17,7 @@ function idsPerfumes(): string[] {
 export const serverRoutes: ServerRoute[] = [
   {
     path: 'admin',
-    renderMode: RenderMode.Client,
+    renderMode: RenderMode.Prerender,
   },
   {
     path: '',

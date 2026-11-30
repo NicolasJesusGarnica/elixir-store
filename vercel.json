@@ -1,12 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true,
   "buildCommand": "npm run build",
   "outputDirectory": "dist/elixir-store/browser",
   "rewrites": [
     {
-      "source": "/((?!assets/|.*\\..*).*)",
-      "destination": "/index.html"
+      "source": "/(.*)",
+      "destination": "/index.csr.html"
     }
   ],
   "headers": [

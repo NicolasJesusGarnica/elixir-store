@@ -45,19 +45,21 @@ export class Admin implements OnDestroy {
   guardando = signal(false);
 
   constructor() {
-    onAuthStateChanged(auth(), (u) => {
-      const email = u?.email?.toLowerCase();
-      if (email && ADMIN_EMAILS.some((adm) => adm.toLowerCase() === email)) {
-        this.user.set(u!.email ?? null);
-        void this.novedadesSvc.sincronizarOrdenesSiHayDuplicados();
-      } else {
-        this.user.set(null);
-        if (u) {
-          this.error.set('Acceso denegado: este correo no tiene permisos de administrador.');
-          void signOut(auth());
+    if (typeof window !== 'undefined') {
+      onAuthStateChanged(auth(), (u) => {
+        const email = u?.email?.toLowerCase();
+        if (email && ADMIN_EMAILS.some((adm) => adm.toLowerCase() === email)) {
+          this.user.set(u!.email ?? null);
+          void this.novedadesSvc.sincronizarOrdenesSiHayDuplicados();
+        } else {
+          this.user.set(null);
+          if (u) {
+            this.error.set('Acceso denegado: este correo no tiene permisos de administrador.');
+            void signOut(auth());
+          }
         }
-      }
-    });
+      });
+    }
   }
 
   readonly lista = computed(() => {
