@@ -9,6 +9,7 @@ import { SiteFooter } from '../shared/site-footer';
 import { PerfumesService } from '../core/perfumes.service';
 import { CartService } from '../core/cart.service';
 import { Genero, Tipo, Perfume, precioMin, porMl, mejorVolumen, nombreCorto } from '../core/perfume.model';
+import { ordenarPorPopularidadVariada } from '../core/popularidad';
 import { SeoService } from '../core/seo.service';
 import { SITE } from '../../environments';
 
@@ -277,7 +278,7 @@ export class Perfumes {
         out.sort((a, b) => a.nombre.localeCompare(b.nombre));
         break;
       default:
-        out.sort((a, b) => Number(b.destacado) - Number(a.destacado));
+        out = ordenarPorPopularidadVariada(out);
     }
     return out;
   });
