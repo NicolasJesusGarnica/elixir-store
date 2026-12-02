@@ -9,6 +9,7 @@ import {
 } from 'firebase/auth';
 import { collection, doc, getDoc, getDocs, setDoc, writeBatch } from 'firebase/firestore';
 import { auth, db } from '../core/firebase';
+import { limpiarUndefined } from '../core/firestore-sanitize';
 import { PerfumesService } from '../core/perfumes.service';
 import { Perfume, Volumen, AcordePrincipal, ClimaUso, obtenerColorAcorde } from '../core/perfume.model';
 import { CartDrawer } from '../shared/cart-drawer';
@@ -237,7 +238,7 @@ export class Admin implements OnDestroy {
 
   editar(p: Perfume) {
     this.editando.set(p.id);
-    const clon = structuredClone(p);
+    const clon = limpiarUndefined(structuredClone(p));
     if (!clon.completo) {
       clon.completo = { ml: 100, precioBs: null };
     }
@@ -307,10 +308,17 @@ export class Admin implements OnDestroy {
   async cancelar() {
     const b = this.borrador();
     if (b) {
-      const original =
+      const encontrado =
         this.editando() === '__nuevo__'
           ? null
-          : this.svc.productos().find((x) => x.id === b.id);
+          : this.svc.todos().find((x) => x.id === b.id);
+      const original = encontrado
+        ? {
+            ...limpiarUndefined(encontrado),
+            completo: encontrado.completo ?? { ml: 100, precioBs: null },
+            volumenes: encontrado.volumenes ?? [],
+          }
+        : null;
 
       const huboCambios = original
         ? JSON.stringify(original) !== JSON.stringify(b)
@@ -352,8 +360,10 @@ export class Admin implements OnDestroy {
     if (campo === 'ml') {
       completo.ml = Number(valor) || 100;
     } else {
-      const num = valor === '' || valor === null || valor === undefined ? null : Number(valor);
-      completo.precioBs = num !== null && !isNaN(num) && num >= 0 ? num : null;
+      // Mientras la casilla de frasco completo siga activa, vaciar el campo numérico mantiene `0`
+      // para no colapsar el input al editar; solo el checkbox lo pasa a `null`.
+      const num = valor === '' || valor === null || valor === undefined ? 0 : Number(valor);
+      completo.precioBs = !isNaN(num) && num >= 0 ? num : 0;
     }
     this.borrador.set({ ...b, completo });
   }
@@ -586,7 +596,13 @@ export class Admin implements OnDestroy {
     if (Number.isNaN(n) || n < 0) return;
     const volumenes = p.volumenes.map((v, i) => (i === indice ? { ...v, precioBs: n } : v));
     if (volumenes[indice].precioBs === p.volumenes[indice].precioBs) return;
-    await this.svc.actualizar(p.id, { volumenes });
+    try {
+      await this.svc.actualizar(p.id, { volumenes });
+      this.aviso.set(`✓ Precio actualizado en "${p.nombre}".`);
+      setTimeout(() => this.aviso.set(''), 2500);
+    } catch (e) {
+      this.aviso.set(`Error al actualizar precio: ${(e as Error).message}`);
+    }
   }
 
   /** Al salir del campo de precio */
@@ -653,19 +669,31 @@ export class Admin implements OnDestroy {
   }
 
   async toggle(p: Perfume, campo: 'activo' | 'nuevo' | 'destacado') {
-    await this.svc.actualizar(p.id, { [campo]: !p[campo] } as Partial<Perfume>);
+    try {
+      await this.svc.actualizar(p.id, { [campo]: !p[campo] } as Partial<Perfume>);
+    } catch (e) {
+      this.aviso.set(`Error al actualizar: ${(e as Error).message}`);
+    }
   }
 
   async darDeBaja(p: Perfume) {
-    await this.svc.actualizar(p.id, { activo: false });
-    this.aviso.set(`"${p.nombre}" ha sido dado de baja (ya no aparece en la tienda).`);
-    setTimeout(() => this.aviso.set(''), 3500);
+    try {
+      await this.svc.actualizar(p.id, { activo: false });
+      this.aviso.set(`"${p.nombre}" ha sido dado de baja (ya no aparece en la tienda).`);
+      setTimeout(() => this.aviso.set(''), 3500);
+    } catch (e) {
+      this.aviso.set(`Error al dar de baja: ${(e as Error).message}`);
+    }
   }
 
   async ponerEnTienda(p: Perfume) {
-    await this.svc.actualizar(p.id, { activo: true });
-    this.aviso.set(`✓ "${p.nombre}" publicado en la tienda con éxito.`);
-    setTimeout(() => this.aviso.set(''), 3500);
+    try {
+      await this.svc.actualizar(p.id, { activo: true });
+      this.aviso.set(`✓ "${p.nombre}" publicado en la tienda con éxito.`);
+      setTimeout(() => this.aviso.set(''), 3500);
+    } catch (e) {
+      this.aviso.set(`Error al publicar: ${(e as Error).message}`);
+    }
   }
 
   async eliminar(p: Perfume) {

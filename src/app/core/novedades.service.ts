@@ -2,6 +2,7 @@ import { Injectable, computed, signal } from '@angular/core';
 import { collection, getDocs, doc, setDoc, updateDoc, deleteDoc } from 'firebase/firestore';
 import { NovedadBanner } from './novedad.model';
 import { db } from './firebase';
+import { limpiarUndefined } from './firestore-sanitize';
 
 const COLECCION = 'novedades';
 const CLAVE_CACHE_BANNERS = 'elixir_novedades_cache_v2';
@@ -215,7 +216,7 @@ export class NovedadesService {
     data.orden = bannerFinal.orden;
 
     const promesas: Promise<unknown>[] = [
-      setDoc(doc(db(), COLECCION, id), data, { merge: true }),
+      setDoc(doc(db(), COLECCION, id), limpiarUndefined(data), { merge: true }),
     ];
 
     // Persistir los otros banners cuyo orden fue modificado por el intercambio

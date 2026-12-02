@@ -1,7 +1,8 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { collection, getDocs, doc, setDoc, updateDoc, deleteDoc } from 'firebase/firestore';
+import { collection, getDocs, doc, setDoc, updateDoc, deleteDoc, deleteField } from 'firebase/firestore';
 import { Genero, Perfume, precioMax, precioMin } from './perfume.model';
 import { db } from './firebase';
+import { limpiarUndefined } from './firestore-sanitize';
 import CATALOGO from '../../assets/perfumes.json';
 
 const COLECCION = 'perfumes';
@@ -69,7 +70,7 @@ export function normalizarMarca(m: string | undefined, localMarca: string | unde
   if (marca === 'Jesus Del Pozo') return 'Jesus del Pozo';
   if (marca === 'Ralph Lauren' && localMarca === 'Ralph Lauren Polo') return 'Ralph Lauren Polo';
 
-  return localMarca || marca || 'Elixir';
+  return marca || localMarca || 'Elixir';
 }
 
 /**
@@ -103,7 +104,7 @@ export function normalizarGenero(
   if (n.includes('ODYSSEY CANDEE') || n.includes('ODYSSEY LICHI')) return 'Mujer';
   if (n.includes('LA BOMBA C.H') || n.includes('NIKE YUMMMY MUSK')) return 'Mujer';
 
-  const cand = (localGenero || g || 'Unisex') as string;
+  const cand = (g || localGenero || 'Unisex') as string;
   if (cand === 'Niños' || cand === 'Bebé') return 'Unisex';
   if (cand === 'Hombre' || cand === 'Mujer' || cand === 'Unisex') return cand;
   return 'Unisex';
@@ -120,6 +121,50 @@ function normalizarImagenes(imgs?: string[]): string[] {
       return `${u}?v=2`;
     }
     return u;
+  });
+}
+
+/**
+ * Combina la ficha base del catálogo JSON con las ediciones guardadas en Firestore.
+ * Todo campo presente en Firestore (`!== undefined`) prevalece sobre el JSON local,
+ * sin inyectar claves con valor `undefined` (como `stock_inventario: undefined`).
+ */
+export function combinarPerfumeLocalYRemoto(local: Perfume, remote?: Partial<Perfume>): Perfume {
+  if (!remote) {
+    return limpiarUndefined({
+      ...local,
+      marca: normalizarMarca(local.marca, local.marca, local.nombre),
+      genero: normalizarGenero(local.genero, local.genero, local.nombre),
+      imagenes: normalizarImagenes(local.imagenes),
+    });
+  }
+
+  const nombre = remote.nombre ?? local.nombre;
+  const imgs = remote.imagenes?.length ? remote.imagenes : local.imagenes;
+  return limpiarUndefined({
+    ...local,
+    ...remote,
+    id: local.id,
+    marca: normalizarMarca(remote.marca, local.marca, nombre),
+    genero: normalizarGenero(remote.genero, local.genero, nombre),
+    activo: remote.activo !== undefined ? remote.activo : local.activo,
+    volumenes: remote.volumenes !== undefined ? remote.volumenes : local.volumenes,
+    completo: remote.completo !== undefined ? remote.completo : local.completo,
+    acordes: remote.acordes !== undefined ? remote.acordes : (local.acordes ?? []),
+    notas: remote.notas !== undefined ? remote.notas : local.notas,
+    clima: remote.clima !== undefined ? remote.clima : local.clima,
+    imagenes: normalizarImagenes(imgs),
+  } as Perfume);
+}
+
+/** Aplica una entrada cacheada de localStorage sin introducir `undefined` ni perder `completo: null`. */
+export function aplicarCachePerfume(local: Perfume, ov?: Partial<Perfume>): Perfume {
+  if (!ov) return limpiarUndefined(local);
+  return limpiarUndefined({
+    ...local,
+    ...ov,
+    completo: ov.completo !== undefined ? ov.completo : local.completo,
+    volumenes: ov.volumenes ?? local.volumenes,
   });
 }
 
@@ -180,54 +225,27 @@ export class PerfumesService {
 
         // 1. Mapear todo el catálogo local asegurando que ningún perfume se pierda,
         // aplicando overrides de Firestore si ya fue editado en la base de datos.
-        const combinados = (CATALOGO as Perfume[]).map((local) => {
-          const remote = firestoreMap.get(local.id);
-          if (!remote) {
-            return {
-              ...local,
-              marca: normalizarMarca(local.marca, local.marca, local.nombre),
-              genero: normalizarGenero(local.genero, local.genero, local.nombre),
-              imagenes: normalizarImagenes(local.imagenes),
-            };
-          }
-          const imgs = remote.imagenes?.length ? remote.imagenes : local.imagenes;
-          return {
-            ...local,
-            ...remote,
-            id: local.id,
-            marca: normalizarMarca(remote.marca, local.marca, local.nombre),
-            genero: normalizarGenero(remote.genero, local.genero, local.nombre),
-            activo: remote.activo !== undefined ? remote.activo : local.activo,
-            stock_inventario: remote.stock_inventario !== undefined ? remote.stock_inventario : local.stock_inventario,
-            volumenes: remote.volumenes !== undefined ? remote.volumenes : local.volumenes,
-            completo:
-              remote.completo?.precioBs && remote.completo.precioBs > 0
-                ? remote.completo
-                : local.completo?.precioBs
-                ? local.completo
-                : (remote.completo ?? local.completo),
-            acordes: local.acordes?.length ? local.acordes : (remote.acordes ?? []),
-            notas: local.notas ?? remote.notas,
-            clima: local.clima ?? remote.clima,
-            imagenes: normalizarImagenes(imgs),
-          } as Perfume;
-        });
+        const combinados = (CATALOGO as Perfume[]).map((local) =>
+          combinarPerfumeLocalYRemoto(local, firestoreMap.get(local.id))
+        );
 
         // 2. Incluir cualquier perfume creado directamente en Firestore que no esté en el JSON
         const localIds = new Set((CATALOGO as Perfume[]).map((p) => p.id));
         for (const doc of snap.docs) {
           if (!localIds.has(doc.id)) {
             const data = doc.data() as Perfume;
-            combinados.push({
-              ...data,
-              id: doc.id,
-              marca: normalizarMarca(data.marca, undefined, data.nombre),
-              genero: normalizarGenero(data.genero, undefined, data.nombre),
-              activo: data.activo !== undefined ? data.activo : true,
-              volumenes: data.volumenes ?? [],
-              completo: data.completo ?? { ml: 100, precioBs: null },
-              imagenes: normalizarImagenes(data.imagenes),
-            });
+            combinados.push(
+              limpiarUndefined({
+                ...data,
+                id: doc.id,
+                marca: normalizarMarca(data.marca, undefined, data.nombre),
+                genero: normalizarGenero(data.genero, undefined, data.nombre),
+                activo: data.activo !== undefined ? data.activo : true,
+                volumenes: data.volumenes ?? [],
+                completo: data.completo ?? { ml: 100, precioBs: null },
+                imagenes: normalizarImagenes(data.imagenes),
+              })
+            );
           }
         }
 
@@ -250,20 +268,27 @@ export class PerfumesService {
   // ---- Escritura (bloqueada por reglas para quien no sea admin) ----
 
   async guardar(p: Perfume): Promise<void> {
-    const { id, ...data } = p;
-    await setDoc(doc(db(), COLECCION, id), data, { merge: true });
-    this.upsertLocal(p);
-    this.guardarItemEnCache(id, p);
-    void this.syncLocalDev(id, p);
+    const perfumeLimpio = limpiarUndefined(p);
+    const { id, ...data } = perfumeLimpio;
+    const payload: Record<string, unknown> = { ...data };
+    if (perfumeLimpio.notas === undefined) {
+      payload['notas'] = deleteField();
+    }
+    await setDoc(doc(db(), COLECCION, id), payload, { merge: true });
+    this.upsertLocal(perfumeLimpio);
+    this.guardarItemEnCache(id, perfumeLimpio);
+    void this.syncLocalDev(id, perfumeLimpio);
   }
 
   async actualizar(id: string, cambios: Partial<Perfume>): Promise<void> {
-    await updateDoc(doc(db(), COLECCION, id), cambios as Record<string, unknown>);
+    const cambiosLimpios = limpiarUndefined(cambios);
+    if (Object.keys(cambiosLimpios).length === 0) return;
+    await updateDoc(doc(db(), COLECCION, id), cambiosLimpios as Record<string, unknown>);
     // Busca en la lista completa (no en productos()): si el producto esta
     // desactivado igual hay que refrescar la copia local al editarlo.
     const actual = this.todosSignal().find((p) => p.id === id);
     if (actual) {
-      const nuevo = { ...actual, ...cambios };
+      const nuevo = limpiarUndefined({ ...actual, ...cambiosLimpios });
       this.upsertLocal(nuevo);
       this.guardarItemEnCache(id, nuevo);
       void this.syncLocalDev(id, nuevo);
@@ -288,28 +313,14 @@ export class PerfumesService {
 
   /** Carga síncrona desde localStorage para 0ms de retraso y cero parpadeo al reiniciar */
   private cargarDesdeCache(catalogo: Perfume[]): Perfume[] {
-    if (typeof window === 'undefined') return catalogo;
+    if (typeof window === 'undefined') return catalogo.map((p) => limpiarUndefined(p));
     try {
       const raw = localStorage.getItem(CACHE_KEY);
-      if (!raw) return catalogo;
+      if (!raw) return catalogo.map((p) => limpiarUndefined(p));
       const cached = JSON.parse(raw) as Record<string, Partial<Perfume>>;
-      return catalogo.map((local) => {
-        const ov = cached[local.id];
-        if (!ov) return local;
-        return {
-          ...local,
-          ...ov,
-          completo:
-            ov.completo?.precioBs && ov.completo.precioBs > 0
-              ? ov.completo
-              : local.completo?.precioBs
-              ? local.completo
-              : (ov.completo ?? local.completo),
-          volumenes: ov.volumenes ?? local.volumenes,
-        };
-      });
+      return catalogo.map((local) => aplicarCachePerfume(local, cached[local.id]));
     } catch {
-      return catalogo;
+      return catalogo.map((p) => limpiarUndefined(p));
     }
   }
 
@@ -318,12 +329,12 @@ export class PerfumesService {
     try {
       const obj: Record<string, Partial<Perfume>> = {};
       for (const [id, data] of firestoreMap.entries()) {
-        obj[id] = {
+        obj[id] = limpiarUndefined({
           completo: data.completo,
           volumenes: data.volumenes,
           activo: data.activo,
           stock_inventario: data.stock_inventario,
-        };
+        });
       }
       localStorage.setItem(CACHE_KEY, JSON.stringify(obj));
     } catch {
@@ -336,13 +347,13 @@ export class PerfumesService {
     try {
       const raw = localStorage.getItem(CACHE_KEY);
       const obj: Record<string, Partial<Perfume>> = raw ? JSON.parse(raw) : {};
-      obj[id] = {
+      obj[id] = limpiarUndefined({
         ...(obj[id] ?? {}),
         completo: p.completo,
         volumenes: p.volumenes,
         activo: p.activo,
         stock_inventario: p.stock_inventario,
-      };
+      });
       localStorage.setItem(CACHE_KEY, JSON.stringify(obj));
     } catch {
       /* ignore */
