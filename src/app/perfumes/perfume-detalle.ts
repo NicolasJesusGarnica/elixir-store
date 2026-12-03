@@ -31,6 +31,9 @@ import {
   volumenMinPrecio,
   tienePromo,
   porcentajeDescuento,
+  tieneCompletoActivo,
+  tieneDecantsActivos,
+  volumenesActivos,
 } from '../core/perfume.model';
 import { SeoService, datosProducto } from '../core/seo.service';
 import { SITE } from '../../environments';
@@ -89,6 +92,9 @@ export class PerfumeDetalle implements OnDestroy {
   readonly volumenMinPrecio = volumenMinPrecio;
   readonly tienePromo = tienePromo;
   readonly porcentajeDescuento = porcentajeDescuento;
+  readonly tieneCompletoActivo = tieneCompletoActivo;
+  readonly tieneDecantsActivos = tieneDecantsActivos;
+  readonly volumenesActivos = volumenesActivos;
 
   readonly id = toSignal(this.route.paramMap.pipe(map((p) => p.get('id') ?? '')), {
     initialValue: '',
@@ -153,10 +159,10 @@ export class PerfumeDetalle implements OnDestroy {
 
     effect(() => {
       const p = this.producto();
-      const v = p?.volumenes ?? [];
+      const v = p ? volumenesActivos(p) : [];
       this.vols.set(v);
-      // El perfume completo es el principal en aparecer por defecto
-      if (p?.completo?.precioBs && p.completo.precioBs > 0) {
+      // El perfume completo es el principal en aparecer por defecto (si está activo)
+      if (p && tieneCompletoActivo(p)) {
         this.modoCompra.set('completo');
         this.sel.set(null);
       } else if (v.length > 0) {
@@ -193,10 +199,12 @@ export class PerfumeDetalle implements OnDestroy {
       this.meta.removeTag('name="robots"');
 
       const desde = precioMin(p);
-      const formato = p.volumenes.length
+      const formato = tieneDecantsActivos(p)
         ? `Decant desde Bs ${desde}`
-        : `Botella Completa ${p.completo?.ml || 100} ml · Bs ${p.completo?.precioBs || desde}`;
-      const medida = p.volumenes.length
+        : tieneCompletoActivo(p)
+          ? `Botella Completa ${p.completo?.ml || 100} ml · Bs ${p.completo?.precioBs || desde}`
+          : 'Consultar disponibilidad';
+      const medida = tieneDecantsActivos(p)
         ? 'Decants en atomizadores de vidrio.'
         : `Frasco sellado original de ${p.completo?.ml || 100} ml.`;
 
@@ -350,6 +358,7 @@ export class PerfumeDetalle implements OnDestroy {
     const p = this.producto();
     if (!p) return;
     const v = this.elegido();
+    const vols = volumenesActivos(p);
     if (this.modoCompra() === 'decant' && v) {
       for (let i = 0; i < this.cantidad(); i++) {
         this.cart.add({
@@ -358,15 +367,15 @@ export class PerfumeDetalle implements OnDestroy {
           price: v.precioBs,
           detail: `Decant ${v.ml} ml`,
           img: p.imagenes[0],
-          opciones: p.volumenes.map((x) => ({ ml: x.ml, precioBs: x.precioBs })),
+          opciones: vols.map((x) => ({ ml: x.ml, precioBs: x.precioBs })),
         });
       }
-    } else if (p.completo?.precioBs && p.completo.precioBs > 0) {
+    } else if (tieneCompletoActivo(p)) {
       for (let i = 0; i < this.cantidad(); i++) {
         this.cart.add({
           id: p.id,
           name: p.nombre,
-          price: p.completo.precioBs,
+          price: p.completo.precioBs as number,
           detail: `Botella Completa ${p.completo.ml || 100} ml`,
           img: p.imagenes[0],
         });
@@ -385,8 +394,9 @@ export class PerfumeDetalle implements OnDestroy {
   }
 
   rango(p: Perfume): string {
-    if (p.volumenes.length < 2) return p.volumenes.length ? `${p.volumenes[0].ml} ml` : '';
-    return `${p.volumenes[0].ml}–${p.volumenes[p.volumenes.length - 1].ml} ml`;
+    const vols = volumenesActivos(p);
+    if (vols.length < 2) return vols.length ? `${vols[0].ml} ml` : '';
+    return `${vols[0].ml}–${vols[vols.length - 1].ml} ml`;
   }
 
   consultar() {
@@ -395,7 +405,7 @@ export class PerfumeDetalle implements OnDestroy {
     const v = this.elegido();
     const texto = (this.modoCompra() === 'decant' && v)
       ? `Hola Elixir, quiero consultar sobre ${p.nombre} (${p.marca}) en decant de ${v.ml} ml (Bs ${v.precioBs}).`
-      : p.completo?.precioBs
+      : tieneCompletoActivo(p)
         ? `Hola Elixir, quiero consultar sobre la botella completa de ${p.nombre} (${p.marca}) de ${p.completo.ml || 100} ml (Bs ${p.completo.precioBs}).`
         : `Hola Elixir, quiero consultar precio de ${p.nombre} (${p.marca})`;
     return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(texto)}`;

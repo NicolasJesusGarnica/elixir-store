@@ -22,6 +22,9 @@ import {
   tienePromo,
   porcentajeDescuento,
   maxDescuentoPerfume,
+  tieneCompletoActivo,
+  tieneDecantsActivos,
+  volumenesActivos,
 } from '../core/perfume.model';
 import { ordenarPorPopularidadVariada } from '../core/popularidad';
 import { SeoService } from '../core/seo.service';
@@ -66,6 +69,9 @@ export class Perfumes {
   readonly tienePromo = tienePromo;
   readonly porcentajeDescuento = porcentajeDescuento;
   readonly maxDescuentoPerfume = maxDescuentoPerfume;
+  readonly tieneCompletoActivo = tieneCompletoActivo;
+  readonly tieneDecantsActivos = tieneDecantsActivos;
+  readonly volumenesActivos = volumenesActivos;
 
   private route = inject(ActivatedRoute);
   private router = inject(Router);
@@ -79,9 +85,14 @@ export class Perfumes {
 
   readonly baseProductos = computed(() => {
     const todos = this.svc.productos();
-    return this.esModoDecants()
-      ? todos.filter((p) => p.volumenes && p.volumenes.length > 0)
-      : todos;
+    if (this.esModoDecants()) {
+      return todos.filter((p) => tieneDecantsActivos(p));
+    }
+    // Si una campaña de Novedades enlaza perfumes con solo decants activos, los mostramos en ?novedad=...
+    // En el catálogo normal de /perfumes solo salen los que tienen botella completa activa.
+    return this.novedadId()
+      ? todos.filter((p) => tieneCompletoActivo(p) || tieneDecantsActivos(p))
+      : todos.filter((p) => tieneCompletoActivo(p));
   });
 
   q = signal('');
@@ -240,8 +251,8 @@ export class Perfumes {
     if (this.esModoDecants()) {
       return precioMin(p);
     }
-    if (p.completo?.precioBs && p.completo.precioBs > 0) {
-      return p.completo.precioBs;
+    if (tieneCompletoActivo(p)) {
+      return p.completo.precioBs as number;
     }
     return precioMin(p);
   }
@@ -271,14 +282,15 @@ export class Perfumes {
       if (min !== null || max !== null) {
         // En modo decants filtramos por precios de decants; en catálogo general consideramos completo y decants
         let precios: number[] = [];
+        const vols = volumenesActivos(p);
         if (this.esModoDecants()) {
-          precios = p.volumenes.map((v) => v.precioBs);
+          precios = vols.map((v) => v.precioBs);
         } else {
-          if (p.completo?.precioBs && p.completo.precioBs > 0) {
-            precios.push(p.completo.precioBs);
+          if (tieneCompletoActivo(p)) {
+            precios.push(p.completo.precioBs as number);
           }
-          if (p.volumenes.length) {
-            precios.push(...p.volumenes.map((v) => v.precioBs));
+          if (vols.length) {
+            precios.push(...vols.map((v) => v.precioBs));
           }
         }
         if (!precios.length) return false;
@@ -449,8 +461,9 @@ export class Perfumes {
 
   /** Agrega el decant más conveniente o el frasco completo sin salir del listado. */
   agregarRapido(p: Perfume) {
-    if (this.esModoDecants() && p.volumenes.length > 0) {
-      const v = mejorVolumen(p.volumenes);
+    const vols = volumenesActivos(p);
+    if (this.esModoDecants() && vols.length > 0) {
+      const v = mejorVolumen(vols);
       if (!v) return;
       this.cart.add({
         id: p.id,
@@ -458,18 +471,18 @@ export class Perfumes {
         price: v.precioBs,
         detail: `Decant ${v.ml} ml`,
         img: p.imagenes[0],
-        opciones: p.volumenes.map((x) => ({ ml: x.ml, precioBs: x.precioBs })),
+        opciones: vols.map((x) => ({ ml: x.ml, precioBs: x.precioBs })),
       });
-    } else if (p.completo?.precioBs && p.completo.precioBs > 0) {
+    } else if (tieneCompletoActivo(p)) {
       this.cart.add({
         id: p.id,
         name: p.nombre,
-        price: p.completo.precioBs,
+        price: p.completo.precioBs as number,
         detail: `Botella ${p.completo.ml || 100} ml`,
         img: p.imagenes[0],
       });
-    } else if (p.volumenes.length > 0) {
-      const v = mejorVolumen(p.volumenes);
+    } else if (vols.length > 0) {
+      const v = mejorVolumen(vols);
       if (!v) return;
       this.cart.add({
         id: p.id,
@@ -477,7 +490,7 @@ export class Perfumes {
         price: v.precioBs,
         detail: `Decant ${v.ml} ml`,
         img: p.imagenes[0],
-        opciones: p.volumenes.map((x) => ({ ml: x.ml, precioBs: x.precioBs })),
+        opciones: vols.map((x) => ({ ml: x.ml, precioBs: x.precioBs })),
       });
     } else {
       return;
@@ -488,13 +501,14 @@ export class Perfumes {
   }
 
   rango(p: Perfume): string {
-    if (p.volumenes.length < 2) return p.volumenes.length ? `${p.volumenes[0].ml} ml` : '';
-    return `${p.volumenes[0].ml}–${p.volumenes[p.volumenes.length - 1].ml} ml`;
+    const vols = volumenesActivos(p);
+    if (vols.length < 2) return vols.length ? `${vols[0].ml} ml` : '';
+    return `${vols[0].ml}–${vols[vols.length - 1].ml} ml`;
   }
 
   /** Los tamanos disponibles, en una linea: "6 · 10 · 20 ml". */
   tamanos(p: Perfume): string {
-    return p.volumenes.map((v) => v.ml).join(' · ') + ' ml';
+    return volumenesActivos(p).map((v) => v.ml).join(' · ') + ' ml';
   }
 
   constructor() {

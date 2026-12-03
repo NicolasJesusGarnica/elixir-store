@@ -188,13 +188,14 @@ export class CartService {
       const producto = this.svc.porId(id);
       if (!producto) continue; // eliminado o dado de baja
 
+      const volsActivos = producto.decantsActivos !== false ? producto.volumenes : [];
       const ml = Number(String(bruto['detail'] ?? '').match(/(\d+)/)?.[1] ?? NaN);
       const volumen = Number.isFinite(ml)
-        ? producto.volumenes.find((v) => v.ml === ml)
+        ? volsActivos.find((v) => v.ml === ml)
         : undefined;
 
-      // Si ese volumen ya no existe, la linea se cae: mandar un pedido con un
-      // volumen inexistente genera mas confusion que un carrito sin esa linea.
+      // Si ese volumen ya no existe o está pausado, la linea se cae: mandar un pedido
+      // con un volumen inactivo genera mas confusion que un carrito sin esa linea.
       if (!volumen) continue;
 
       vigentes.push({
@@ -204,7 +205,7 @@ export class CartService {
         price: volumen.precioBs,
         qty,
         img: producto.imagenes[0],
-        opciones: producto.volumenes.map((v) => ({ ml: v.ml, precioBs: v.precioBs })),
+        opciones: volsActivos.map((v) => ({ ml: v.ml, precioBs: v.precioBs })),
       });
     }
 

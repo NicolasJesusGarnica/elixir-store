@@ -401,11 +401,22 @@ export class Admin implements OnDestroy {
       if (completo.precioBs === null || completo.precioBs === undefined) {
         completo.precioBs = 0;
       }
+      this.borrador.set({ ...b, completo, completoActivo: true });
     } else {
-      completo.precioBs = null;
-      completo.precioAnteriorBs = null;
+      // Pausa la botella sin borrar el precio guardado ni el precio anterior tachado.
+      this.borrador.set({ ...b, completo, completoActivo: false });
     }
-    this.borrador.set({ ...b, completo });
+  }
+
+  limpiarPrecioCompleto() {
+    const b = this.borrador();
+    if (!b) return;
+    const completo = { ...(b.completo ?? { ml: 100, precioBs: null }), precioBs: null, precioAnteriorBs: null };
+    this.borrador.set({ ...b, completo, completoActivo: false });
+  }
+
+  toggleDecantsActivos(activar: boolean) {
+    this.borrador.update((b) => (b ? { ...b, decantsActivos: activar } : b));
   }
 
   setVol(i: number, campo: 'ml' | 'precioBs' | 'precioAnteriorBs', valor: string | number | null) {
@@ -712,6 +723,8 @@ export class Admin implements OnDestroy {
       await this.svc.guardar({
         ...b,
         id,
+        completoActivo: b.completoActivo !== false,
+        decantsActivos: b.decantsActivos !== false,
         mostrarDescuento: Boolean(b.mostrarDescuento),
         volumenes: volumenesValidos,
         completo: completoValido,
@@ -734,6 +747,23 @@ export class Admin implements OnDestroy {
       await this.svc.actualizar(p.id, { [campo]: !p[campo] } as Partial<Perfume>);
     } catch (e) {
       this.aviso.set(`Error al actualizar: ${(e as Error).message}`);
+    }
+  }
+
+  async toggleFormato(p: Perfume, campo: 'completoActivo' | 'decantsActivos') {
+    const actual = p[campo] !== false;
+    const siguiente = !actual;
+    try {
+      await this.svc.actualizar(p.id, { [campo]: siguiente });
+      const nombreFormato = campo === 'completoActivo' ? 'Frasco completo' : 'Decants';
+      this.aviso.set(
+        siguiente
+          ? `✓ ${nombreFormato} de "${p.nombre}" activado en tienda.`
+          : `${nombreFormato} de "${p.nombre}" pausado (los precios siguen guardados).`
+      );
+      setTimeout(() => this.aviso.set(''), 3200);
+    } catch (e) {
+      this.aviso.set(`Error al actualizar formato: ${(e as Error).message}`);
     }
   }
 

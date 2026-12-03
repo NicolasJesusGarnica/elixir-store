@@ -504,7 +504,7 @@
             <!-- Bloque de Precio y Tamaños Disponibles -->
             <div class="mt-auto pt-3">
               <div class="flex items-end justify-between gap-2 border-t border-black/6 pt-2.5 px-1">
-                @if (esModoDecants() && p.volumenes.length > 0) {
+                @if (esModoDecants() && tieneDecantsActivos(p)) {
                   <!-- MODO DECANTS: Decant artesanal como protagonista -->
                   <div class="min-w-0">
                     <span class="block text-[8.5px] font-bold uppercase tracking-[0.22em] text-[#8a6d42] truncate">Decant desde</span>
@@ -520,7 +520,7 @@
                         }
                       </div>
                     }
-                    @if (p.completo?.precioBs) {
+                    @if (tieneCompletoActivo(p)) {
                       <span class="mt-0.5 flex flex-wrap items-center gap-1 text-[9.5px] font-semibold text-neutral-600 tabular-nums">
                         <span>Botella {{ p.completo.ml || 100 }}ml:</span>
                         <span>Bs {{ p.completo.precioBs }}</span>
@@ -536,19 +536,19 @@
                       Atomizador vidrio
                     </span>
                     <div class="flex items-center gap-1 flex-wrap justify-end max-w-[130px]">
-                      @for (v of p.volumenes; track v.ml) {
+                      @for (v of volumenesActivos(p); track v.ml) {
                         <span class="rounded-md border border-[#C8A96A]/40 bg-[#efe9e0]/90 px-1.5 py-0.5 text-[9px] font-bold text-[#191410] tabular-nums leading-none">
                           {{ v.ml }}ml
                         </span>
                       }
-                      @if (p.completo?.precioBs) {
+                      @if (tieneCompletoActivo(p)) {
                         <span class="rounded-md border border-black/8 bg-black/[0.04] px-1 py-0.5 text-[8.5px] font-bold text-neutral-500 tabular-nums leading-none" title="Botella completa también disponible">
                           {{ p.completo.ml || 100 }}ml
                         </span>
                       }
                     </div>
                   </div>
-                } @else if (p.completo?.precioBs) {
+                } @else if (tieneCompletoActivo(p)) {
                   <div class="min-w-0">
                     <span class="block text-[8.5px] font-bold uppercase tracking-[0.22em] text-[#8a6d42] truncate">Botella Completa</span>
                     <div class="mt-0.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-nums">
@@ -573,20 +573,20 @@
 
                   <div class="flex flex-col items-end gap-1 shrink-0">
                     <span class="text-[8.5px] uppercase tracking-[0.16em] text-neutral-600">
-                      {{ p.volumenes.length ? 'Sellado + Decants' : 'Frasco sellado' }}
+                      {{ tieneDecantsActivos(p) ? 'Sellado + Decants' : 'Frasco sellado' }}
                     </span>
                     <div class="flex items-center gap-1 flex-wrap justify-end max-w-[130px]">
                       <span class="rounded-md border border-[#C8A96A]/40 bg-[#efe9e0]/90 px-1.5 py-0.5 text-[9px] font-bold text-[#191410] tabular-nums leading-none">
                         {{ p.completo.ml || 100 }}ml
                       </span>
-                      @for (v of p.volumenes; track v.ml) {
+                      @for (v of volumenesActivos(p); track v.ml) {
                         <span class="rounded-md border border-black/8 bg-black/[0.04] px-1 py-0.5 text-[8.5px] font-bold text-[#8a6d42] tabular-nums leading-none">
                           {{ v.ml }}ml
                         </span>
                       }
                     </div>
                   </div>
-                } @else if (p.volumenes.length > 0) {
+                } @else if (tieneDecantsActivos(p)) {
                   <div class="min-w-0">
                     <span class="block text-[8.5px] font-bold uppercase tracking-[0.22em] text-[#8a6d42] truncate">Decant desde</span>
                     @if (volumenMinPrecio(p); as vMin) {
@@ -605,10 +605,10 @@
 
                   <div class="flex flex-col items-end gap-1 shrink-0">
                     <span class="text-[8.5px] uppercase tracking-[0.16em] text-neutral-600">
-                      {{ p.volumenes.length === 1 ? '1 decant' : p.volumenes.length + ' decants' }}
+                      {{ volumenesActivos(p).length === 1 ? '1 decant' : volumenesActivos(p).length + ' decants' }}
                     </span>
                     <div class="flex items-center gap-1 flex-wrap justify-end max-w-[130px]">
-                      @for (v of p.volumenes; track v.ml) {
+                      @for (v of volumenesActivos(p); track v.ml) {
                         <span class="rounded-md border border-black/8 bg-[#efe9e0]/80 px-1.5 py-0.5 text-[9px] font-bold text-[#191410] tabular-nums leading-none">
                           {{ v.ml }}ml
                         </span>
@@ -628,7 +628,7 @@
                 >
                   Ver fragancia
                 </a>
-                @if (p.volumenes.length || p.completo?.precioBs) {
+                @if (tieneDecantsActivos(p) || tieneCompletoActivo(p)) {
                   <button
                     type="button"
                     (click)="agregarRapido(p)"

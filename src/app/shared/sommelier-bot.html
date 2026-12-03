@@ -103,7 +103,7 @@
                           <h4 class="mt-0.5 font-serif text-[13.5px] sm:text-sm font-medium text-white group-hover/card:text-[#C8A96A] transition-colors leading-snug line-clamp-2">
                             {{ p.nombre }}
                           </h4>
-                          @if (p.volumenes[0]) {
+                          @if (p.decantsActivos !== false && p.volumenes[0]) {
                             <p class="mt-1 text-[11px] text-neutral-300 font-sans">
                               Decant artesanal {{ p.volumenes[0].ml }}ml · <span class="font-serif font-bold text-[#C8A96A] text-xs">Bs {{ p.volumenes[0].precioBs }}</span>
                             </p>

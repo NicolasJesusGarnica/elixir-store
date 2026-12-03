@@ -332,6 +332,8 @@ export class PerfumesService {
         obj[id] = limpiarUndefined({
           completo: data.completo,
           volumenes: data.volumenes,
+          completoActivo: data.completoActivo,
+          decantsActivos: data.decantsActivos,
           activo: data.activo,
           mostrarDescuento: data.mostrarDescuento,
           stock_inventario: data.stock_inventario,
@@ -352,6 +354,8 @@ export class PerfumesService {
         ...(obj[id] ?? {}),
         completo: p.completo,
         volumenes: p.volumenes,
+        completoActivo: p.completoActivo,
+        decantsActivos: p.decantsActivos,
         activo: p.activo,
         mostrarDescuento: p.mostrarDescuento,
         stock_inventario: p.stock_inventario,

@@ -6,6 +6,11 @@ import {
   volumenMinPrecio,
   perfumeTienePromo,
   maxDescuentoPerfume,
+  tieneCompletoActivo,
+  tieneDecantsActivos,
+  volumenesActivos,
+  precioMin,
+  precioMax,
 } from './perfume.model';
 import { idsDeBanner, bannerEsColeccion } from './novedad.model';
 
@@ -99,5 +104,45 @@ describe('NovedadBanner seleccion multiple', () => {
     const b = { perfumeId: '', perfumeIds: ['perfume_unico'] };
     expect(idsDeBanner(b)).toEqual(['perfume_unico']);
     expect(bannerEsColeccion(b)).toBe(false);
+  });
+});
+
+describe('Pausar botella completa o decants sin perder precios', () => {
+  it('pausa solo decants conservando los volumenes guardados para admin', () => {
+    const p = perfumeBase({
+      completoActivo: true,
+      decantsActivos: false,
+      completo: { ml: 100, precioBs: 420, precioAnteriorBs: 500 },
+      volumenes: [{ ml: 10, precioBs: 75, precioAnteriorBs: 100 }],
+    });
+
+    expect(tieneCompletoActivo(p)).toBe(true);
+    expect(tieneDecantsActivos(p)).toBe(false);
+    expect(volumenesActivos(p)).toEqual([]);
+    expect(volumenMinPrecio(p)).toBeNull();
+    expect(precioMin(p)).toBe(420);
+    expect(precioMax(p)).toBe(420);
+    expect(maxDescuentoPerfume(p)).toBe(16);
+    expect(p.volumenes.length).toBe(1);
+  });
+
+  it('pausa solo botella completa dejando decants activos disponibles', () => {
+    const p = perfumeBase({
+      completoActivo: false,
+      decantsActivos: true,
+      completo: { ml: 100, precioBs: 420, precioAnteriorBs: 500 },
+      volumenes: [
+        { ml: 6, precioBs: 55 },
+        { ml: 20, precioBs: 115, precioAnteriorBs: 150 },
+      ],
+    });
+
+    expect(tieneCompletoActivo(p)).toBe(false);
+    expect(tieneDecantsActivos(p)).toBe(true);
+    expect(volumenesActivos(p)).toHaveLength(2);
+    expect(precioMin(p)).toBe(55);
+    expect(precioMax(p)).toBe(115);
+    expect(maxDescuentoPerfume(p)).toBe(23);
+    expect(p.completo.precioBs).toBe(420);
   });
 });

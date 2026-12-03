@@ -341,20 +341,39 @@
                 <!-- Precios: Frasco Completo y Decants -->
                 <div class="mt-2 flex flex-wrap items-center gap-1.5">
                   @if (p.completo?.precioBs) {
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-[#191410] px-2.5 py-0.5 text-[11px] font-bold text-[#C8A96A] border border-[#C8A96A]/40 shadow-2xs tabular-nums">
+                    <span
+                      class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold border shadow-2xs tabular-nums transition"
+                      [class.bg-[#191410]]="p.completoActivo !== false"
+                      [class.text-[#C8A96A]]="p.completoActivo !== false"
+                      [class.border-[#C8A96A]/40]="p.completoActivo !== false"
+                      [class.bg-neutral-100]="p.completoActivo === false"
+                      [class.text-neutral-500]="p.completoActivo === false"
+                      [class.border-dashed]="p.completoActivo === false"
+                      [class.border-black/20]="p.completoActivo === false"
+                    >
                       <span>Botella {{ p.completo.ml || 100 }}ml ·</span>
                       @if (tienePromo(p.completo.precioBs, p.completo.precioAnteriorBs)) {
                         <span class="line-through text-neutral-400 font-normal">Bs {{ p.completo.precioAnteriorBs }}</span>
                       }
                       <span>Bs {{ p.completo.precioBs }}</span>
-                      @if (p.mostrarDescuento && tienePromo(p.completo.precioBs, p.completo.precioAnteriorBs)) {
+                      @if (p.completoActivo === false) {
+                        <span class="rounded-full bg-amber-100 px-1.5 py-0 text-[9px] font-semibold text-amber-800">Pausada</span>
+                      } @else if (p.mostrarDescuento && tienePromo(p.completo.precioBs, p.completo.precioAnteriorBs)) {
                         <span class="rounded-full bg-[#C8A96A] px-1.5 py-0 text-[9px] font-bold text-[#191410]">-{{ porcentajeDescuento(p.completo.precioBs, p.completo.precioAnteriorBs) }}%</span>
                       }
                     </span>
                   }
                   @if (p.volumenes.length) {
+                    @if (p.decantsActivos === false) {
+                      <span class="rounded-full border border-dashed border-amber-500/50 bg-amber-50/80 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
+                        Decants pausados
+                      </span>
+                    }
                     @for (v of p.volumenes; track v.ml) {
-                      <span class="inline-flex items-center gap-1 rounded-full bg-[#f1ece3] px-2.5 py-0.5 text-[11px] font-medium text-[#191410] border border-black/5 tabular-nums">
+                      <span
+                        class="inline-flex items-center gap-1 rounded-full bg-[#f1ece3] px-2.5 py-0.5 text-[11px] font-medium text-[#191410] border border-black/5 tabular-nums transition"
+                        [class.opacity-50]="p.decantsActivos === false"
+                      >
                         <span>{{ v.ml }}ml ·</span>
                         @if (tienePromo(v.precioBs, v.precioAnteriorBs)) {
                           <span class="line-through text-neutral-400 text-[10px]">Bs {{ v.precioAnteriorBs }}</span>
@@ -424,6 +443,40 @@
                   [class.bg-white]="!p.destacado"
                   [class.text-neutral-500]="!p.destacado"
                 >★ Destacado</button>
+
+                @if (p.completo?.precioBs) {
+                  <button
+                    type="button"
+                    (click)="toggleFormato(p, 'completoActivo')"
+                    [attr.aria-label]="'Pausar o activar botella completa de ' + p.nombre"
+                    title="Pausar/activar solo el frasco completo sin borrar su precio"
+                    class="rounded-full border px-3 py-1.5 text-xs font-medium transition active:scale-95 shadow-2xs"
+                    [class.border-[#191410]]="p.completoActivo !== false"
+                    [class.bg-[#191410]]="p.completoActivo !== false"
+                    [class.text-[#C8A96A]]="p.completoActivo !== false"
+                    [class.border-dashed]="p.completoActivo === false"
+                    [class.border-amber-500/50]="p.completoActivo === false"
+                    [class.bg-amber-50/80]="p.completoActivo === false"
+                    [class.text-amber-800]="p.completoActivo === false"
+                  >{{ p.completoActivo !== false ? 'Botella ✓' : 'Botella pausada' }}</button>
+                }
+
+                @if (p.volumenes.length > 0) {
+                  <button
+                    type="button"
+                    (click)="toggleFormato(p, 'decantsActivos')"
+                    [attr.aria-label]="'Pausar o activar decants de ' + p.nombre"
+                    title="Pausar/activar solo los decants sin borrar sus precios"
+                    class="rounded-full border px-3 py-1.5 text-xs font-medium transition active:scale-95 shadow-2xs"
+                    [class.border-[#C8A96A]]="p.decantsActivos !== false"
+                    [class.bg-[#efe9e0]]="p.decantsActivos !== false"
+                    [class.text-[#6d5228]]="p.decantsActivos !== false"
+                    [class.border-dashed]="p.decantsActivos === false"
+                    [class.border-amber-500/50]="p.decantsActivos === false"
+                    [class.bg-amber-50/80]="p.decantsActivos === false"
+                    [class.text-amber-800]="p.decantsActivos === false"
+                  >{{ p.decantsActivos !== false ? 'Decants ✓' : 'Decants pausados' }}</button>
+                }
               </div>
 
               <!-- Botones de Acción -->
@@ -1406,8 +1459,10 @@
 
             <!-- A. BOTELLA COMPLETA ORIGINAL (FRASCO SELLADO) - PRIORIDAD 1 -->
             <div class="rounded-2xl border p-4 transition-all duration-200"
-                 [class.border-[#C8A96A]]="b.completo?.precioBs !== null && b.completo?.precioBs !== undefined"
-                 [class.bg-[#fbfaf7]]="b.completo?.precioBs !== null && b.completo?.precioBs !== undefined"
+                 [class.border-[#C8A96A]]="b.completoActivo !== false && b.completo?.precioBs !== null && b.completo?.precioBs !== undefined"
+                 [class.bg-[#fbfaf7]]="b.completoActivo !== false && b.completo?.precioBs !== null && b.completo?.precioBs !== undefined"
+                 [class.border-amber-500/40]="b.completoActivo === false"
+                 [class.bg-amber-50/40]="b.completoActivo === false"
                  [class.border-black/10]="b.completo?.precioBs === null || b.completo?.precioBs === undefined"
                  [class.bg-white/60]="b.completo?.precioBs === null || b.completo?.precioBs === undefined">
               
@@ -1421,28 +1476,38 @@
                   <div>
                     <div class="flex items-center gap-2">
                       <h4 class="font-serif text-sm font-bold text-[#191410]">Botella Completa (Frasco Sellado)</h4>
-                      <span class="rounded-full bg-[#191410] px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-wider text-[#C8A96A]">Principal</span>
+                      @if (b.completoActivo === false && b.completo?.precioBs) {
+                        <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-wider text-amber-900">Pausada</span>
+                      } @else {
+                        <span class="rounded-full bg-[#191410] px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-wider text-[#C8A96A]">Principal</span>
+                      }
                     </div>
                     <p class="text-[11px] text-neutral-500">Caja sellada original de fábrica con celofán</p>
                   </div>
                 </div>
 
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2.5">
                   <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-[#191410]">
                     <input
                       type="checkbox"
-                      [checked]="b.completo?.precioBs !== null && b.completo?.precioBs !== undefined"
+                      [checked]="b.completoActivo !== false && b.completo?.precioBs !== null && b.completo?.precioBs !== undefined"
                       (change)="toggleTieneCompleto($any($event.target).checked)"
                       class="size-4 rounded accent-[#C8A96A] cursor-pointer"
                     />
-                    <span>Vender en frasco completo</span>
+                    <span>{{ b.completo?.precioBs ? (b.completoActivo !== false ? 'Botella activa en tienda' : 'Botella pausada (reactivar)') : 'Vender en frasco completo' }}</span>
                   </label>
                 </div>
               </div>
 
-              <!-- Inputs de Frasco Completo (si está activo) -->
+              @if (b.completoActivo === false && b.completo?.precioBs !== null && b.completo?.precioBs !== undefined) {
+                <div class="mt-3 rounded-xl border border-amber-500/30 bg-amber-50/90 px-3 py-2 text-[11px] text-amber-900">
+                  <strong>Botella completa pausada:</strong> su precio sigue guardado sin borrarse. Mientras esté pausada, si tiene decants activos aparecerá únicamente en la sección <strong>/decants</strong>.
+                </div>
+              }
+
+              <!-- Inputs de Frasco Completo (se muestran aunque esté pausado para no perder ni ocultar los datos) -->
               @if (b.completo?.precioBs !== null && b.completo?.precioBs !== undefined) {
-                <div class="mt-3.5 flex flex-wrap items-center gap-3.5 border-t border-black/6 pt-3.5">
+                <div class="mt-3.5 flex flex-wrap items-center gap-3.5 border-t border-black/6 pt-3.5 transition-opacity" [class.opacity-60]="b.completoActivo === false">
                   <div class="flex items-center gap-2">
                     <span class="text-[10px] font-bold uppercase tracking-wider text-[#8a6d42]">Tamaño:</span>
                     <div class="flex items-center gap-1.5 rounded-xl border border-black/10 bg-white px-3 py-1.5 focus-within:border-[#C8A96A]">
@@ -1512,35 +1577,73 @@
                       (Dejá "Antes" vacío si no está en descuento)
                     </span>
                   }
+
+                  <button
+                    type="button"
+                    (click)="limpiarPrecioCompleto()"
+                    class="ml-auto text-[11px] text-neutral-400 underline underline-offset-2 hover:text-red-600 transition"
+                    title="Borrar el precio de botella por completo"
+                  >Borrar precio</button>
                 </div>
               }
             </div>
 
             <!-- B. DECANTS FRACCIONADOS (OPCIONALES) -->
-            <div class="mt-4 rounded-2xl border border-black/10 bg-white/70 p-4">
+            <div
+              class="mt-4 rounded-2xl border p-4 transition-all duration-200"
+              [class.border-black/10]="b.decantsActivos !== false"
+              [class.bg-white/70]="b.decantsActivos !== false"
+              [class.border-amber-500/40]="b.decantsActivos === false"
+              [class.bg-amber-50/40]="b.decantsActivos === false"
+            >
               <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
                 <div class="flex items-center gap-3">
                   <div class="grid size-10 place-items-center rounded-xl border border-black/8 bg-[#efe9e0]/60 text-[#8a6d42]">
                     <svg class="size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l1 6H5l1-6Z"/><path d="M5 9v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg>
                   </div>
                   <div>
-                    <h4 class="font-serif text-sm font-bold text-[#191410]">Decants de Muestra (Opcional)</h4>
+                    <div class="flex items-center gap-2">
+                      <h4 class="font-serif text-sm font-bold text-[#191410]">Decants de Muestra (Opcional)</h4>
+                      @if (b.decantsActivos === false && b.volumenes.length > 0) {
+                        <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-wider text-amber-900">Pausados</span>
+                      }
+                    </div>
                     <p class="text-[11px] text-neutral-500">Fraccionados en atomizadores de vidrio (ej. 6, 10, 20 ml). También admiten precio anterior tachado.</p>
                   </div>
                 </div>
 
-                <button
-                  (click)="addVolumen()"
-                  type="button"
-                  class="inline-flex items-center gap-1.5 rounded-xl border border-[#C8A96A] bg-[#efe9e0]/60 px-3 py-1.5 text-xs font-semibold text-[#8a6d42] hover:bg-[#C8A96A] hover:text-[#191410] transition-all active:scale-95 cursor-pointer"
-                >
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                  <span>+ Añadir decant</span>
-                </button>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  @if (b.volumenes.length > 0) {
+                    <label class="inline-flex items-center gap-2 rounded-xl border border-black/10 bg-white px-3 py-1.5 cursor-pointer text-xs font-semibold text-[#191410] hover:border-[#C8A96A]">
+                      <input
+                        type="checkbox"
+                        [checked]="b.decantsActivos !== false"
+                        (change)="toggleDecantsActivos($any($event.target).checked)"
+                        class="size-4 rounded accent-[#C8A96A] cursor-pointer"
+                      />
+                      <span>{{ b.decantsActivos !== false ? 'Decants activos en tienda' : 'Decants pausados (reactivar)' }}</span>
+                    </label>
+                  }
+
+                  <button
+                    (click)="addVolumen()"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 rounded-xl border border-[#C8A96A] bg-[#efe9e0]/60 px-3 py-1.5 text-xs font-semibold text-[#8a6d42] hover:bg-[#C8A96A] hover:text-[#191410] transition-all active:scale-95 cursor-pointer"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span>+ Añadir decant</span>
+                  </button>
+                </div>
               </div>
 
+              @if (b.decantsActivos === false && b.volumenes.length > 0) {
+                <div class="mb-3 rounded-xl border border-amber-500/30 bg-amber-50/90 px-3 py-2 text-[11px] text-amber-900">
+                  <strong>Decants pausados:</strong> los {{ b.volumenes.length }} tamaños y precios siguen guardados, pero no se muestran en la tienda ni en <strong>/decants</strong> hasta que vuelvas a activarlos.
+                </div>
+              }
+
               @if (b.volumenes.length > 0) {
-                <div class="flex flex-wrap items-center gap-3 pt-2">
+                <div class="flex flex-wrap items-center gap-3 pt-2 transition-opacity" [class.opacity-60]="b.decantsActivos === false">
                   @for (v of b.volumenes; track $index) {
                     <div class="flex flex-wrap items-center gap-2 rounded-2xl border border-black/10 bg-white p-2 shadow-xs transition hover:border-[#C8A96A]/60">
                       <!-- Input de ML -->

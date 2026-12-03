@@ -142,7 +142,7 @@
                                 {{ nombreCorto(cp) }}
                               </p>
                               <div class="mt-0.5 flex flex-wrap items-baseline gap-1.5 tabular-nums">
-                                @if (cp.completo?.precioBs) {
+                                @if (tieneCompletoActivo(cp)) {
                                   <span class="font-serif text-sm font-semibold text-[#191410]">Bs {{ cp.completo.precioBs }}</span>
                                   @if (tienePromo(cp.completo.precioBs, cp.completo.precioAnteriorBs)) {
                                     <span class="font-serif text-xs font-medium text-neutral-500 line-through decoration-[#8a6d42]/75 decoration-[1.5px]">Bs {{ cp.completo.precioAnteriorBs }}</span>
@@ -202,7 +202,7 @@
                         <!-- Bloque de Precio: Perfume Principal + Decants Subordinados -->
                         <div class="mt-5 pt-4 border-t border-black/8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3.5">
                           <div>
-                            @if (p.completo?.precioBs) {
+                            @if (tieneCompletoActivo(p)) {
                               <span class="block text-[8.5px] font-bold uppercase tracking-[0.24em] text-[#8a6d42]">
                                 Perfume Original · Frasco {{ p.completo.ml ? p.completo.ml + 'ml' : 'Sellado' }}
                               </span>
@@ -253,7 +253,7 @@
                             }
                           </div>
 
-                          @if (p.volumenes.length > 0) {
+                          @if (tieneDecantsActivos(p)) {
                             <div class="flex flex-col items-start sm:items-end gap-1.5 pt-2 sm:pt-0 border-t sm:border-t-0 border-black/5">
                               <div class="flex items-center gap-1.5">
                                 <span class="size-1 rounded-full bg-[#C8A96A]"></span>
@@ -262,7 +262,7 @@
                                 </span>
                               </div>
                               <div class="flex flex-wrap items-center gap-1.5">
-                                @for (v of p.volumenes; track v.ml) {
+                                @for (v of volumenesActivos(p); track v.ml) {
                                   <span class="inline-flex items-center gap-1 rounded-lg border border-black/10 bg-[#efe9e0]/80 px-2.5 py-1 text-[9.5px] font-bold text-[#191410] tabular-nums shadow-2xs">
                                     <span>{{ v.ml }}ml</span>
                                     <span class="text-black/30 font-normal">·</span>
@@ -446,7 +446,7 @@
 
                 <div class="mt-4 flex items-end justify-between border-t border-black/6 pt-3 gap-2">
                   <div class="min-w-0">
-                    @if (p.completo?.precioBs) {
+                    @if (tieneCompletoActivo(p)) {
                       <span class="block text-[7.5px] font-bold uppercase tracking-[0.18em] text-[#8a6d42] truncate">
                         Perfume {{ p.completo.ml ? p.completo.ml + 'ml' : 'Original' }}
                       </span>
@@ -475,7 +475,7 @@
                         }
                       </div>
                     }
-                    @if (p.volumenes.length > 0 && p.completo?.precioBs) {
+                    @if (tieneDecantsActivos(p) && tieneCompletoActivo(p)) {
                       <span class="block text-[8.5px] text-neutral-500 font-sans mt-0.5 truncate">
                         Decant desde <strong class="text-[#8a6d42] font-serif tabular-nums">Bs {{ precioMin(p) }}</strong>
                       </span>

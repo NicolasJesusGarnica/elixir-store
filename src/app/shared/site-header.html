@@ -91,7 +91,7 @@
 
                     <!-- Precio -->
                     <div class="shrink-0 text-right tabular-nums">
-                      @if (s.completo?.precioBs) {
+                      @if (tieneCompletoActivo(s)) {
                         <span class="block text-[8px] font-bold uppercase tracking-[0.15em] text-neutral-400">Botella {{ s.completo.ml || 100 }}ml</span>
                         @if (tienePromo(s.completo.precioBs, s.completo.precioAnteriorBs)) {
                           <span class="mr-1 text-[11px] text-neutral-400 line-through">Bs {{ s.completo.precioAnteriorBs }}</span>
@@ -240,7 +240,7 @@
                   </div>
 
                   <div class="shrink-0 text-right tabular-nums">
-                    @if (s.completo?.precioBs) {
+                    @if (tieneCompletoActivo(s)) {
                       @if (tienePromo(s.completo.precioBs, s.completo.precioAnteriorBs)) {
                         <span class="block text-[10px] text-neutral-400 line-through">Bs {{ s.completo.precioAnteriorBs }}</span>
                       }

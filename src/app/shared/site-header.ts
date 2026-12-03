@@ -2,7 +2,7 @@ import { Component, ElementRef, HostListener, computed, inject, signal } from '@
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { CartService } from '../core/cart.service';
 import { PerfumesService } from '../core/perfumes.service';
-import { Perfume, precioMin, volumenMinPrecio, tienePromo } from '../core/perfume.model';
+import { Perfume, precioMin, volumenMinPrecio, tienePromo, tieneCompletoActivo, tieneDecantsActivos } from '../core/perfume.model';
 
 function normalizar(texto: string): string {
   return texto
@@ -24,6 +24,8 @@ export class SiteHeader {
   readonly precioMin = precioMin;
   readonly volumenMinPrecio = volumenMinPrecio;
   readonly tienePromo = tienePromo;
+  readonly tieneCompletoActivo = tieneCompletoActivo;
+  readonly tieneDecantsActivos = tieneDecantsActivos;
 
   menuOpen = signal(false);
   query = signal('');
@@ -33,6 +35,7 @@ export class SiteHeader {
     const terminos = normalizar(this.query().trim()).split(/\s+/).filter(Boolean);
     if (!terminos.length) return [];
     return this.svc.productos().filter((p) => {
+      if (!tieneCompletoActivo(p) && !tieneDecantsActivos(p)) return false;
       const notas = p.notas
         ? [...(p.notas.salida ?? []), ...(p.notas.corazon ?? []), ...(p.notas.fondo ?? [])]
         : [];

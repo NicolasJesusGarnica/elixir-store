@@ -85,13 +85,21 @@ export function datosProducto(p: {
   imagenes: string[];
   volumenes: { ml: number; precioBs: number }[];
   completo?: { ml?: number | null; precioBs?: number | null };
+  completoActivo?: boolean;
+  decantsActivos?: boolean;
 }): unknown {
-  const precio = p.volumenes.length
-    ? Math.min(...p.volumenes.map((v) => v.precioBs))
-    : (p.completo?.precioBs ?? 0);
+  const volsActivos = p.decantsActivos !== false ? p.volumenes : [];
+  const completoPrecio =
+    p.completoActivo !== false && typeof p.completo?.precioBs === 'number' && p.completo.precioBs > 0
+      ? p.completo.precioBs
+      : 0;
 
-  const maxPrecio = p.volumenes.length
-    ? Math.max(...p.volumenes.map((v) => v.precioBs))
+  const precio = volsActivos.length
+    ? Math.min(...volsActivos.map((v) => v.precioBs))
+    : completoPrecio;
+
+  const maxPrecio = volsActivos.length
+    ? Math.max(...volsActivos.map((v) => v.precioBs), completoPrecio || 0)
     : precio;
 
   return {

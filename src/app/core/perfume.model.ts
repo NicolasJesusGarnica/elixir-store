@@ -43,6 +43,10 @@ export interface Perfume {
   volumenes: Volumen[];
   /** Perfume completo: precio actual y opcional precio anterior tachado. */
   completo: { ml: number; precioBs: number | null; precioAnteriorBs?: number | null };
+  /** Controla si el frasco completo está visible/en venta en la tienda sin borrar su precio. */
+  completoActivo?: boolean;
+  /** Controla si los decants están visibles/en venta en la tienda sin borrar sus precios. */
+  decantsActivos?: boolean;
   /** Si es true, muestra badge opcional con porcentaje de descuento (ej. -20%). */
   mostrarDescuento?: boolean;
   activo: boolean;
@@ -51,18 +55,36 @@ export interface Perfume {
   stock_inventario?: number;
 }
 
+/** True si el frasco completo tiene precio válido y no fue pausado en admin. */
+export function tieneCompletoActivo(p: Perfume): boolean {
+  return (
+    p.completoActivo !== false &&
+    typeof p.completo?.precioBs === 'number' &&
+    p.completo.precioBs > 0
+  );
+}
+
+/** Lista de decants visibles/activos para la tienda (vacía si están pausados). */
+export function volumenesActivos(p: Perfume): Volumen[] {
+  return p.decantsActivos !== false ? (p.volumenes ?? []) : [];
+}
+
+/** True si hay al menos un decant activo disponible para la tienda. */
+export function tieneDecantsActivos(p: Perfume): boolean {
+  return volumenesActivos(p).length > 0;
+}
+
 export function precioMin(p: Perfume): number {
-  const precios = p.volumenes.map((v) => v.precioBs);
+  const precios = volumenesActivos(p).map((v) => v.precioBs);
   if (precios.length) return Math.min(...precios);
-  return typeof p.completo?.precioBs === 'number' && p.completo.precioBs > 0
-    ? p.completo.precioBs
-    : 0;
+  return tieneCompletoActivo(p) ? (p.completo.precioBs as number) : 0;
 }
 
 export function precioMax(p: Perfume): number {
-  const precios = [...p.volumenes.map((v) => v.precioBs), p.completo.precioBs].filter(
-    (n): n is number => typeof n === 'number'
-  );
+  const precios = [
+    ...volumenesActivos(p).map((v) => v.precioBs),
+    tieneCompletoActivo(p) ? p.completo.precioBs : null,
+  ].filter((n): n is number => typeof n === 'number');
   return precios.length ? Math.max(...precios) : 0;
 }
 
@@ -102,7 +124,7 @@ export function mejorVolumen(volumenes: Volumen[]): Volumen | null {
 
 /** Bs por ml del volumen mas barato: el titular del producto. */
 export function mejorPrecioMl(p: Perfume): number {
-  const v = mejorVolumen(p.volumenes);
+  const v = mejorVolumen(volumenesActivos(p));
   return v ? porMl(v) : 0;
 }
 
@@ -125,23 +147,28 @@ export function porcentajeDescuento(
   return Math.max(1, Math.round((((precioAnterior as number) - (precioActual as number)) / (precioAnterior as number)) * 100));
 }
 
-/** Decant con el menor precio actual (o null si no tiene decants). */
+/** Decant activo con el menor precio actual (o null si no tiene decants activos). */
 export function volumenMinPrecio(p: Perfume): Volumen | null {
-  if (!p.volumenes?.length) return null;
-  return p.volumenes.reduce((a, b) => (b.precioBs < a.precioBs ? b : a));
+  const vols = volumenesActivos(p);
+  if (!vols.length) return null;
+  return vols.reduce((a, b) => (b.precioBs < a.precioBs ? b : a));
 }
 
-/** True si el frasco completo o al menos un decant tiene precio anterior tachado activo. */
+/** True si el frasco completo activo o al menos un decant activo tiene precio anterior tachado. */
 export function perfumeTienePromo(p: Perfume): boolean {
-  if (tienePromo(p.completo?.precioBs, p.completo?.precioAnteriorBs)) return true;
-  return (p.volumenes ?? []).some((v) => tienePromo(v.precioBs, v.precioAnteriorBs));
+  if (tieneCompletoActivo(p) && tienePromo(p.completo?.precioBs, p.completo?.precioAnteriorBs)) {
+    return true;
+  }
+  return volumenesActivos(p).some((v) => tienePromo(v.precioBs, v.precioAnteriorBs));
 }
 
-/** Mayor porcentaje de descuento disponible entre frasco completo y decants. */
+/** Mayor porcentaje de descuento disponible entre frasco completo activo y decants activos. */
 export function maxDescuentoPerfume(p: Perfume): number {
   const descuentos = [
-    porcentajeDescuento(p.completo?.precioBs, p.completo?.precioAnteriorBs),
-    ...(p.volumenes ?? []).map((v) => porcentajeDescuento(v.precioBs, v.precioAnteriorBs)),
+    tieneCompletoActivo(p)
+      ? porcentajeDescuento(p.completo?.precioBs, p.completo?.precioAnteriorBs)
+      : 0,
+    ...volumenesActivos(p).map((v) => porcentajeDescuento(v.precioBs, v.precioAnteriorBs)),
   ];
   return descuentos.length ? Math.max(...descuentos) : 0;
 }
