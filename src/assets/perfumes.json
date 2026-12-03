@@ -1043,7 +1043,7 @@
     ],
     "completo": {
       "ml": 100,
-      "precioBs": 600
+      "precioBs": 660
     },
     "activo": true,
     "nuevo": false,
@@ -1149,7 +1149,7 @@
     ],
     "completo": {
       "ml": 100,
-      "precioBs": 460
+      "precioBs": 490
     },
     "activo": true,
     "nuevo": false,
@@ -1325,9 +1325,9 @@
     ],
     "completo": {
       "ml": 100,
-      "precioBs": null
+      "precioBs": 520
     },
-    "activo": true,
+    "activo": false,
     "nuevo": false,
     "destacado": false
   },
@@ -1638,7 +1638,7 @@
     "volumenes": [],
     "completo": {
       "ml": 100,
-      "precioBs": 690
+      "precioBs": 750
     },
     "activo": true,
     "nuevo": false,
@@ -3660,7 +3660,7 @@
     ],
     "completo": {
       "ml": 100,
-      "precioBs": 750
+      "precioBs": 850
     },
     "activo": true,
     "nuevo": false,
@@ -3738,7 +3738,7 @@
     "volumenes": [],
     "completo": {
       "ml": 100,
-      "precioBs": 790
+      "precioBs": 890
     },
     "activo": true,
     "nuevo": false,
@@ -3903,7 +3903,7 @@
     ],
     "completo": {
       "ml": 100,
-      "precioBs": 590
+      "precioBs": 650
     },
     "activo": true,
     "nuevo": false,
@@ -3973,7 +3973,7 @@
     "volumenes": [],
     "completo": {
       "ml": 236,
-      "precioBs": 145
+      "precioBs": 170
     },
     "activo": true,
     "nuevo": false,
@@ -5325,7 +5325,7 @@
     ],
     "completo": {
       "ml": 100,
-      "precioBs": 450
+      "precioBs": 460
     },
     "activo": true,
     "nuevo": false,
@@ -7076,7 +7076,7 @@
     ],
     "completo": {
       "ml": 100,
-      "precioBs": 920
+      "precioBs": 990
     },
     "activo": true,
     "nuevo": false,
@@ -9509,7 +9509,7 @@
     "volumenes": [],
     "completo": {
       "ml": 100,
-      "precioBs": 1190
+      "precioBs": 1330
     },
     "activo": true,
     "nuevo": false,
@@ -9846,7 +9846,7 @@
     "volumenes": [],
     "completo": {
       "ml": 100,
-      "precioBs": 1350
+      "precioBs": 1490
     },
     "activo": true,
     "nuevo": false,
@@ -9915,7 +9915,7 @@
     "volumenes": [],
     "completo": {
       "ml": 100,
-      "precioBs": 1050
+      "precioBs": 1100
     },
     "activo": true,
     "nuevo": false,
@@ -9984,7 +9984,7 @@
     "volumenes": [],
     "completo": {
       "ml": 80,
-      "precioBs": 1330
+      "precioBs": 1400
     },
     "activo": true,
     "nuevo": false,
@@ -14161,9 +14161,9 @@
   },
   {
     "id": "game_of_spades_art_of_nature_ii",
-    "nombre": "GAME OF SPADES ART OF NATURE II",
-    "marca": "Game of Spades",
-    "tipo": "Diseñador",
+    "nombre": "LATTAFA ART OF NATURE II",
+    "marca": "Lattafa",
+    "tipo": "Árabe",
     "genero": "Hombre",
     "descripcion": "Armonía versátil y sofisticada que equilibra frescura aromática con una base amaderada de alta distinción.",
     "etiquetas": [
@@ -14661,7 +14661,7 @@
       "ml": 100,
       "precioBs": 1210
     },
-    "activo": true,
+    "activo": false,
     "nuevo": false,
     "destacado": false
   },
@@ -14732,7 +14732,7 @@
       "ml": 125,
       "precioBs": 1200
     },
-    "activo": true,
+    "activo": false,
     "nuevo": false,
     "destacado": false
   },
@@ -16568,7 +16568,7 @@
     "volumenes": [],
     "completo": {
       "ml": 100,
-      "precioBs": 1700
+      "precioBs": 1750
     },
     "activo": true,
     "nuevo": false,
@@ -16722,8 +16722,8 @@
     ],
     "volumenes": [],
     "completo": {
-      "ml": 100,
-      "precioBs": 1600
+      "ml": 80,
+      "precioBs": 1700
     },
     "activo": true,
     "nuevo": false,
@@ -20012,7 +20012,7 @@
     ],
     "completo": {
       "ml": 100,
-      "precioBs": 350
+      "precioBs": 400
     },
     "activo": true,
     "nuevo": false,
@@ -20455,7 +20455,7 @@
     "volumenes": [],
     "completo": {
       "ml": 90,
-      "precioBs": 260
+      "precioBs": 300
     },
     "activo": true,
     "nuevo": false,
@@ -22102,7 +22102,7 @@
     "volumenes": [],
     "completo": {
       "ml": 60,
-      "precioBs": 250
+      "precioBs": 320
     },
     "activo": true,
     "nuevo": false,
@@ -22174,7 +22174,7 @@
     "volumenes": [],
     "completo": {
       "ml": 100,
-      "precioBs": 300
+      "precioBs": 320
     },
     "activo": true,
     "nuevo": false,
@@ -31758,7 +31758,7 @@
     ],
     "completo": {
       "ml": 100,
-      "precioBs": 790
+      "precioBs": 850
     },
     "activo": true,
     "nuevo": false,
@@ -31913,7 +31913,7 @@
     ],
     "completo": {
       "ml": 100,
-      "precioBs": 420
+      "precioBs": 550
     },
     "activo": true,
     "nuevo": false,
@@ -31998,7 +31998,7 @@
     ],
     "completo": {
       "ml": 100,
-      "precioBs": 400
+      "precioBs": 540
     },
     "activo": true,
     "nuevo": false,
@@ -32339,7 +32339,7 @@
     ],
     "completo": {
       "ml": 60,
-      "precioBs": 260
+      "precioBs": 330
     },
     "activo": true,
     "nuevo": false,
@@ -32990,7 +32990,7 @@
     ],
     "completo": {
       "ml": 100,
-      "precioBs": null
+      "precioBs": 1610
     },
     "activo": true,
     "nuevo": false,
@@ -34765,7 +34765,7 @@
     "volumenes": [],
     "completo": {
       "ml": 150,
-      "precioBs": 620
+      "precioBs": 640
     },
     "activo": true,
     "nuevo": false,
@@ -35990,9 +35990,9 @@
     "volumenes": [],
     "completo": {
       "ml": 236,
-      "precioBs": 145
+      "precioBs": 170
     },
-    "activo": false,
+    "activo": true,
     "nuevo": false,
     "destacado": false
   },
@@ -36059,9 +36059,9 @@
     "volumenes": [],
     "completo": {
       "ml": 236,
-      "precioBs": 145
+      "precioBs": 170
     },
-    "activo": false,
+    "activo": true,
     "nuevo": false,
     "destacado": false
   },
@@ -36132,9 +36132,9 @@
     "volumenes": [],
     "completo": {
       "ml": 236,
-      "precioBs": 160
+      "precioBs": 170
     },
-    "activo": false,
+    "activo": true,
     "nuevo": false,
     "destacado": false
   },
@@ -36274,9 +36274,9 @@
     "volumenes": [],
     "completo": {
       "ml": 100,
-      "precioBs": 750
+      "precioBs": 890
     },
-    "activo": false,
+    "activo": true,
     "nuevo": false,
     "destacado": false
   },
@@ -38157,9 +38157,9 @@
     "volumenes": [],
     "completo": {
       "ml": 100,
-      "precioBs": 250
+      "precioBs": 350
     },
-    "activo": false,
+    "activo": true,
     "nuevo": false,
     "destacado": false
   },
@@ -38229,7 +38229,7 @@
     "volumenes": [],
     "completo": {
       "ml": 100,
-      "precioBs": 300
+      "precioBs": 320
     },
     "activo": false,
     "nuevo": false,
@@ -38595,9 +38595,9 @@
     "volumenes": [],
     "completo": {
       "ml": 100,
-      "precioBs": 800
+      "precioBs": 850
     },
-    "activo": false,
+    "activo": true,
     "nuevo": false,
     "destacado": false
   },
@@ -39330,9 +39330,9 @@
     "volumenes": [],
     "completo": {
       "ml": 100,
-      "precioBs": 2800
+      "precioBs": 3100
     },
-    "activo": false,
+    "activo": true,
     "nuevo": false,
     "destacado": false
   },
@@ -40259,9 +40259,9 @@
     "volumenes": [],
     "completo": {
       "ml": 200,
-      "precioBs": 530
+      "precioBs": 610
     },
-    "activo": false,
+    "activo": true,
     "nuevo": false,
     "destacado": false
   },
@@ -40590,6 +40590,5739 @@
     },
     "activo": false,
     "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "scandal_edt",
+    "volumenes": [],
+    "genero": "Hombre",
+    "clima": {
+      "primavera": 80,
+      "verano": 90,
+      "invierno": 30,
+      "dia": 85,
+      "noche": 50,
+      "otono": 50
+    },
+    "nuevo": true,
+    "etiquetas": [
+      "Dulce",
+      "Amaderada"
+    ],
+    "activo": true,
+    "completo": {
+      "precioBs": 1320,
+      "ml": 100
+    },
+    "destacado": false,
+    "nombre": "Scandal Edt",
+    "marca": "Jean Paul Gaultier",
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "salvia esclarea"
+      ],
+      "corazon": [
+        "Caramelo",
+        "haba tonka"
+      ],
+      "fondo": [
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "Citrus",
+        "porcentaje": 100,
+        "color": "#DCA427"
+      },
+      {
+        "nombre": "Aromatic",
+        "porcentaje": 80,
+        "color": "#558E77"
+      },
+      {
+        "nombre": "Woody",
+        "porcentaje": 60,
+        "color": "#7E522F"
+      }
+    ],
+    "descripcion": "Scandal Pour Homme Eau de Toilette (EDT) de Jean Paul Gaultier es una fragancia masculina de la familia amaderada oriental.",
+    "tipo": "Diseñador",
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/1796162615722-Scandal-Edt.webp"
+    ]
+  },
+  {
+    "id": "ariana_grande_ari_edp",
+    "nombre": "ARIANA GRANDE ARI",
+    "marca": "Ariana Grande",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Fragancia original de Ariana Grande. Elegancia y presencia magnética con notas seleccionadas de alta calidad.",
+    "etiquetas": [
+      "Diseñador",
+      "Mujer",
+      "Frasco Sellado"
+    ],
+    "notas": {
+      "salida": [
+        "Frambuesa jugosa",
+        "Pera cristalina",
+        "Pomelo rosado"
+      ],
+      "corazon": [
+        "Orquídea de vainilla",
+        "Lirio de los valles (muguete)",
+        "Rosa suave"
+      ],
+      "fondo": [
+        "Malvavisco esponjoso dulce",
+        "Almizcle sedoso",
+        "Madera rubia"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "dulce",
+        "porcentaje": 100,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 90,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "floral",
+        "porcentaje": 75,
+        "color": "#E87EA1"
+      },
+      {
+        "nombre": "atalcado",
+        "porcentaje": 65,
+        "color": "#988E83"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/ariana_grande_ari_edp.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 690
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "ariana_grande_thank_u_next_edp",
+    "nombre": "ARIANA GRANDE THANK U NEXT",
+    "marca": "Ariana Grande",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Fragancia original de Ariana Grande. Elegancia y presencia magnética con notas seleccionadas de alta calidad.",
+    "etiquetas": [
+      "Diseñador",
+      "Mujer",
+      "Frasco Sellado"
+    ],
+    "notas": {
+      "salida": [
+        "Frambuesa jugosa brillante",
+        "Pera blanca crujiente"
+      ],
+      "corazon": [
+        "Crema de coco tropical",
+        "Pétalos de rosa rosa"
+      ],
+      "fondo": [
+        "Macarons franceses dulces",
+        "Almizcle aterciopelado"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "dulce",
+        "porcentaje": 100,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "coco",
+        "porcentaje": 88,
+        "color": "#86888A"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 80,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "avainillado",
+        "porcentaje": 70,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "rosa",
+        "porcentaje": 58,
+        "color": "#D27B9B"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/ariana_grande_thank_u_next_edp.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 790
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "ariana_grande_sweet_like_candy_edp",
+    "nombre": "ARIANA GRANDE SWEET LIKE CANDY",
+    "marca": "Ariana Grande",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Fragancia original de Ariana Grande. Elegancia y presencia magnética con notas seleccionadas de alta calidad.",
+    "etiquetas": [
+      "Diseñador",
+      "Mujer",
+      "Frasco Sellado"
+    ],
+    "notas": {
+      "salida": [
+        "Zarzamora azucarada",
+        "Pera jugosa",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Crema batida dulce",
+        "Malvavisco",
+        "Grosellas negras",
+        "Flor de madreselva",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Vainilla de Madagascar",
+        "Madera de cachemira"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "dulce",
+        "porcentaje": 100,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 88,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "avainillado",
+        "porcentaje": 78,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "lactónico",
+        "porcentaje": 68,
+        "color": "#86888A"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/ariana_grande_sweet_like_candy_edp.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 590
+    },
+    "activo": false,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "ariana_grande_cloud_intense_tester",
+    "nombre": "ARIANA GRANDE CLOUD INTENSE TESTER",
+    "marca": "Ariana Grande",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Intensidad de carácter oriental y místico: maderas nobles, cuero ahumado y resinas cálidas que proyectan un aura imponente.",
+    "etiquetas": [
+      "Amaderado",
+      "Cálido Especiado",
+      "Ámbar",
+      "Cuero"
+    ],
+    "notas": {
+      "salida": [
+        "Lavanda francesa",
+        "Pera dulce",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Crema batida densa",
+        "Praliné",
+        "Coco tostado",
+        "Orquídea de vainilla"
+      ],
+      "fondo": [
+        "Ambroxan cálido",
+        "Madera de cachemira",
+        "Almizcle",
+        "Maderas"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "dulce",
+        "porcentaje": 100,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "avainillado",
+        "porcentaje": 90,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "lactónico",
+        "porcentaje": 82,
+        "color": "#86888A"
+      },
+      {
+        "nombre": "ámbar",
+        "porcentaje": 74,
+        "color": "#C87D2A"
+      },
+      {
+        "nombre": "coco",
+        "porcentaje": 64,
+        "color": "#86888A"
+      }
+    ],
+    "clima": {
+      "invierno": 95,
+      "primavera": 40,
+      "verano": 15,
+      "otono": 90,
+      "dia": 35,
+      "noche": 95
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/ariana_grande_cloud_intense_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 750
+    },
+    "activo": true,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "ariana_grande_god_is_a_woman_tester",
+    "nombre": "ARIANA GRANDE GOD IS A WOMAN TESTER",
+    "marca": "Ariana Grande",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Armonía versátil y sofisticada que equilibra frescura aromática con una base amaderada de alta distinción.",
+    "etiquetas": [
+      "Aromático",
+      "Amaderado",
+      "Cítrico",
+      "Fresco Especiado"
+    ],
+    "notas": {
+      "salida": [
+        "Pera jugosa suculenta",
+        "Ambreta (almizcle vegetal)"
+      ],
+      "corazon": [
+        "Raíz de lirio de Florencia",
+        "Pétalos de rosa turca"
+      ],
+      "fondo": [
+        "Vainilla de Madagascar",
+        "Madera de cedro blanco"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "afrutados",
+        "porcentaje": 100,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 85,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "almizclado",
+        "porcentaje": 78,
+        "color": "#A09F9C"
+      },
+      {
+        "nombre": "floral",
+        "porcentaje": 70,
+        "color": "#E87EA1"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/ariana_grande_god_is_a_woman_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 540
+    },
+    "activo": true,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "ariana_grande_mod_blush_tester",
+    "nombre": "ARIANA GRANDE MOD BLUSH TESTER",
+    "marca": "Ariana Grande",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Elegancia floral luminosa y cautivadora, donde pétalos aterciopelados se funden con toques frutales y almizcle puro.",
+    "etiquetas": [
+      "Floral",
+      "Dulce",
+      "Rosas",
+      "Afrutados"
+    ],
+    "notas": {
+      "salida": [
+        "Maracuyá exótico",
+        "Frambuesa madura",
+        "Pimienta rosa",
+        "Bergamota italiana"
+      ],
+      "corazon": [
+        "Pera rosada",
+        "Rosa de mayo",
+        "Magnolia elegante"
+      ],
+      "fondo": [
+        "Almizcle blanco",
+        "Dreamwood",
+        "Ambroxan"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "afrutados",
+        "porcentaje": 100,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "floral",
+        "porcentaje": 85,
+        "color": "#E87EA1"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 75,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "almizclado",
+        "porcentaje": 68,
+        "color": "#A09F9C"
+      }
+    ],
+    "clima": {
+      "invierno": 45,
+      "primavera": 95,
+      "verano": 70,
+      "otono": 60,
+      "dia": 85,
+      "noche": 60
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/ariana_grande_mod_blush_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 650
+    },
+    "activo": false,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "ariana_grande_moon_light_tester",
+    "nombre": "ARIANA GRANDE MOON LIGHT TESTER",
+    "marca": "Ariana Grande",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Armonía versátil y sofisticada que equilibra frescura aromática con una base amaderada de alta distinción.",
+    "etiquetas": [
+      "Aromático",
+      "Amaderado",
+      "Cítrico",
+      "Fresco Especiado"
+    ],
+    "notas": {
+      "salida": [
+        "Ciruela dulce madura",
+        "Grosellas negras"
+      ],
+      "corazon": [
+        "Malvavisco dulce",
+        "Peonía rosada fresca"
+      ],
+      "fondo": [
+        "Vainilla cremosa",
+        "Sándalo suave",
+        "Ámbar negro"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "afrutados",
+        "porcentaje": 100,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 88,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "avainillado",
+        "porcentaje": 78,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "atalcado",
+        "porcentaje": 65,
+        "color": "#988E83"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/ariana_grande_moon_light_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 550
+    },
+    "activo": true,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "ariana_grande_rem_tester",
+    "nombre": "ARIANA GRANDE R.E.M TESTER",
+    "marca": "Ariana Grande",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Armonía versátil y sofisticada que equilibra frescura aromática con una base amaderada de alta distinción.",
+    "etiquetas": [
+      "Aromático",
+      "Amaderado",
+      "Cítrico",
+      "Fresco Especiado"
+    ],
+    "notas": {
+      "salida": [
+        "Caramelo salado",
+        "Higo maduro",
+        "Membrillo dulce",
+        "Zefir"
+      ],
+      "corazon": [
+        "Lavanda francesa aromática",
+        "Flor del peral"
+      ],
+      "fondo": [
+        "Haba tonka tostada",
+        "Almizcle blanco",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "lavanda",
+        "porcentaje": 100,
+        "color": "#8076A3"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 88,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "atalcado",
+        "porcentaje": 78,
+        "color": "#988E83"
+      },
+      {
+        "nombre": "avainillado",
+        "porcentaje": 70,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "caramelo",
+        "porcentaje": 62,
+        "color": "#B86B2B"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/ariana_grande_rem_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 520
+    },
+    "activo": true,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "armaf_odyssey_homme",
+    "nombre": "ARMAF ODYSSEY HOMME",
+    "marca": "Armaf",
+    "tipo": "Árabe",
+    "genero": "Hombre",
+    "descripcion": "Elegancia oriental intensa que abre con vainilla y ámbar envolventes, corazón especiado con iris atalcado y un fondo profundo de cuero, sándalo y jazmín.",
+    "etiquetas": [
+      "Ámbar",
+      "Avainillado",
+      "Cálido Especiado",
+      "Cuero"
+    ],
+    "notas": {
+      "salida": [
+        "Vainilla",
+        "Ámbar",
+        "Cardamomo",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Notas orientales",
+        "Especias cálidas",
+        "Iris atalcado"
+      ],
+      "fondo": [
+        "Vainilla cremosa",
+        "Cuero",
+        "Jazmín",
+        "Sándalo",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "avainillado",
+        "porcentaje": 100,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "ámbar",
+        "porcentaje": 90,
+        "color": "#C87D2A"
+      },
+      {
+        "nombre": "cálido especiado",
+        "porcentaje": 78,
+        "color": "#AA331E"
+      },
+      {
+        "nombre": "atalcado",
+        "porcentaje": 66,
+        "color": "#BC9FC9"
+      },
+      {
+        "nombre": "cuero",
+        "porcentaje": 58,
+        "color": "#5E3A24"
+      }
+    ],
+    "clima": {
+      "invierno": 90,
+      "primavera": 55,
+      "verano": 25,
+      "otono": 90,
+      "dia": 40,
+      "noche": 95
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/armaf_odyssey_homme.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 490
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "armaf_odyssey_mega_100",
+    "nombre": "ARMAF ODYSSEY MEGA (100ML)",
+    "marca": "Armaf",
+    "tipo": "Árabe",
+    "genero": "Hombre",
+    "descripcion": "Fougère aromático vibrante y enérgico: apertura cítrica de jengibre y menta con corazón frutal de piña, salvia y bayas de enebro sobre maderas limpias.",
+    "etiquetas": [
+      "Aromático",
+      "Cítrico",
+      "Fresco Especiado",
+      "Amaderado"
+    ],
+    "notas": {
+      "salida": [
+        "Jengibre fresco",
+        "Bergamota",
+        "Menta",
+        "Limón",
+        "Naranja"
+      ],
+      "corazon": [
+        "Piña jugosa",
+        "Bayas de enebro",
+        "Salvia",
+        "Geranio"
+      ],
+      "fondo": [
+        "Haba tonka",
+        "Madera de cedro",
+        "Vetiver",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "aromático",
+        "porcentaje": 100,
+        "color": "#4A8B71"
+      },
+      {
+        "nombre": "cítrico",
+        "porcentaje": 88,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "fresco especiado",
+        "porcentaje": 78,
+        "color": "#4B8E6D"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 65,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 58,
+        "color": "#8D5524"
+      }
+    ],
+    "clima": {
+      "invierno": 45,
+      "primavera": 88,
+      "verano": 90,
+      "otono": 68,
+      "dia": 92,
+      "noche": 55
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/armaf_odyssey_mega_100.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 460
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "armaf_odyssey_spectra_100",
+    "nombre": "ARMAF ODYSSEY SPECTRA (100ML)",
+    "marca": "Armaf",
+    "tipo": "Árabe",
+    "genero": "Hombre",
+    "descripcion": "Moderno y aromatico: un fresco afrutado con fondo de musgo blanco y madera.",
+    "etiquetas": [
+      "Fresco",
+      "Aromatico",
+      "Moderno"
+    ],
+    "notas": {
+      "salida": [
+        "Mango Alfonso maduro",
+        "Lichi jugoso",
+        "Agua de coco fresca",
+        "Maracuyá"
+      ],
+      "corazon": [
+        "Flor de tiaré",
+        "Jazmín de playa",
+        "Frangipani hawaiano"
+      ],
+      "fondo": [
+        "Vainilla de Madagascar",
+        "Almizcle blanco solar",
+        "Madera de sándalo rubia"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "tropical",
+        "porcentaje": 100,
+        "color": "#E8A317"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 88,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 78,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "marino",
+        "porcentaje": 68,
+        "color": "#258BD2"
+      }
+    ],
+    "clima": {
+      "invierno": 85,
+      "primavera": 50,
+      "verano": 25,
+      "otono": 85,
+      "dia": 45,
+      "noche": 85
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/armaf_odyssey_spectra_100.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 350
+    },
+    "activo": false,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "armaf_cdn_intense_parfum_limited_900",
+    "nombre": "ARMAF CLUB DE NUIT INTENSE PARFUM LIMITED EDITION (BLANCO/ALT)",
+    "marca": "Armaf",
+    "tipo": "Árabe",
+    "genero": "Hombre",
+    "descripcion": "Concentración profunda y seductora diseñada para dejar una estela imborrable durante la noche.",
+    "etiquetas": [
+      "Ámbar",
+      "Cálido Especiado",
+      "Amaderado",
+      "Avainillado"
+    ],
+    "notas": {
+      "salida": [
+        "Limón de Amalfi vibrante",
+        "Piña tropical",
+        "Bergamota",
+        "Grosellas negras",
+        "Manzana verde"
+      ],
+      "corazon": [
+        "Abedul ahumado",
+        "Jazmín blanco",
+        "Rosa de mayo"
+      ],
+      "fondo": [
+        "Ámbar gris oceánico",
+        "Almizcle seductor",
+        "Pachulí terroso",
+        "Vainilla suave"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "cítrico",
+        "porcentaje": 100,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "ahumado",
+        "porcentaje": 88,
+        "color": "#565051"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 78,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 72,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "cuero",
+        "porcentaje": 60,
+        "color": "#6E4823"
+      }
+    ],
+    "clima": {
+      "invierno": 90,
+      "primavera": 45,
+      "verano": 20,
+      "otono": 85,
+      "dia": 35,
+      "noche": 95
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/armaf_cdn_intense_parfum_limited_900.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 105,
+      "precioBs": 900
+    },
+    "activo": false,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "av_mickey_mouse_body_spray_tester",
+    "nombre": "AV MICKEY MOUSE BODY SPRAY TESTER",
+    "marca": "Air-Val",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Fragancia original de Av Mickey Mouse. Elegancia y presencia magnética con notas seleccionadas de alta calidad.",
+    "etiquetas": [
+      "Diseñador",
+      "Unisex",
+      "Frasco Sellado"
+    ],
+    "notas": {
+      "salida": [
+        "Limón de Sicilia",
+        "Mandarina dulce",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Lavanda suave",
+        "Neroli",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Almizcle blanco",
+        "Madera de cedro limpia"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "cítrico",
+        "porcentaje": 100,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "fresco",
+        "porcentaje": 85,
+        "color": "#68B684"
+      },
+      {
+        "nombre": "aromático",
+        "porcentaje": 70,
+        "color": "#4A8B71"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/av_mickey_mouse_body_spray_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 200,
+      "precioBs": 45
+    },
+    "activo": true,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "av_mickey_mouse_edt_tester",
+    "nombre": "AV MICKEY MOUSE EDT TESTER",
+    "marca": "Air-Val",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Fragancia original de Av Mickey Mouse. Elegancia y presencia magnética con notas seleccionadas de alta calidad.",
+    "etiquetas": [
+      "Diseñador",
+      "Unisex",
+      "Frasco Sellado"
+    ],
+    "notas": {
+      "salida": [
+        "Limón de Sicilia",
+        "Mandarina dulce",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Lavanda suave",
+        "Neroli",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Almizcle blanco",
+        "Madera de cedro limpia"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "cítrico",
+        "porcentaje": 100,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "fresco",
+        "porcentaje": 85,
+        "color": "#68B684"
+      },
+      {
+        "nombre": "aromático",
+        "porcentaje": 70,
+        "color": "#4A8B71"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/av_mickey_mouse_edt_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 70
+    },
+    "activo": true,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "av_paw_patrol_body_spray_tester",
+    "nombre": "AV PAW PATROL BODY SPRAY TESTER",
+    "marca": "Air-Val",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Fragancia original de Av Paw Patrol. Elegancia y presencia magnética con notas seleccionadas de alta calidad.",
+    "etiquetas": [
+      "Diseñador",
+      "Hombre",
+      "Frasco Sellado"
+    ],
+    "notas": {
+      "salida": [
+        "Mandarina dulce",
+        "Limón suave",
+        "Manzana jugosa"
+      ],
+      "corazon": [
+        "Flor de azahar",
+        "Pera dulce"
+      ],
+      "fondo": [
+        "Almizcle blanco suave",
+        "Vainilla ligera"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "cítrico",
+        "porcentaje": 100,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 80,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "fresco",
+        "porcentaje": 70,
+        "color": "#68B684"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/av_paw_patrol_body_spray_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 200,
+      "precioBs": 45
+    },
+    "activo": true,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "av_eau_my_unicorn_edt_100_tester",
+    "nombre": "AV EAU MY UNICORN EDT TESTER",
+    "marca": "Air-Val",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Fragancia original de Av Eau My Unicorn. Elegancia y presencia magnética con notas seleccionadas de alta calidad.",
+    "etiquetas": [
+      "Diseñador",
+      "Mujer",
+      "Frasco Sellado"
+    ],
+    "notas": {
+      "salida": [
+        "Frambuesa silvestre",
+        "Fresas dulces",
+        "Pera cristalina"
+      ],
+      "corazon": [
+        "Rosa de mayo",
+        "Lirio blanco",
+        "Flor de azahar"
+      ],
+      "fondo": [
+        "Almizcle suave",
+        "Vainilla cremosa",
+        "Algodón de azúcar"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "afrutados",
+        "porcentaje": 100,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 88,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "floral",
+        "porcentaje": 75,
+        "color": "#E87EA1"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/av_eau_my_unicorn_edt_100_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 50
+    },
+    "activo": false,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "av_minnie_mouse_body_spray_tester",
+    "nombre": "AV MINNIE MOUSE BODY SPRAY TESTER",
+    "marca": "Air-Val",
+    "tipo": "Diseñador",
+    "genero": "Unisex",
+    "descripcion": "Fragancia original de Av Minnie Mouse. Elegancia y presencia magnética con notas seleccionadas de alta calidad.",
+    "etiquetas": [
+      "Diseñador",
+      "Unisex",
+      "Frasco Sellado"
+    ],
+    "notas": {
+      "salida": [
+        "Fresas maduras",
+        "Frambuesa",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Pétalos de rosa",
+        "Peonía",
+        "Gardenia"
+      ],
+      "fondo": [
+        "Vainilla suave",
+        "Almizcle blanco",
+        "Azúcar glass"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "floral",
+        "porcentaje": 100,
+        "color": "#E87EA1"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 85,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 75,
+        "color": "#FF384D"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/av_minnie_mouse_body_spray_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 200,
+      "precioBs": 45
+    },
+    "activo": false,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "av_spiderman_body_spray_tester",
+    "nombre": "AV SPIDERMAN BODY SPRAY TESTER",
+    "marca": "Air-Val",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Fragancia original de Av Spiderman. Elegancia y presencia magnética con notas seleccionadas de alta calidad.",
+    "etiquetas": [
+      "Diseñador",
+      "Unisex",
+      "Frasco Sellado"
+    ],
+    "notas": {
+      "salida": [
+        "Manzana crujiente",
+        "Mandarina ácida",
+        "Pimienta suave"
+      ],
+      "corazon": [
+        "Lavanda aromática",
+        "Nuez moscada",
+        "Romero"
+      ],
+      "fondo": [
+        "Madera de cedro",
+        "Sándalo",
+        "Ámbar gris suave"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "cítrico",
+        "porcentaje": 100,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "aromático",
+        "porcentaje": 85,
+        "color": "#4A8B71"
+      },
+      {
+        "nombre": "fresco especiado",
+        "porcentaje": 75,
+        "color": "#4B8E6D"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 65,
+        "color": "#8D5524"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/av_spiderman_body_spray_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 200,
+      "precioBs": 45
+    },
+    "activo": false,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "av_spiderman_edt_100",
+    "nombre": "AV SPIDERMAN EDT",
+    "marca": "Air-Val",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Fragancia original de Av Spiderman. Elegancia y presencia magnética con notas seleccionadas de alta calidad.",
+    "etiquetas": [
+      "Diseñador",
+      "Hombre",
+      "Frasco Sellado"
+    ],
+    "notas": {
+      "salida": [
+        "Manzana crujiente",
+        "Mandarina ácida",
+        "Pimienta suave"
+      ],
+      "corazon": [
+        "Lavanda aromática",
+        "Nuez moscada",
+        "Romero"
+      ],
+      "fondo": [
+        "Madera de cedro",
+        "Sándalo",
+        "Ámbar gris suave"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "cítrico",
+        "porcentaje": 100,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "aromático",
+        "porcentaje": 85,
+        "color": "#4A8B71"
+      },
+      {
+        "nombre": "fresco especiado",
+        "porcentaje": 75,
+        "color": "#4B8E6D"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 65,
+        "color": "#8D5524"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/av_spiderman_edt_100.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 130
+    },
+    "activo": false,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "av_spiderman_premium_edt_100",
+    "nombre": "AV SPIDERMAN PREMIUM EDT",
+    "marca": "Air-Val",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Fragancia original de Av Spiderman. Elegancia y presencia magnética con notas seleccionadas de alta calidad.",
+    "etiquetas": [
+      "Diseñador",
+      "Hombre",
+      "Frasco Sellado"
+    ],
+    "notas": {
+      "salida": [
+        "Manzana crujiente",
+        "Mandarina ácida",
+        "Pimienta suave"
+      ],
+      "corazon": [
+        "Lavanda aromática",
+        "Nuez moscada",
+        "Romero"
+      ],
+      "fondo": [
+        "Madera de cedro",
+        "Sándalo",
+        "Ámbar gris suave"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "cítrico",
+        "porcentaje": 100,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "aromático",
+        "porcentaje": 85,
+        "color": "#4A8B71"
+      },
+      {
+        "nombre": "fresco especiado",
+        "porcentaje": 75,
+        "color": "#4B8E6D"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 65,
+        "color": "#8D5524"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/av_spiderman_premium_edt_100.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 145
+    },
+    "activo": false,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "azzaro_the_most_wanted_intense_edt",
+    "nombre": "AZZARO THE MOST WANTED INTENSE EDT",
+    "marca": "Azzaro",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Interpretación fresca y mineral del fougère moderno: bergamota verde y cardamomo luminoso sobre lavanda aromática y un fondo magnético de vetiver y licor de musgo.",
+    "etiquetas": [
+      "Aromático",
+      "Fresco Especiado",
+      "Amaderado",
+      "Cítrico"
+    ],
+    "notas": {
+      "salida": [
+        "Bergamota verde",
+        "Resina de elemí",
+        "Cardamomo"
+      ],
+      "corazon": [
+        "Lavanda fresca",
+        "Geranio aromático"
+      ],
+      "fondo": [
+        "Acorde licor de musgo",
+        "Vetiver",
+        "Maderas nobles"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "aromático",
+        "porcentaje": 100,
+        "color": "#4A8B71"
+      },
+      {
+        "nombre": "fresco especiado",
+        "porcentaje": 86,
+        "color": "#4B8E6D"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 76,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "cítrico",
+        "porcentaje": 68,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "terroso",
+        "porcentaje": 55,
+        "color": "#6C5B4B"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 72,
+      "otono": 82,
+      "dia": 78,
+      "noche": 75
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/azzaro_the_most_wanted_intense_edt.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 770
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "bharara_king_tester",
+    "nombre": "BHARARA KING TESTER",
+    "marca": "Bharara",
+    "tipo": "Nicho",
+    "genero": "Unisex",
+    "descripcion": "El rey de la familia: un oriental dulce y dominante, con un fondo ambarado y de vainilla que lo hace sentir con presencia constante.",
+    "etiquetas": [
+      "Oriental",
+      "Dulce",
+      "Intenso",
+      "Ambar"
+    ],
+    "notas": {
+      "salida": [
+        "Naranja dulce jugosa",
+        "Limón siciliano",
+        "Bergamota italiana"
+      ],
+      "corazon": [
+        "Notas afrutadas dulces exuberantes"
+      ],
+      "fondo": [
+        "Vainilla de Madagascar pura",
+        "Ámbar blanco radiante",
+        "Almizcle sensual"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "cítrico",
+        "porcentaje": 100,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 90,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 82,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "avainillado",
+        "porcentaje": 74,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "ámbar",
+        "porcentaje": 62,
+        "color": "#C87D2A"
+      }
+    ],
+    "clima": {
+      "invierno": 45,
+      "primavera": 85,
+      "verano": 75,
+      "otono": 70,
+      "dia": 75,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/bharara_king_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 770
+    },
+    "activo": true,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "calvin_klein_ck_be",
+    "nombre": "CALVIN KLEIN CK BE",
+    "marca": "Calvin Klein",
+    "tipo": "Diseñador",
+    "genero": "Unisex",
+    "descripcion": "Clásico unisex íntimo y limpio de almizcle floral amaderado: lavanda y hierba verde fresca con melocotón blanco sobre sándalo cremoso y vainilla suave.",
+    "etiquetas": [
+      "Almizclado",
+      "Aromático",
+      "Verde",
+      "Amaderado"
+    ],
+    "notas": {
+      "salida": [
+        "Lavanda",
+        "Notas verdes",
+        "Bergamota",
+        "Menta",
+        "Enebro de Virginia",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Hierba verde",
+        "Melocotón (durazno)",
+        "Jazmín",
+        "Fresia",
+        "Magnolia",
+        "Orquídea"
+      ],
+      "fondo": [
+        "Almizcle limpio",
+        "Sándalo",
+        "Cedro",
+        "Vainilla",
+        "Ámbar",
+        "Opopónaco"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "almizclado",
+        "porcentaje": 100,
+        "color": "#797E87"
+      },
+      {
+        "nombre": "aromático",
+        "porcentaje": 84,
+        "color": "#4A8B71"
+      },
+      {
+        "nombre": "verde",
+        "porcentaje": 74,
+        "color": "#4F9456"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 66,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "atalcado",
+        "porcentaje": 58,
+        "color": "#BC9FC9"
+      }
+    ],
+    "clima": {
+      "invierno": 35,
+      "primavera": 88,
+      "verano": 90,
+      "otono": 62,
+      "dia": 92,
+      "noche": 45
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/calvin_klein_ck_be.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 390
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "calvin_klein_ck_be_tester",
+    "nombre": "CALVIN KLEIN CK BE TESTER",
+    "marca": "Calvin Klein",
+    "tipo": "Diseñador",
+    "genero": "Unisex",
+    "descripcion": "Clásico unisex íntimo y limpio de almizcle floral amaderado: lavanda y hierba verde fresca con melocotón blanco sobre sándalo cremoso y vainilla suave.",
+    "etiquetas": [
+      "Almizclado",
+      "Aromático",
+      "Verde",
+      "Amaderado"
+    ],
+    "notas": {
+      "salida": [
+        "Lavanda",
+        "Notas verdes",
+        "Bergamota",
+        "Menta",
+        "Enebro de Virginia",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Hierba verde",
+        "Melocotón (durazno)",
+        "Jazmín",
+        "Fresia",
+        "Magnolia",
+        "Orquídea"
+      ],
+      "fondo": [
+        "Almizcle limpio",
+        "Sándalo",
+        "Cedro",
+        "Vainilla",
+        "Ámbar",
+        "Opopónaco"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "almizclado",
+        "porcentaje": 100,
+        "color": "#797E87"
+      },
+      {
+        "nombre": "aromático",
+        "porcentaje": 84,
+        "color": "#4A8B71"
+      },
+      {
+        "nombre": "verde",
+        "porcentaje": 74,
+        "color": "#4F9456"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 66,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "atalcado",
+        "porcentaje": 58,
+        "color": "#BC9FC9"
+      }
+    ],
+    "clima": {
+      "invierno": 35,
+      "primavera": 88,
+      "verano": 90,
+      "otono": 62,
+      "dia": 92,
+      "noche": 45
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/calvin_klein_ck_be_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 300
+    },
+    "activo": true,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "carolina_herrera_212_men",
+    "nombre": "CAROLINA HERRERA 212 MEN",
+    "marca": "Carolina Herrera",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Armonía versátil y sofisticada que equilibra frescura aromática con una base amaderada de alta distinción.",
+    "etiquetas": [
+      "Aromático",
+      "Amaderado",
+      "Cítrico",
+      "Fresco Especiado"
+    ],
+    "notas": {
+      "salida": [
+        "Flor de azahar del naranjo",
+        "Flor de cactus",
+        "Bergamota fresca",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Lirio de los valles (muguete)",
+        "Jazmín blanco",
+        "Gardenia",
+        "Fresia",
+        "Camelia"
+      ],
+      "fondo": [
+        "Almizcle blanco aterciopelado",
+        "Madera de sándalo noble"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "floral blanco",
+        "porcentaje": 100,
+        "color": "#DDDCD7"
+      },
+      {
+        "nombre": "cítrico",
+        "porcentaje": 85,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "floral",
+        "porcentaje": 78,
+        "color": "#E87EA1"
+      },
+      {
+        "nombre": "atalcado",
+        "porcentaje": 65,
+        "color": "#988E83"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/carolina_herrera_212_men.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 1200
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "carolina_herrera_212_nyc_men_tester",
+    "nombre": "CAROLINA HERRERA 212 NYC MEN TESTER",
+    "marca": "Carolina Herrera",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Armonía versátil y sofisticada que equilibra frescura aromática con una base amaderada de alta distinción.",
+    "etiquetas": [
+      "Aromático",
+      "Amaderado",
+      "Cítrico",
+      "Fresco Especiado"
+    ],
+    "notas": {
+      "salida": [
+        "Flor de azahar del naranjo",
+        "Flor de cactus",
+        "Bergamota fresca",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Lirio de los valles (muguete)",
+        "Jazmín blanco",
+        "Gardenia",
+        "Fresia",
+        "Camelia"
+      ],
+      "fondo": [
+        "Almizcle blanco aterciopelado",
+        "Madera de sándalo noble"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "floral blanco",
+        "porcentaje": 100,
+        "color": "#DDDCD7"
+      },
+      {
+        "nombre": "cítrico",
+        "porcentaje": 85,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "floral",
+        "porcentaje": 78,
+        "color": "#E87EA1"
+      },
+      {
+        "nombre": "atalcado",
+        "porcentaje": 65,
+        "color": "#988E83"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/carolina_herrera_212_nyc_men_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 900
+    },
+    "activo": true,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "carolina_herrera_212_nyc_women_tester",
+    "nombre": "CAROLINA HERRERA 212 NYC WOMEN TESTER",
+    "marca": "Carolina Herrera",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Armonía versátil y sofisticada que equilibra frescura aromática con una base amaderada de alta distinción.",
+    "etiquetas": [
+      "Aromático",
+      "Amaderado",
+      "Cítrico",
+      "Fresco Especiado"
+    ],
+    "notas": {
+      "salida": [
+        "Flor de azahar del naranjo",
+        "Flor de cactus",
+        "Bergamota fresca",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Lirio de los valles (muguete)",
+        "Jazmín blanco",
+        "Gardenia",
+        "Fresia",
+        "Camelia"
+      ],
+      "fondo": [
+        "Almizcle blanco aterciopelado",
+        "Madera de sándalo noble"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "floral blanco",
+        "porcentaje": 100,
+        "color": "#DDDCD7"
+      },
+      {
+        "nombre": "cítrico",
+        "porcentaje": 85,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "floral",
+        "porcentaje": 78,
+        "color": "#E87EA1"
+      },
+      {
+        "nombre": "atalcado",
+        "porcentaje": 65,
+        "color": "#988E83"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/carolina_herrera_212_nyc_women_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 900
+    },
+    "activo": true,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "carolina_herrera_212_sexy_men_tester",
+    "nombre": "CAROLINA HERRERA 212 SEXY MEN TESTER",
+    "marca": "Carolina Herrera",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Armonía versátil y sofisticada que equilibra frescura aromática con una base amaderada de alta distinción.",
+    "etiquetas": [
+      "Aromático",
+      "Amaderado",
+      "Cítrico",
+      "Fresco Especiado"
+    ],
+    "notas": {
+      "salida": [
+        "Pimienta rosa picante",
+        "Mandarina jugosa",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Algodón de azúcar dulce",
+        "Gardenia sedosa",
+        "Flores blancas exóticas",
+        "Pelargonio"
+      ],
+      "fondo": [
+        "Vainilla Bourbon",
+        "Caramelo tostado",
+        "Almizcle sensual",
+        "Sándalo",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "dulce",
+        "porcentaje": 100,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "avainillado",
+        "porcentaje": 88,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "atalcado",
+        "porcentaje": 78,
+        "color": "#988E83"
+      },
+      {
+        "nombre": "cálido especiado",
+        "porcentaje": 68,
+        "color": "#AA331E"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/carolina_herrera_212_sexy_men_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 900
+    },
+    "activo": true,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "carolina_herrera_212_vip_men_200",
+    "nombre": "CAROLINA HERRERA 212 VIP MEN (200ML)",
+    "marca": "Carolina Herrera",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Armonía versátil y sofisticada que equilibra frescura aromática con una base amaderada de alta distinción.",
+    "etiquetas": [
+      "Aromático",
+      "Amaderado",
+      "Cítrico",
+      "Fresco Especiado"
+    ],
+    "notas": {
+      "salida": [
+        "Maracuyá exótico de la selva",
+        "Ron dorado caribeño"
+      ],
+      "corazon": [
+        "Almizcle seductor",
+        "Gardenia nocturna"
+      ],
+      "fondo": [
+        "Haba tonka tostada",
+        "Vainilla Bourbon cremosa"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "avainillado",
+        "porcentaje": 100,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 88,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 80,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "ron",
+        "porcentaje": 72,
+        "color": "#9B5B28"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/carolina_herrera_212_vip_men_200.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 200,
+      "precioBs": 1750
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "carolina_herrera_212_vip_rose_tester",
+    "nombre": "CAROLINA HERRERA 212 VIP ROSE TESTER",
+    "marca": "Carolina Herrera",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Elegancia floral luminosa y cautivadora, donde pétalos aterciopelados se funden con toques frutales y almizcle puro.",
+    "etiquetas": [
+      "Floral",
+      "Dulce",
+      "Rosas",
+      "Afrutados"
+    ],
+    "notas": {
+      "salida": [
+        "Champaña rosado efervescente",
+        "Notas afrutadas rojas"
+      ],
+      "corazon": [
+        "Flor del duraznero (melocotonero)"
+      ],
+      "fondo": [
+        "Almizcle blanco",
+        "Ámbar sensual",
+        "Madera reina"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "afrutados",
+        "porcentaje": 100,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "floral",
+        "porcentaje": 85,
+        "color": "#E87EA1"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 75,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 65,
+        "color": "#8D5524"
+      }
+    ],
+    "clima": {
+      "invierno": 45,
+      "primavera": 95,
+      "verano": 70,
+      "otono": 60,
+      "dia": 85,
+      "noche": 60
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/carolina_herrera_212_vip_rose_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 80,
+      "precioBs": 1150
+    },
+    "activo": true,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "carolina_herrera_212_vip_women",
+    "nombre": "CAROLINA HERRERA 212 VIP WOMEN",
+    "marca": "Carolina Herrera",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Sofisticación nocturna dorada de ámbar y vainilla: apertura exótica de maracuyá y ron que envuelve un corazón cremoso de gardenia sobre haba tonka y almizcle.",
+    "etiquetas": [
+      "Avainillado",
+      "Dulce",
+      "Tropical",
+      "Floral Blanco"
+    ],
+    "notas": {
+      "salida": [
+        "Ron añejo",
+        "Maracuyá (fruta de la pasión)"
+      ],
+      "corazon": [
+        "Gardenia cremosa",
+        "Almizcle"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Haba tonka"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "avainillado",
+        "porcentaje": 100,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 88,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "tropical",
+        "porcentaje": 76,
+        "color": "#F08A24"
+      },
+      {
+        "nombre": "floral blanco",
+        "porcentaje": 64,
+        "color": "#DDDCD7"
+      },
+      {
+        "nombre": "almizclado",
+        "porcentaje": 56,
+        "color": "#797E87"
+      }
+    ],
+    "clima": {
+      "invierno": 78,
+      "primavera": 68,
+      "verano": 45,
+      "otono": 85,
+      "dia": 48,
+      "noche": 95
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/carolina_herrera_212_vip_women.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 80,
+      "precioBs": 1100
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "carolina_herrera_vip_rose_125",
+    "nombre": "CAROLINA HERRERA 212 VIP ROSE (125ML)",
+    "marca": "Carolina Herrera",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Elegancia floral luminosa y cautivadora, donde pétalos aterciopelados se funden con toques frutales y almizcle puro.",
+    "etiquetas": [
+      "Floral",
+      "Dulce",
+      "Rosas",
+      "Afrutados"
+    ],
+    "notas": {
+      "salida": [
+        "Champaña rosado efervescente",
+        "Notas afrutadas rojas"
+      ],
+      "corazon": [
+        "Flor del duraznero (melocotonero)"
+      ],
+      "fondo": [
+        "Almizcle blanco",
+        "Ámbar sensual",
+        "Madera reina"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "afrutados",
+        "porcentaje": 100,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "floral",
+        "porcentaje": 85,
+        "color": "#E87EA1"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 75,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 65,
+        "color": "#8D5524"
+      }
+    ],
+    "clima": {
+      "invierno": 45,
+      "primavera": 95,
+      "verano": 70,
+      "otono": 60,
+      "dia": 85,
+      "noche": 60
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/carolina_herrera_vip_rose_125.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 125,
+      "precioBs": 1850
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "carolina_herrera_bad_boy_cobalt_absolute",
+    "nombre": "CAROLINA HERRERA BAD BOY COBALT ABSOLUTE",
+    "marca": "Carolina Herrera",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Intensidad absoluta aromática y ambarada: lavanda azul, salvia azul y resina de elemí sobre un corazón de trufa blanca y oud mineral azulado, con vainilla dorada y roble.",
+    "etiquetas": [
+      "Amaderado",
+      "Aromático",
+      "Oud",
+      "Ámbar"
+    ],
+    "notas": {
+      "salida": [
+        "Lavanda azul",
+        "Salvia azul",
+        "Resina de elemí"
+      ],
+      "corazon": [
+        "Trufa blanca",
+        "Oud mineral azul",
+        "Geranio"
+      ],
+      "fondo": [
+        "Vainilla dorada",
+        "Madera de roble",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "amaderado",
+        "porcentaje": 100,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "aromático",
+        "porcentaje": 88,
+        "color": "#4A8B71"
+      },
+      {
+        "nombre": "oud",
+        "porcentaje": 75,
+        "color": "#6A3D28"
+      },
+      {
+        "nombre": "avainillado",
+        "porcentaje": 66,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "ámbar",
+        "porcentaje": 60,
+        "color": "#C87D2A"
+      }
+    ],
+    "clima": {
+      "invierno": 90,
+      "primavera": 52,
+      "verano": 25,
+      "otono": 90,
+      "dia": 40,
+      "noche": 94
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/carolina_herrera_bad_boy_cobalt_absolute.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 1670
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "carolina_herrera_bad_boy_cobalt_electrique",
+    "nombre": "CAROLINA HERRERA BAD BOY COBALT ELECTRIQUE",
+    "marca": "Carolina Herrera",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Contraste electrizante aromático y amaderado: frescura de pimienta rosa y lavanda que desemboca en ciruela negra mineral, acorde de trufa y vetiver.",
+    "etiquetas": [
+      "Aromático",
+      "Amaderado",
+      "Afrutado",
+      "Terroso"
+    ],
+    "notas": {
+      "salida": [
+        "Pimienta rosa",
+        "Lavanda"
+      ],
+      "corazon": [
+        "Ciruela negra",
+        "Geranio"
+      ],
+      "fondo": [
+        "Trufa mineral",
+        "Vetiver",
+        "Cedro",
+        "Roble"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "aromático",
+        "porcentaje": 100,
+        "color": "#4A8B71"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 88,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 74,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "terroso",
+        "porcentaje": 65,
+        "color": "#6C5B4B"
+      },
+      {
+        "nombre": "lavanda",
+        "porcentaje": 58,
+        "color": "#8076A3"
+      }
+    ],
+    "clima": {
+      "invierno": 65,
+      "primavera": 82,
+      "verano": 68,
+      "otono": 80,
+      "dia": 76,
+      "noche": 78
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/carolina_herrera_bad_boy_cobalt_electrique.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 1450
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "carolina_herrera_bad_boy_cobalt_elixir",
+    "nombre": "CAROLINA HERRERA BAD BOY COBALT ELIXIR",
+    "marca": "Carolina Herrera",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Versión más oscura, ahumada y resinosa del rayo Cobalt: salvia y pimienta negra sobre trufa negra, maderas ardientes, incienso de olíbano y vainilla.",
+    "etiquetas": [
+      "Amaderado",
+      "Aromático",
+      "Cálido Especiado",
+      "Ámbar"
+    ],
+    "notas": {
+      "salida": [
+        "Salvia",
+        "Pimienta negra"
+      ],
+      "corazon": [
+        "Trufa negra",
+        "Notas amaderadas"
+      ],
+      "fondo": [
+        "Vainilla oscura",
+        "Incienso de olíbano"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "amaderado",
+        "porcentaje": 100,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "cálido especiado",
+        "porcentaje": 86,
+        "color": "#AA331E"
+      },
+      {
+        "nombre": "aromático",
+        "porcentaje": 76,
+        "color": "#4A8B71"
+      },
+      {
+        "nombre": "ámbar",
+        "porcentaje": 68,
+        "color": "#C87D2A"
+      },
+      {
+        "nombre": "avainillado",
+        "porcentaje": 58,
+        "color": "#CBB677"
+      }
+    ],
+    "clima": {
+      "invierno": 92,
+      "primavera": 48,
+      "verano": 22,
+      "otono": 92,
+      "dia": 35,
+      "noche": 95
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/carolina_herrera_bad_boy_cobalt_elixir.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 1500
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "carolina_herrera_ch_man_tester",
+    "nombre": "CAROLINA HERRERA CH MAN TESTER",
+    "marca": "Carolina Herrera",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Caballero refinado de cuero y especias dulces: apertura fresca de hierba y pomelo que da paso a azafrán, nuez moscada y gamuza azucarada con maderas nobles.",
+    "etiquetas": [
+      "Cuero",
+      "Amaderado",
+      "Cálido Especiado",
+      "Dulce"
+    ],
+    "notas": {
+      "salida": [
+        "Hierba verde",
+        "Bergamota",
+        "Pomelo (toronja)"
+      ],
+      "corazon": [
+        "Notas amaderadas",
+        "Nuez moscada",
+        "Violeta",
+        "Azafrán",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Azúcar",
+        "Cuero",
+        "Vainilla",
+        "Gamuza",
+        "Ámbar",
+        "Madera de cachemira",
+        "Sándalo",
+        "Musgo de roble",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "cuero",
+        "porcentaje": 100,
+        "color": "#5E3A24"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 88,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "cálido especiado",
+        "porcentaje": 78,
+        "color": "#AA331E"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 70,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "verde",
+        "porcentaje": 55,
+        "color": "#4F9456"
+      }
+    ],
+    "clima": {
+      "invierno": 82,
+      "primavera": 68,
+      "verano": 35,
+      "otono": 88,
+      "dia": 55,
+      "noche": 88
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/carolina_herrera_ch_man_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 990
+    },
+    "activo": true,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "carolina_herrera_good_girl_blush_elixir",
+    "nombre": "CAROLINA HERRERA GOOD GIRL BLUSH ELIXIR",
+    "marca": "Carolina Herrera",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Chipre floral sensual y aterciopelado que eleva la feminidad con bergamota brillante, rosa e ylang-ylang exótico sobre una base intensa de pachulí oscuro y vainilla.",
+    "etiquetas": [
+      "Floral",
+      "Avainillado",
+      "Pachulí",
+      "Amaderado"
+    ],
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Ylang-ylang",
+        "Rosa"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "floral",
+        "porcentaje": 100,
+        "color": "#D989A6"
+      },
+      {
+        "nombre": "avainillado",
+        "porcentaje": 88,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "pachulí",
+        "porcentaje": 78,
+        "color": "#5B6B44"
+      },
+      {
+        "nombre": "cítrico",
+        "porcentaje": 64,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 56,
+        "color": "#8D5524"
+      }
+    ],
+    "clima": {
+      "invierno": 82,
+      "primavera": 75,
+      "verano": 40,
+      "otono": 88,
+      "dia": 55,
+      "noche": 90
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/carolina_herrera_good_girl_blush_elixir.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 80,
+      "precioBs": 1820
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "dolce_gabbana_light_blue_women_100",
+    "nombre": "DOLCE & GABBANA LIGHT BLUE WOMEN",
+    "marca": "Dolce & Gabbana",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Icónica frescura mediterránea de limón siciliano y manzana Granny Smith, realzada por bambú crujiente, jazmín, rosa blanca y un fondo limpio de cedro y almizcle.",
+    "etiquetas": [
+      "Cítrico",
+      "Fresco",
+      "Amaderado",
+      "Afrutado"
+    ],
+    "notas": {
+      "salida": [
+        "Limón siciliano",
+        "Manzana Granny Smith",
+        "Cedro",
+        "Campanilla"
+      ],
+      "corazon": [
+        "Bambú",
+        "Jazmín",
+        "Rosa blanca"
+      ],
+      "fondo": [
+        "Madera de cedro",
+        "Almizcle",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "cítrico",
+        "porcentaje": 100,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 78,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 70,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "floral",
+        "porcentaje": 60,
+        "color": "#D989A6"
+      },
+      {
+        "nombre": "almizclado",
+        "porcentaje": 55,
+        "color": "#797E87"
+      }
+    ],
+    "clima": {
+      "invierno": 20,
+      "primavera": 88,
+      "verano": 98,
+      "otono": 48,
+      "dia": 96,
+      "noche": 40
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/dolce_gabbana_light_blue_women_100.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 990
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "dolce_gabbana_light_blue_women_200",
+    "nombre": "DOLCE & GABBANA LIGHT BLUE WOMEN (200ML)",
+    "marca": "Dolce & Gabbana",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Icónica frescura mediterránea de limón siciliano y manzana Granny Smith, realzada por bambú crujiente, jazmín, rosa blanca y un fondo limpio de cedro y almizcle.",
+    "etiquetas": [
+      "Cítrico",
+      "Fresco",
+      "Amaderado",
+      "Afrutado"
+    ],
+    "notas": {
+      "salida": [
+        "Limón siciliano",
+        "Manzana Granny Smith",
+        "Cedro",
+        "Campanilla"
+      ],
+      "corazon": [
+        "Bambú",
+        "Jazmín",
+        "Rosa blanca"
+      ],
+      "fondo": [
+        "Madera de cedro",
+        "Almizcle",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "cítrico",
+        "porcentaje": 100,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 78,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 70,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "floral",
+        "porcentaje": 60,
+        "color": "#D989A6"
+      },
+      {
+        "nombre": "almizclado",
+        "porcentaje": 55,
+        "color": "#797E87"
+      }
+    ],
+    "clima": {
+      "invierno": 20,
+      "primavera": 88,
+      "verano": 98,
+      "otono": 48,
+      "dia": 96,
+      "noche": 40
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/dolce_gabbana_light_blue_women_200.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 200,
+      "precioBs": 1190
+    },
+    "activo": false,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "dolce_gabbana_light_blue_men_100",
+    "nombre": "DOLCE & GABBANA LIGHT BLUE HOMBRE (100ML)",
+    "marca": "Dolce & Gabbana",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Una explosión vivificante y magnética de brisa marina y cítricos chispeantes sobre un lecho amaderado sofisticado.",
+    "etiquetas": [
+      "Marino",
+      "Cítrico",
+      "Aromático",
+      "Fresco Especiado"
+    ],
+    "notas": {
+      "salida": [
+        "Limón siciliano brillante",
+        "Manzana verde crujiente",
+        "Campanilla silvestre",
+        "Cedro"
+      ],
+      "corazon": [
+        "Bambú verde fresco",
+        "Jazmín blanco delicado",
+        "Rosa blanca"
+      ],
+      "fondo": [
+        "Madera de cedro",
+        "Almizcle limpio",
+        "Ámbar cálido"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "cítrico",
+        "porcentaje": 100,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "fresco",
+        "porcentaje": 88,
+        "color": "#68B684"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 78,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 68,
+        "color": "#8D5524"
+      }
+    ],
+    "clima": {
+      "invierno": 20,
+      "primavera": 80,
+      "verano": 100,
+      "otono": 45,
+      "dia": 90,
+      "noche": 40
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/dolce_gabbana_light_blue_men_100.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 950
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "dolce_gabbana_light_blue_men_tester",
+    "nombre": "DOLCE & GABBANA LIGHT BLUE TESTER",
+    "marca": "Dolce & Gabbana",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Una explosión vivificante y magnética de brisa marina y cítricos chispeantes sobre un lecho amaderado sofisticado.",
+    "etiquetas": [
+      "Marino",
+      "Cítrico",
+      "Aromático",
+      "Fresco Especiado"
+    ],
+    "notas": {
+      "salida": [
+        "Limón siciliano brillante",
+        "Manzana verde crujiente",
+        "Campanilla silvestre",
+        "Cedro"
+      ],
+      "corazon": [
+        "Bambú verde fresco",
+        "Jazmín blanco delicado",
+        "Rosa blanca"
+      ],
+      "fondo": [
+        "Madera de cedro",
+        "Almizcle limpio",
+        "Ámbar cálido"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "cítrico",
+        "porcentaje": 100,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "fresco",
+        "porcentaje": 88,
+        "color": "#68B684"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 78,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 68,
+        "color": "#8D5524"
+      }
+    ],
+    "clima": {
+      "invierno": 20,
+      "primavera": 80,
+      "verano": 100,
+      "otono": 45,
+      "dia": 90,
+      "noche": 40
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/dolce_gabbana_light_blue_men_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 125,
+      "precioBs": 850
+    },
+    "activo": true,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "dolce_gabbana_devotion_men_parfum",
+    "nombre": "DOLCE & GABBANA DEVOTION MEN PARFUM",
+    "marca": "Dolce & Gabbana",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Armonía versátil y sofisticada que equilibra frescura aromática con una base amaderada de alta distinción.",
+    "etiquetas": [
+      "Aromático",
+      "Amaderado",
+      "Cítrico",
+      "Fresco Especiado"
+    ],
+    "notas": {
+      "salida": [
+        "Limones confitados golosos",
+        "Avellana tostada"
+      ],
+      "corazon": [
+        "Flor de azahar del naranjo de Grasse",
+        "Panacota cremosa"
+      ],
+      "fondo": [
+        "Vainilla de Madagascar suntuosa"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "cítrico",
+        "porcentaje": 100,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "avainillado",
+        "porcentaje": 90,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 85,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "floral blanco",
+        "porcentaje": 70,
+        "color": "#DDDCD7"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/dolce_gabbana_devotion_men_parfum.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 1090
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "dolce_gabbana_k_edp_estuche",
+    "nombre": "DOLCE & GABBANA K EDP ESTUCHE",
+    "marca": "Dolce & Gabbana",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Realeza mediterránea intensa: naranja sanguina, enebro y cardamomo chispeante con corazón cremoso de néctar de higo, salvia y geranio sobre cedro y nagarmota.",
+    "etiquetas": [
+      "Amaderado",
+      "Aromático",
+      "Cítrico",
+      "Fresco Especiado"
+    ],
+    "notas": {
+      "salida": [
+        "Naranja sanguina",
+        "Bayas de enebro",
+        "Pimiento morrón",
+        "Limón siciliano",
+        "Cardamomo"
+      ],
+      "corazon": [
+        "Néctar de higo",
+        "Geranio",
+        "Lavanda",
+        "Esclarea"
+      ],
+      "fondo": [
+        "Madera de cedro",
+        "Pachulí",
+        "Vetiver",
+        "Aceite de cipriol (nagarmota)"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "aromático",
+        "porcentaje": 100,
+        "color": "#4A8B71"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 88,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "cítrico",
+        "porcentaje": 80,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "fresco especiado",
+        "porcentaje": 72,
+        "color": "#4B8E6D"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 58,
+        "color": "#D74423"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 75,
+      "otono": 80,
+      "dia": 82,
+      "noche": 72
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/dolce_gabbana_k_edp_estuche.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 990
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "dolce_gabbana_k_edp_50",
+    "nombre": "DOLCE & GABBANA K EDP (50ML)",
+    "marca": "Dolce & Gabbana",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Realeza mediterránea intensa: naranja sanguina, enebro y cardamomo chispeante con corazón cremoso de néctar de higo, salvia y geranio sobre cedro y nagarmota.",
+    "etiquetas": [
+      "Amaderado",
+      "Aromático",
+      "Cítrico",
+      "Fresco Especiado"
+    ],
+    "notas": {
+      "salida": [
+        "Naranja sanguina",
+        "Bayas de enebro",
+        "Pimiento morrón",
+        "Limón siciliano",
+        "Cardamomo"
+      ],
+      "corazon": [
+        "Néctar de higo",
+        "Geranio",
+        "Lavanda",
+        "Esclarea"
+      ],
+      "fondo": [
+        "Madera de cedro",
+        "Pachulí",
+        "Vetiver",
+        "Aceite de cipriol (nagarmota)"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "aromático",
+        "porcentaje": 100,
+        "color": "#4A8B71"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 88,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "cítrico",
+        "porcentaje": 80,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "fresco especiado",
+        "porcentaje": 72,
+        "color": "#4B8E6D"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 58,
+        "color": "#D74423"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 75,
+      "otono": 80,
+      "dia": 82,
+      "noche": 72
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/dolce_gabbana_k_edp_50.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 50,
+      "precioBs": 690
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "valentino_donna_born_in_roma",
+    "nombre": "VALENTINO DONNA BORN IN ROMA",
+    "marca": "Valentino",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Alta costura floral ambarada moderna: grosella negra y pimienta rosa abren paso a un trío luminoso de jazmín sambac sobre vainilla Bourbon y madera de cachemira.",
+    "etiquetas": [
+      "Avainillado",
+      "Amaderado",
+      "Floral Blanco",
+      "Afrutado"
+    ],
+    "notas": {
+      "salida": [
+        "Grosellas negras",
+        "Pimienta rosa",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Jazmín sambac",
+        "Té de jazmín"
+      ],
+      "fondo": [
+        "Vainilla Bourbon",
+        "Cachemira",
+        "Madera de gaiac"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "avainillado",
+        "porcentaje": 100,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 84,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "floral blanco",
+        "porcentaje": 76,
+        "color": "#DDDCD7"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 66,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 60,
+        "color": "#FF384D"
+      }
+    ],
+    "clima": {
+      "invierno": 78,
+      "primavera": 80,
+      "verano": 48,
+      "otono": 88,
+      "dia": 65,
+      "noche": 88
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/valentino_donna_born_in_roma.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 2050
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "valentino_donna_born_in_roma_coral_fantasy",
+    "nombre": "VALENTINO DONNA BORN IN ROMA CORAL FANTASY",
+    "marca": "Valentino",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Luminosa explosión floral frutal inspirada en el atardecer romano: acorde jugoso de kiwi y naranja brasileña con jazmín, rosa y ambreta sobre cedro y almizcle blanco.",
+    "etiquetas": [
+      "Afrutado",
+      "Floral",
+      "Fresco",
+      "Almizclado"
+    ],
+    "notas": {
+      "salida": [
+        "Kiwi",
+        "Naranja brasileña"
+      ],
+      "corazon": [
+        "Jazmín de la India",
+        "Rosa",
+        "Almizcle ambreta"
+      ],
+      "fondo": [
+        "Almizcle blanco",
+        "Cedro de Texas"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "afrutados",
+        "porcentaje": 100,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "floral",
+        "porcentaje": 85,
+        "color": "#D989A6"
+      },
+      {
+        "nombre": "cítrico",
+        "porcentaje": 74,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "almizclado",
+        "porcentaje": 66,
+        "color": "#797E87"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 58,
+        "color": "#FF384D"
+      }
+    ],
+    "clima": {
+      "invierno": 35,
+      "primavera": 90,
+      "verano": 88,
+      "otono": 60,
+      "dia": 90,
+      "noche": 58
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/valentino_donna_born_in_roma_coral_fantasy.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 1980
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "valentino_donna_born_in_roma_intense",
+    "nombre": "VALENTINO DONNA BORN IN ROMA INTENSE",
+    "marca": "Valentino",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Elixir floral ambarado seductor y envolvente que contrapone una salida magnética de vainilla Bourbon y ámbar cálido frente a un corazón puro de jazmín y benjuí resinoso.",
+    "etiquetas": [
+      "Avainillado",
+      "Ámbar",
+      "Floral Blanco",
+      "Dulce"
+    ],
+    "notas": {
+      "salida": [
+        "Vainilla Bourbon",
+        "Ámbar"
+      ],
+      "corazon": [
+        "Jazmín"
+      ],
+      "fondo": [
+        "Benjuí"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "avainillado",
+        "porcentaje": 100,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "ámbar",
+        "porcentaje": 92,
+        "color": "#C87D2A"
+      },
+      {
+        "nombre": "floral blanco",
+        "porcentaje": 78,
+        "color": "#DDDCD7"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 70,
+        "color": "#FF384D"
+      }
+    ],
+    "clima": {
+      "invierno": 92,
+      "primavera": 62,
+      "verano": 28,
+      "otono": 92,
+      "dia": 45,
+      "noche": 95
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/valentino_donna_born_in_roma_intense.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 2290
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "valentino_uomo_born_in_roma_edt",
+    "nombre": "VALENTINO UOMO BORN IN ROMA",
+    "marca": "Valentino",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Amaderado vetiver con actitud vanguardista: acorde mineral y salado junto a hojas de violeta y jengibre picante, asentado sobre salvia aromática y vetiver ahumado.",
+    "etiquetas": [
+      "Amaderado",
+      "Aromático",
+      "Salado",
+      "Fresco Especiado"
+    ],
+    "notas": {
+      "salida": [
+        "Notas minerales",
+        "Hojas de violeta",
+        "Sal"
+      ],
+      "corazon": [
+        "Jengibre",
+        "Salvia"
+      ],
+      "fondo": [
+        "Notas amaderadas",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "amaderado",
+        "porcentaje": 100,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "aromático",
+        "porcentaje": 86,
+        "color": "#4A8B71"
+      },
+      {
+        "nombre": "salado",
+        "porcentaje": 74,
+        "color": "#7AAEC4"
+      },
+      {
+        "nombre": "mineral",
+        "porcentaje": 66,
+        "color": "#6D8EA0"
+      },
+      {
+        "nombre": "fresco especiado",
+        "porcentaje": 60,
+        "color": "#4B8E6D"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 88,
+      "verano": 82,
+      "otono": 75,
+      "dia": 86,
+      "noche": 68
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/valentino_uomo_born_in_roma_edt.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 1650
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "jpg_le_male_elixir_absolu",
+    "nombre": "JEAN PAUL GAULTIER LE MALE ELIXIR ABSOLU",
+    "marca": "Jean Paul Gaultier",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Versión áurea aún más opulenta de Le Male Elixir: ciruela jugosa, canela y cardamomo sobre lavanda y davana aromática con fondo rico de benjuí, haba tonka, ládano y pachulí.",
+    "etiquetas": [
+      "Ámbar",
+      "Avainillado",
+      "Cálido Especiado",
+      "Afrutado"
+    ],
+    "notas": {
+      "salida": [
+        "Ciruela",
+        "Canela",
+        "Cardamomo",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Lavanda",
+        "Davana",
+        "Abrótano"
+      ],
+      "fondo": [
+        "Haba tonka",
+        "Benjuí",
+        "Almizcle ambreta",
+        "Pachulí",
+        "Ládano"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "ámbar",
+        "porcentaje": 100,
+        "color": "#C87D2A"
+      },
+      {
+        "nombre": "cálido especiado",
+        "porcentaje": 90,
+        "color": "#AA331E"
+      },
+      {
+        "nombre": "avainillado",
+        "porcentaje": 84,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 78,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 66,
+        "color": "#D74423"
+      }
+    ],
+    "clima": {
+      "invierno": 95,
+      "primavera": 45,
+      "verano": 18,
+      "otono": 92,
+      "dia": 35,
+      "noche": 96
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/jpg_le_male_elixir_absolu.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 125,
+      "precioBs": 1790
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "jpg_scandal_absolu_women",
+    "nombre": "JEAN PAUL GAULTIER SCANDAL ABSOLU WOMEN",
+    "marca": "Jean Paul Gaultier",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Opulencia floral ambarada nocturna: un acorde adictivo de nardos intensos y higo negro aterciopelado sobre una base cremosa y envolvente de madera de sándalo.",
+    "etiquetas": [
+      "Floral Blanco",
+      "Afrutado",
+      "Amaderado",
+      "Dulce"
+    ],
+    "notas": {
+      "salida": [
+        "Nardos"
+      ],
+      "corazon": [
+        "Higo negro"
+      ],
+      "fondo": [
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "floral blanco",
+        "porcentaje": 100,
+        "color": "#DDDCD7"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 86,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 76,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 70,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "atalcado",
+        "porcentaje": 55,
+        "color": "#BC9FC9"
+      }
+    ],
+    "clima": {
+      "invierno": 88,
+      "primavera": 65,
+      "verano": 30,
+      "otono": 90,
+      "dia": 40,
+      "noche": 95
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/jpg_scandal_absolu_women.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 80,
+      "precioBs": 1750
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "jpg_scandal_edp_women",
+    "nombre": "JEAN PAUL GAULTIER SCANDAL WOMEN EDP",
+    "marca": "Jean Paul Gaultier",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "El clásico chipre miel femenino: naranja sanguina y mandarina brillante dan paso a un corazón glorioso de miel dorada, gardenia y jazmín con cera de abeja y caramelo.",
+    "etiquetas": [
+      "Miel",
+      "Dulce",
+      "Floral Blanco",
+      "Cítrico"
+    ],
+    "notas": {
+      "salida": [
+        "Naranja sanguina",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Miel",
+        "Gardenia",
+        "Flor de azahar del naranjo",
+        "Jazmín",
+        "Melocotón"
+      ],
+      "fondo": [
+        "Cera de abeja",
+        "Caramelo",
+        "Pachulí",
+        "Regaliz"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "miel",
+        "porcentaje": 100,
+        "color": "#DF9D1F"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 92,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "floral blanco",
+        "porcentaje": 76,
+        "color": "#DDDCD7"
+      },
+      {
+        "nombre": "cítrico",
+        "porcentaje": 64,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "pachulí",
+        "porcentaje": 58,
+        "color": "#5B6B44"
+      }
+    ],
+    "clima": {
+      "invierno": 90,
+      "primavera": 60,
+      "verano": 25,
+      "otono": 90,
+      "dia": 45,
+      "noche": 92
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/jpg_scandal_edp_women.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 80,
+      "precioBs": 1500
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "jpg_scandal_intense_women",
+    "nombre": "JEAN PAUL GAULTIER SCANDAL INTENSE WOMEN",
+    "marca": "Jean Paul Gaultier",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Nueva faceta especiada y seductora de Scandal: cardamomo vibrante que despierta un corazón exótico de ylang-ylang solar sobre un fondo profundo de absoluto de vainilla.",
+    "etiquetas": [
+      "Avainillado",
+      "Cálido Especiado",
+      "Floral",
+      "Dulce"
+    ],
+    "notas": {
+      "salida": [
+        "Cardamomo"
+      ],
+      "corazon": [
+        "Ylang-ylang"
+      ],
+      "fondo": [
+        "Absoluto de vainilla"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "avainillado",
+        "porcentaje": 100,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "cálido especiado",
+        "porcentaje": 88,
+        "color": "#AA331E"
+      },
+      {
+        "nombre": "floral",
+        "porcentaje": 76,
+        "color": "#D989A6"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 70,
+        "color": "#FF384D"
+      }
+    ],
+    "clima": {
+      "invierno": 90,
+      "primavera": 58,
+      "verano": 28,
+      "otono": 90,
+      "dia": 40,
+      "noche": 95
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/jpg_scandal_intense_women.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 80,
+      "precioBs": 1700
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "jpg_divine_le_parfum",
+    "nombre": "JEAN PAUL GAULTIER DIVINE LE PARFUM",
+    "marca": "Jean Paul Gaultier",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Diosa solar de intensidad ámbar floral: acordes solares radiantes y un toque marino salado rodean el frangipani y la azucena, asentados sobre benjuí cálido y haba tonka.",
+    "etiquetas": [
+      "Floral",
+      "Salado",
+      "Ámbar",
+      "Avainillado"
+    ],
+    "notas": {
+      "salida": [
+        "Notas solares",
+        "Beso salado"
+      ],
+      "corazon": [
+        "Frangipani (plumeria)",
+        "Azucena (lirio)"
+      ],
+      "fondo": [
+        "Benjuí",
+        "Ámbar",
+        "Haba tonka"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "floral",
+        "porcentaje": 100,
+        "color": "#D989A6"
+      },
+      {
+        "nombre": "ámbar",
+        "porcentaje": 88,
+        "color": "#C87D2A"
+      },
+      {
+        "nombre": "salado",
+        "porcentaje": 76,
+        "color": "#7AAEC4"
+      },
+      {
+        "nombre": "floral blanco",
+        "porcentaje": 68,
+        "color": "#DDDCD7"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 60,
+        "color": "#FF384D"
+      }
+    ],
+    "clima": {
+      "invierno": 65,
+      "primavera": 85,
+      "verano": 75,
+      "otono": 82,
+      "dia": 70,
+      "noche": 86
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/jpg_divine_le_parfum.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 1820
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "guess_man_gold",
+    "nombre": "GUESS MAN GOLD",
+    "marca": "Guess",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Amaderado aromático especiado con personalidad casual elegante: salida fresca de ajenjo y cítricos sobre corazón de lavanda y jengibre, y base masculina de sándalo y vetiver.",
+    "etiquetas": [
+      "Amaderado",
+      "Aromático",
+      "Cálido Especiado",
+      "Cítrico"
+    ],
+    "notas": {
+      "salida": [
+        "Ajenjo",
+        "Bergamota",
+        "Manzana verde"
+      ],
+      "corazon": [
+        "Lavanda",
+        "Jengibre",
+        "Nuez moscada",
+        "Pimienta blanca"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Ámbar",
+        "Vetiver",
+        "Almizcle",
+        "Gamuza"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "amaderado",
+        "porcentaje": 100,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "aromático",
+        "porcentaje": 84,
+        "color": "#4A8B71"
+      },
+      {
+        "nombre": "cálido especiado",
+        "porcentaje": 74,
+        "color": "#AA331E"
+      },
+      {
+        "nombre": "cítrico",
+        "porcentaje": 62,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "almizclado",
+        "porcentaje": 55,
+        "color": "#797E87"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 82,
+      "verano": 68,
+      "otono": 80,
+      "dia": 82,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/guess_man_gold.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 75,
+      "precioBs": 450
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "hermes_terre_d_hermes_200",
+    "nombre": "HERMES TERRE D'HERMES (200ML)",
+    "marca": "Hermes",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Armonía versátil y sofisticada que equilibra frescura aromática con una base amaderada de alta distinción.",
+    "etiquetas": [
+      "Aromático",
+      "Amaderado",
+      "Cítrico",
+      "Fresco Especiado"
+    ],
+    "notas": {
+      "salida": [
+        "Naranja amarga madura",
+        "Pomelo chispeante"
+      ],
+      "corazon": [
+        "Pimienta negra picante",
+        "Pelargonio",
+        "Pedernal mineral"
+      ],
+      "fondo": [
+        "Vetiver de Java",
+        "Madera de cedro del Atlas",
+        "Pachulí terroso",
+        "Benjuí"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "cítrico",
+        "porcentaje": 100,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 90,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "fresco especiado",
+        "porcentaje": 82,
+        "color": "#4B8E6D"
+      },
+      {
+        "nombre": "aromático",
+        "porcentaje": 75,
+        "color": "#4A8B71"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/hermes_terre_d_hermes_200.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 200,
+      "precioBs": 1590
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "jesus_del_pozo_halloween_tester",
+    "nombre": "JESUS DEL POZO HALLOWEEN TESTER",
+    "marca": "Jesus del Pozo",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Armonía versátil y sofisticada que equilibra frescura aromática con una base amaderada de alta distinción.",
+    "etiquetas": [
+      "Aromático",
+      "Amaderado",
+      "Cítrico",
+      "Fresco Especiado"
+    ],
+    "notas": {
+      "salida": [
+        "Violeta suave",
+        "Notas marinas oceánicas",
+        "Hoja de plátano verde",
+        "Petitgrain"
+      ],
+      "corazon": [
+        "Magnolia aromática",
+        "Lirio de los valles",
+        "Nardos seductores",
+        "Pimienta rosa"
+      ],
+      "fondo": [
+        "Incienso oriental místico",
+        "Sándalo",
+        "Vainilla de Madagascar",
+        "Mirra preciosa"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "floral",
+        "porcentaje": 100,
+        "color": "#E87EA1"
+      },
+      {
+        "nombre": "violeta",
+        "porcentaje": 90,
+        "color": "#7E5B98"
+      },
+      {
+        "nombre": "acuático",
+        "porcentaje": 80,
+        "color": "#258BD2"
+      },
+      {
+        "nombre": "atalcado",
+        "porcentaje": 72,
+        "color": "#988E83"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/jesus_del_pozo_halloween_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 350
+    },
+    "activo": true,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "mercedes_benz_club_black_edp",
+    "nombre": "MERCEDES BENZ CLUB BLACK EDP",
+    "marca": "Mercedes Benz",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Intensidad de carácter oriental y místico: maderas nobles, cuero ahumado y resinas cálidas que proyectan un aura imponente.",
+    "etiquetas": [
+      "Amaderado",
+      "Cálido Especiado",
+      "Ámbar",
+      "Cuero"
+    ],
+    "notas": {
+      "salida": [
+        "Bergamota chispeante refinada"
+      ],
+      "corazon": [
+        "Incienso oriental misterioso",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Vainilla Bourbon exquisita",
+        "Benjuí de Siam",
+        "Ambroxan potente",
+        "Maderas nobles"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "avainillado",
+        "porcentaje": 100,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "ámbar",
+        "porcentaje": 90,
+        "color": "#C87D2A"
+      },
+      {
+        "nombre": "ahumado",
+        "porcentaje": 82,
+        "color": "#565051"
+      },
+      {
+        "nombre": "balsámico",
+        "porcentaje": 75,
+        "color": "#865E3C"
+      }
+    ],
+    "clima": {
+      "invierno": 95,
+      "primavera": 40,
+      "verano": 15,
+      "otono": 90,
+      "dia": 35,
+      "noche": 95
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/mercedes_benz_club_black_edp.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 850
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "montblanc_legend_100",
+    "nombre": "MONTBLANC LEGEND EDT",
+    "marca": "Montblanc",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Fougère aromático atemporal y pulcro: lavanda, piña y verbena de limón abren un corazón refinado de manzana roja, geranio y musgo de roble sobre sándalo y haba tonka.",
+    "etiquetas": [
+      "Aromático",
+      "Afrutado",
+      "Fresco Especiado",
+      "Amaderado"
+    ],
+    "notas": {
+      "salida": [
+        "Lavanda",
+        "Piña",
+        "Bergamota",
+        "Cedrón (hierba luisa)"
+      ],
+      "corazon": [
+        "Manzana roja",
+        "Frutos secos",
+        "Musgo de roble",
+        "Geranio",
+        "Cumarina",
+        "Rosa"
+      ],
+      "fondo": [
+        "Haba tonka",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "aromático",
+        "porcentaje": 100,
+        "color": "#4A8B71"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 86,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 76,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 70,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "lavanda",
+        "porcentaje": 64,
+        "color": "#8076A3"
+      }
+    ],
+    "clima": {
+      "invierno": 48,
+      "primavera": 88,
+      "verano": 82,
+      "otono": 75,
+      "dia": 90,
+      "noche": 62
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/montblanc_legend_100.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 720
+    },
+    "activo": false,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "montblanc_legend_tester",
+    "nombre": "MONTBLANC LEGEND EDT TESTER",
+    "marca": "Montblanc",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Fougère aromático atemporal y pulcro: lavanda, piña y verbena de limón abren un corazón refinado de manzana roja, geranio y musgo de roble sobre sándalo y haba tonka.",
+    "etiquetas": [
+      "Aromático",
+      "Afrutado",
+      "Fresco Especiado",
+      "Amaderado"
+    ],
+    "notas": {
+      "salida": [
+        "Lavanda",
+        "Piña",
+        "Bergamota",
+        "Cedrón (hierba luisa)"
+      ],
+      "corazon": [
+        "Manzana roja",
+        "Frutos secos",
+        "Musgo de roble",
+        "Geranio",
+        "Cumarina",
+        "Rosa"
+      ],
+      "fondo": [
+        "Haba tonka",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "aromático",
+        "porcentaje": 100,
+        "color": "#4A8B71"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 86,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 76,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 70,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "lavanda",
+        "porcentaje": 64,
+        "color": "#8076A3"
+      }
+    ],
+    "clima": {
+      "invierno": 48,
+      "primavera": 88,
+      "verano": 82,
+      "otono": 75,
+      "dia": 90,
+      "noche": 62
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/montblanc_legend_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 570
+    },
+    "activo": true,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "montblanc_star_walker_tester",
+    "nombre": "MONTBLANC STAR WALKER TESTER",
+    "marca": "Montblanc",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Armonía versátil y sofisticada que equilibra frescura aromática con una base amaderada de alta distinción.",
+    "etiquetas": [
+      "Aromático",
+      "Amaderado",
+      "Cítrico",
+      "Fresco Especiado"
+    ],
+    "notas": {
+      "salida": [
+        "Bambú verde fresco zen",
+        "Bergamota refrescante",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Madera de sándalo noble",
+        "Almizcle blanco limpio",
+        "Cedro blanco"
+      ],
+      "fondo": [
+        "Jengibre picante fresco",
+        "Resina de abeto",
+        "Nuez moscada",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "amaderado",
+        "porcentaje": 100,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "cítrico",
+        "porcentaje": 85,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "fresco especiado",
+        "porcentaje": 78,
+        "color": "#4B8E6D"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/montblanc_star_walker_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 75,
+      "precioBs": 450
+    },
+    "activo": true,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "nene_beauty_set_cherry_celebration",
+    "nombre": "NENE BEAUTY SET CHERRY CELEBRATION",
+    "marca": "Nene Beauty",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Un capricho olfativo dulce y adictivo: notas de caramelo dorado, vainilla sedosa y matices gourmand irresistibles.",
+    "etiquetas": [
+      "Dulce",
+      "Avainillado",
+      "Gourmand",
+      "Afrutados"
+    ],
+    "notas": {
+      "salida": [
+        "Cereza dulce confitada",
+        "Fresas maduras",
+        "Almendra azucarada"
+      ],
+      "corazon": [
+        "Crema batida suave",
+        "Vainilla cremosa",
+        "Pétalos de rosa"
+      ],
+      "fondo": [
+        "Vainilla de Madagascar",
+        "Almizcle blanco dulce",
+        "Haba tonka"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "dulce",
+        "porcentaje": 100,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "avainillado",
+        "porcentaje": 88,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 80,
+        "color": "#D74423"
+      }
+    ],
+    "clima": {
+      "invierno": 85,
+      "primavera": 55,
+      "verano": 30,
+      "otono": 80,
+      "dia": 70,
+      "noche": 80
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/nene_beauty_set_cherry_celebration.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 250,
+      "precioBs": 550
+    },
+    "activo": false,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "paco_rabanne_fame_edp",
+    "nombre": "PACO RABANNE FAME EDP",
+    "marca": "Paco Rabanne",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Chipre floral frutal vanguardista: mango jugoso y bergamota iluminan un corazón luminoso de jazmín puro e incienso cremoso sobre vainilla y sándalo adictivos.",
+    "etiquetas": [
+      "Tropical",
+      "Afrutado",
+      "Avainillado",
+      "Floral Blanco"
+    ],
+    "notas": {
+      "salida": [
+        "Mango",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Incienso de olíbano"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "tropical",
+        "porcentaje": 100,
+        "color": "#F08A24"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 88,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "avainillado",
+        "porcentaje": 80,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "floral blanco",
+        "porcentaje": 70,
+        "color": "#DDDCD7"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 62,
+        "color": "#8D5524"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 88,
+      "verano": 84,
+      "otono": 75,
+      "dia": 84,
+      "noche": 76
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/paco_rabanne_fame_edp.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 80,
+      "precioBs": 1320
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "paco_rabanne_ultraviolet_tester",
+    "nombre": "PACO RABANNE ULTRAVIOLET MEN TESTER",
+    "marca": "Paco Rabanne",
+    "tipo": "Diseñador",
+    "genero": "Hombre",
+    "descripcion": "Armonía versátil y sofisticada que equilibra frescura aromática con una base amaderada de alta distinción.",
+    "etiquetas": [
+      "Aromático",
+      "Amaderado",
+      "Cítrico",
+      "Fresco Especiado"
+    ],
+    "notas": {
+      "salida": [
+        "Pimiento morrón rojo",
+        "Pimienta picante",
+        "Albaricoque",
+        "Cilantro",
+        "Palo de rosa"
+      ],
+      "corazon": [
+        "Violeta japonesa",
+        "Osmanthus (olivo oloroso)",
+        "Rosa",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Vainilla suave",
+        "Ámbar oriental",
+        "Pachulí",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "atalcado",
+        "porcentaje": 100,
+        "color": "#988E83"
+      },
+      {
+        "nombre": "floral",
+        "porcentaje": 88,
+        "color": "#E87EA1"
+      },
+      {
+        "nombre": "avainillado",
+        "porcentaje": 78,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "cálido especiado",
+        "porcentaje": 70,
+        "color": "#AA331E"
+      }
+    ],
+    "clima": {
+      "invierno": 55,
+      "primavera": 85,
+      "verano": 70,
+      "otono": 75,
+      "dia": 80,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/paco_rabanne_ultraviolet_tester.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 500
+    },
+    "activo": true,
+    "nuevo": false,
+    "destacado": false
+  },
+  {
+    "id": "versace_crystal_noir_parfum",
+    "nombre": "VERSACE CRYSTAL NOIR PARFUM",
+    "marca": "Versace",
+    "tipo": "Diseñador",
+    "genero": "Mujer",
+    "descripcion": "Versión Parfum ultra sensual y especiada: pimienta rosa radiante y madera Akigalawood especiada se funden con ámbar luminoso y caramelo oscuro seductor.",
+    "etiquetas": [
+      "Ámbar",
+      "Cálido Especiado",
+      "Dulce",
+      "Amaderado"
+    ],
+    "notas": {
+      "salida": [
+        "Pimienta rosa",
+        "Cítricos"
+      ],
+      "corazon": [
+        "Akigalawood",
+        "Flores blancas"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Caramelo",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "ámbar",
+        "porcentaje": 100,
+        "color": "#C87D2A"
+      },
+      {
+        "nombre": "cálido especiado",
+        "porcentaje": 88,
+        "color": "#AA331E"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 78,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 70,
+        "color": "#FF384D"
+      }
+    ],
+    "clima": {
+      "invierno": 90,
+      "primavera": 55,
+      "verano": 25,
+      "otono": 92,
+      "dia": 35,
+      "noche": 95
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/versace_crystal_noir_parfum.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 90,
+      "precioBs": 1130
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "lattafa_fakhar_man",
+    "nombre": "LATTAFA FAKHAR MAN",
+    "marca": "Lattafa",
+    "tipo": "Árabe",
+    "genero": "Hombre",
+    "descripcion": "Aromático masculino limpio y versátil de gran proyección: manzana fresca, bergamota y jengibre con corazón herbal de lavanda, salvia y enebro sobre haba tonka y vetiver.",
+    "etiquetas": [
+      "Aromático",
+      "Fresco Especiado",
+      "Afrutado",
+      "Amaderado"
+    ],
+    "notas": {
+      "salida": [
+        "Manzana",
+        "Bergamota",
+        "Jengibre"
+      ],
+      "corazon": [
+        "Lavanda",
+        "Salvia",
+        "Bayas de enebro",
+        "Geranio"
+      ],
+      "fondo": [
+        "Amberwood",
+        "Haba tonka",
+        "Cedro",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "aromático",
+        "porcentaje": 100,
+        "color": "#4A8B71"
+      },
+      {
+        "nombre": "fresco especiado",
+        "porcentaje": 88,
+        "color": "#4B8E6D"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 76,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 68,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "lavanda",
+        "porcentaje": 62,
+        "color": "#8076A3"
+      }
+    ],
+    "clima": {
+      "invierno": 50,
+      "primavera": 88,
+      "verano": 88,
+      "otono": 75,
+      "dia": 90,
+      "noche": 65
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/lattafa_fakhar_man.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 400
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "maison_alhambra_delilah_blanc",
+    "nombre": "MAISON ALHAMBRA DELILAH BLANC",
+    "marca": "Maison Alhambra",
+    "tipo": "Árabe",
+    "genero": "Mujer",
+    "descripcion": "Pureza floral almizclada luminosa: melocotón blanco, mandarina y bergamota aérea se posan sobre flor de azahar y lirio de los valles en una estela limpia de almizcle y ambroxan.",
+    "etiquetas": [
+      "Floral Blanco",
+      "Almizclado",
+      "Cítrico",
+      "Fresco"
+    ],
+    "notas": {
+      "salida": [
+        "Durazno blanco (melocotón)",
+        "Mandarina",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Flor de azahar del naranjo",
+        "Vetiver",
+        "Lirio de los valles",
+        "Rosa"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Vainilla",
+        "Ambroxan",
+        "Maderas blancas"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "floral blanco",
+        "porcentaje": 100,
+        "color": "#DDDCD7"
+      },
+      {
+        "nombre": "cítrico",
+        "porcentaje": 86,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "almizclado",
+        "porcentaje": 80,
+        "color": "#797E87"
+      },
+      {
+        "nombre": "atalcado",
+        "porcentaje": 68,
+        "color": "#BC9FC9"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 60,
+        "color": "#D74423"
+      }
+    ],
+    "clima": {
+      "invierno": 40,
+      "primavera": 92,
+      "verano": 90,
+      "otono": 65,
+      "dia": 92,
+      "noche": 58
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/maison_alhambra_delilah_blanc.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 360
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "maison_alhambra_glacier_bella",
+    "nombre": "MAISON ALHAMBRA GLACIER BELLA",
+    "marca": "Maison Alhambra",
+    "tipo": "Árabe",
+    "genero": "Mujer",
+    "descripcion": "Ámbar vainilla seductor de pera verde crujiente y bergamota luminosa, con un corazón floral y matices de cuero sobre una base adictiva de vainilla, vetiver y ámbar.",
+    "etiquetas": [
+      "Avainillado",
+      "Afrutado",
+      "Dulce",
+      "Ámbar"
+    ],
+    "notas": {
+      "salida": [
+        "Pera verde",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Notas florales",
+        "Cuero"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Vetiver",
+        "Ámbar",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "avainillado",
+        "porcentaje": 100,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 88,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 82,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "ámbar",
+        "porcentaje": 72,
+        "color": "#C87D2A"
+      },
+      {
+        "nombre": "floral",
+        "porcentaje": 60,
+        "color": "#D989A6"
+      }
+    ],
+    "clima": {
+      "invierno": 88,
+      "primavera": 65,
+      "verano": 30,
+      "otono": 90,
+      "dia": 45,
+      "noche": 92
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/maison_alhambra_glacier_bella.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 400
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "maison_alhambra_glacier_bold",
+    "nombre": "MAISON ALHAMBRA GLACIER BOLD",
+    "marca": "Maison Alhambra",
+    "tipo": "Árabe",
+    "genero": "Hombre",
+    "descripcion": "Amaderado aromático exótico y solar: salida tropical de piña, coco y bergamota que evoluciona sobre maderas intensas, sándalo cremoso, haba tonka y ámbar cálido.",
+    "etiquetas": [
+      "Tropical",
+      "Coco",
+      "Dulce",
+      "Amaderado"
+    ],
+    "notas": {
+      "salida": [
+        "Piña",
+        "Coco",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Madera de cocotero",
+        "Notas amaderadas"
+      ],
+      "fondo": [
+        "Haba tonka",
+        "Sándalo",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "tropical",
+        "porcentaje": 100,
+        "color": "#F08A24"
+      },
+      {
+        "nombre": "coco",
+        "porcentaje": 90,
+        "color": "#EDE6D6"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 82,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 74,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "avainillado",
+        "porcentaje": 64,
+        "color": "#CBB677"
+      }
+    ],
+    "clima": {
+      "invierno": 45,
+      "primavera": 85,
+      "verano": 88,
+      "otono": 70,
+      "dia": 78,
+      "noche": 78
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/maison_alhambra_glacier_bold.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 400
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "maison_alhambra_glacier_gold",
+    "nombre": "MAISON ALHAMBRA GLACIER GOLD",
+    "marca": "Maison Alhambra",
+    "tipo": "Árabe",
+    "genero": "Hombre",
+    "descripcion": "Elixir oriental ambarado envolvente: menta, lavanda y cardamomo preceden a canela y flor de azahar sobre un fondo rico y goloso de miel, vainilla, tabaco y benjuí.",
+    "etiquetas": [
+      "Avainillado",
+      "Miel",
+      "Ámbar",
+      "Dulce"
+    ],
+    "notas": {
+      "salida": [
+        "Menta",
+        "Lavanda",
+        "Cardamomo",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Canela",
+        "Flor de azahar",
+        "Comino"
+      ],
+      "fondo": [
+        "Miel",
+        "Vainilla",
+        "Haba tonka",
+        "Tabaco",
+        "Benjuí",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "avainillado",
+        "porcentaje": 100,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "miel",
+        "porcentaje": 90,
+        "color": "#DF9D1F"
+      },
+      {
+        "nombre": "ámbar",
+        "porcentaje": 84,
+        "color": "#C87D2A"
+      },
+      {
+        "nombre": "tabaco",
+        "porcentaje": 72,
+        "color": "#7A5033"
+      },
+      {
+        "nombre": "cálido especiado",
+        "porcentaje": 65,
+        "color": "#AA331E"
+      }
+    ],
+    "clima": {
+      "invierno": 95,
+      "primavera": 45,
+      "verano": 15,
+      "otono": 94,
+      "dia": 32,
+      "noche": 96
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/maison_alhambra_glacier_gold.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 400
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "maison_alhambra_glacier_ultra",
+    "nombre": "MAISON ALHAMBRA GLACIER ULTRA",
+    "marca": "Maison Alhambra",
+    "tipo": "Árabe",
+    "genero": "Hombre",
+    "descripcion": "Oriental especiado de noche vibrante: salida chispeante de limón, canela y pimienta que enlaza con lavanda y esclarea sobre vainilla negra, ámbar gris y cedro.",
+    "etiquetas": [
+      "Avainillado",
+      "Dulce",
+      "Cálido Especiado",
+      "Afrutado"
+    ],
+    "notas": {
+      "salida": [
+        "Canela",
+        "Limón",
+        "Pimienta negra",
+        "Pera"
+      ],
+      "corazon": [
+        "Lavanda",
+        "Esclarea",
+        "Pachulí"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Ámbar gris",
+        "Madera de cedro"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "avainillado",
+        "porcentaje": 100,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 90,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "cálido especiado",
+        "porcentaje": 78,
+        "color": "#AA331E"
+      },
+      {
+        "nombre": "aromático",
+        "porcentaje": 68,
+        "color": "#4A8B71"
+      },
+      {
+        "nombre": "ámbar",
+        "porcentaje": 60,
+        "color": "#C87D2A"
+      }
+    ],
+    "clima": {
+      "invierno": 92,
+      "primavera": 52,
+      "verano": 22,
+      "otono": 90,
+      "dia": 35,
+      "noche": 95
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/maison_alhambra_glacier_ultra.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 400
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "maison_alhambra_jean_lowe_azure",
+    "nombre": "MAISON ALHAMBRA JEAN LOWE AZURE",
+    "marca": "Maison Alhambra",
+    "tipo": "Árabe",
+    "genero": "Unisex",
+    "descripcion": "Cítrico acuático radiante como una tarde mediterránea: cidra, bergamota de Calabria y naranja siciliana con jengibre y neroli tunecino sobre ámbar gris y té negro.",
+    "etiquetas": [
+      "Cítrico",
+      "Fresco",
+      "Marino",
+      "Afrutado"
+    ],
+    "notas": {
+      "salida": [
+        "Bergamota de Calabria",
+        "Cidra",
+        "Naranja siciliana"
+      ],
+      "corazon": [
+        "Mandarina",
+        "Jengibre",
+        "Neroli de Túnez"
+      ],
+      "fondo": [
+        "Ámbar gris",
+        "Ambroxan",
+        "Té negro",
+        "Madera de gaiac"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "cítrico",
+        "porcentaje": 100,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "marino",
+        "porcentaje": 82,
+        "color": "#258BD2"
+      },
+      {
+        "nombre": "fresco especiado",
+        "porcentaje": 70,
+        "color": "#4B8E6D"
+      },
+      {
+        "nombre": "ámbar",
+        "porcentaje": 60,
+        "color": "#C87D2A"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 55,
+        "color": "#D74423"
+      }
+    ],
+    "clima": {
+      "invierno": 15,
+      "primavera": 90,
+      "verano": 98,
+      "otono": 48,
+      "dia": 96,
+      "noche": 42
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/maison_alhambra_jean_lowe_azure.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 480
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "maison_alhambra_jean_lowe_vibe",
+    "nombre": "MAISON ALHAMBRA JEAN LOWE VIBE",
+    "marca": "Maison Alhambra",
+    "tipo": "Árabe",
+    "genero": "Unisex",
+    "descripcion": "Aromático frutal verde refrescante y jugoso: cidra, menta, cilantro y grosella negra en apertura hacia un corazón de albaricoque, albahaca y rosa sobre higo y dátiles.",
+    "etiquetas": [
+      "Afrutado",
+      "Cítrico",
+      "Verde",
+      "Fresco"
+    ],
+    "notas": {
+      "salida": [
+        "Cidra",
+        "Naranja",
+        "Menta",
+        "Limón",
+        "Grosella negra",
+        "Cilantro"
+      ],
+      "corazon": [
+        "Albaricoque (chabacano)",
+        "Albahaca",
+        "Semillas de zanahoria",
+        "Rosa de mayo"
+      ],
+      "fondo": [
+        "Higo",
+        "Dátiles",
+        "Almizcle ambreta"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "afrutados",
+        "porcentaje": 100,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "cítrico",
+        "porcentaje": 88,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "verde",
+        "porcentaje": 80,
+        "color": "#4F9456"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 68,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "aromático",
+        "porcentaje": 62,
+        "color": "#4A8B71"
+      }
+    ],
+    "clima": {
+      "invierno": 20,
+      "primavera": 92,
+      "verano": 98,
+      "otono": 50,
+      "dia": 95,
+      "noche": 45
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/maison_alhambra_jean_lowe_vibe.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 460
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "rasasi_hawas_london",
+    "nombre": "RASASI HAWAS LONDON",
+    "marca": "Rasasi",
+    "tipo": "Árabe",
+    "genero": "Hombre",
+    "descripcion": "Oriental amaderado sofisticado de la saga Hawas: apertura luminosa de pera, pimienta rosa y azafrán hacia un corazón de rosa e incienso sobre maderas claras, ámbar y vainilla.",
+    "etiquetas": [
+      "Ámbar",
+      "Amaderado",
+      "Cálido Especiado",
+      "Floral"
+    ],
+    "notas": {
+      "salida": [
+        "Pimienta rosa",
+        "Azafrán",
+        "Pera"
+      ],
+      "corazon": [
+        "Rosa",
+        "Incienso de olíbano",
+        "Flores blancas"
+      ],
+      "fondo": [
+        "Maderas claras",
+        "Ámbar",
+        "Almizcle",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "ámbar",
+        "porcentaje": 100,
+        "color": "#C87D2A"
+      },
+      {
+        "nombre": "cálido especiado",
+        "porcentaje": 86,
+        "color": "#AA331E"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 80,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "rosa",
+        "porcentaje": 68,
+        "color": "#DE5D83"
+      },
+      {
+        "nombre": "avainillado",
+        "porcentaje": 62,
+        "color": "#CBB677"
+      }
+    ],
+    "clima": {
+      "invierno": 82,
+      "primavera": 70,
+      "verano": 40,
+      "otono": 88,
+      "dia": 55,
+      "noche": 88
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/rasasi_hawas_london.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 408
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "rayhaan_jungle_vibe",
+    "nombre": "RAYHAAN JUNGLE VIBE",
+    "marca": "Rayhaan",
+    "tipo": "Árabe",
+    "genero": "Unisex",
+    "descripcion": "Exuberante fragancia verde de higo cremoso y sándalo: pomelo y bergamota despiertan hojas de higuera, violeta y higo maduro sobre sándalo, pachulí y musgo de roble.",
+    "etiquetas": [
+      "Verde",
+      "Amaderado",
+      "Afrutado",
+      "Cítrico"
+    ],
+    "notas": {
+      "salida": [
+        "Pomelo",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Higo",
+        "Hojas de higuera",
+        "Notas verdes",
+        "Hojas de violeta"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Pachulí",
+        "Almizcle",
+        "Musgo de roble"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "verde",
+        "porcentaje": 100,
+        "color": "#4F9456"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 86,
+        "color": "#8D5524"
+      },
+      {
+        "nombre": "afrutados",
+        "porcentaje": 76,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "cítrico",
+        "porcentaje": 68,
+        "color": "#B8B939"
+      },
+      {
+        "nombre": "terroso",
+        "porcentaje": 55,
+        "color": "#6C5B4B"
+      }
+    ],
+    "clima": {
+      "invierno": 35,
+      "primavera": 92,
+      "verano": 88,
+      "otono": 68,
+      "dia": 92,
+      "noche": 52
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/rayhaan_jungle_vibe.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 530
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "rayhaan_wolf",
+    "nombre": "RAYHAAN WOLF",
+    "marca": "Rayhaan",
+    "tipo": "Árabe",
+    "genero": "Hombre",
+    "descripcion": "Gourmand especiado magnético y cálido: cardamomo y jengibre picante se funden en un corazón tentador de toffee tostado sobre maderas ambaradas y vainilla Bourbon.",
+    "etiquetas": [
+      "Dulce",
+      "Avainillado",
+      "Cálido Especiado",
+      "Amaderado"
+    ],
+    "notas": {
+      "salida": [
+        "Cardamomo",
+        "Jengibre"
+      ],
+      "corazon": [
+        "Toffee (caramelo tostado)",
+        "Notas amaderadas"
+      ],
+      "fondo": [
+        "Amberwood",
+        "Vainilla Bourbon"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "dulce",
+        "porcentaje": 100,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "avainillado",
+        "porcentaje": 92,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "cálido especiado",
+        "porcentaje": 82,
+        "color": "#AA331E"
+      },
+      {
+        "nombre": "ámbar",
+        "porcentaje": 74,
+        "color": "#C87D2A"
+      },
+      {
+        "nombre": "amaderado",
+        "porcentaje": 66,
+        "color": "#8D5524"
+      }
+    ],
+    "clima": {
+      "invierno": 92,
+      "primavera": 48,
+      "verano": 20,
+      "otono": 92,
+      "dia": 38,
+      "noche": 94
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/rayhaan_wolf.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 650
+    },
+    "activo": true,
+    "nuevo": true,
+    "destacado": false
+  },
+  {
+    "id": "rome_extradose_mujer",
+    "nombre": "ROME EXTRADOSE MAST MUJER",
+    "marca": "Rome",
+    "tipo": "Árabe",
+    "genero": "Mujer",
+    "descripcion": "Gourmand oriental radiante de alta fijación: cítricos chispeantes y frutas jugosas con coco, jazmín y rosa sobre un fondo cremoso de vainilla, haba tonka, sándalo y benjuí.",
+    "etiquetas": [
+      "Afrutado",
+      "Avainillado",
+      "Dulce",
+      "Floral"
+    ],
+    "notas": {
+      "salida": [
+        "Cítricos chispeantes",
+        "Frutas jugosas",
+        "Manzana"
+      ],
+      "corazon": [
+        "Coco",
+        "Ciruela",
+        "Piña",
+        "Jazmín",
+        "Rosa"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Ámbar",
+        "Sándalo",
+        "Benjuí",
+        "Haba tonka",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      {
+        "nombre": "afrutados",
+        "porcentaje": 100,
+        "color": "#D74423"
+      },
+      {
+        "nombre": "dulce",
+        "porcentaje": 90,
+        "color": "#FF384D"
+      },
+      {
+        "nombre": "avainillado",
+        "porcentaje": 84,
+        "color": "#CBB677"
+      },
+      {
+        "nombre": "floral",
+        "porcentaje": 70,
+        "color": "#D989A6"
+      },
+      {
+        "nombre": "ámbar",
+        "porcentaje": 65,
+        "color": "#C87D2A"
+      }
+    ],
+    "clima": {
+      "invierno": 78,
+      "primavera": 76,
+      "verano": 55,
+      "otono": 85,
+      "dia": 62,
+      "noche": 88
+    },
+    "imagenes": [
+      "https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/perfumes/rome_extradose_mujer.webp"
+    ],
+    "volumenes": [],
+    "completo": {
+      "ml": 100,
+      "precioBs": 590
+    },
+    "activo": true,
+    "nuevo": true,
     "destacado": false
   }
 ]
