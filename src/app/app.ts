@@ -1,9 +1,14 @@
 import { Component, PLATFORM_ID, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { CookieBanner } from './shared/cookie-banner';
 import { SommelierBot } from './shared/sommelier-bot';
+
+function esRutaAdmin(url: string): boolean {
+  return /^\/admin(?:[/?#]|$)/.test(url);
+}
 
 @Component({
   imports: [RouterOutlet, CookieBanner, SommelierBot],
@@ -13,16 +18,24 @@ import { SommelierBot } from './shared/sommelier-bot';
 })
 export class App {
   protected readonly title = signal('elixir-store');
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  readonly esAdmin = signal(false);
 
   constructor(router: Router) {
-    // Solo en el navegador: en el SSR no existe window/requestAnimationFrame.
-    if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
+    const rutaInicial = this.isBrowser ? window.location.pathname : router.url;
+    this.esAdmin.set(esRutaAdmin(rutaInicial));
 
-    // Al cambiar de pagina siempre arrancamos arriba (si no hay ancla #).
     router.events
-      .pipe(filter((e) => e instanceof NavigationEnd))
+      .pipe(
+        filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+        takeUntilDestroyed()
+      )
       .subscribe((e) => {
-        const hayAncla = (e as NavigationEnd).urlAfterRedirects.includes('#');
+        this.esAdmin.set(esRutaAdmin(e.urlAfterRedirects));
+
+        // Solo en el navegador: en el SSR no existe window/requestAnimationFrame.
+        if (!this.isBrowser) return;
+        const hayAncla = e.urlAfterRedirects.includes('#');
         if (hayAncla) return;
         requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0 }));
       });

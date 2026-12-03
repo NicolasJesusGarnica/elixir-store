@@ -1,5 +1,7 @@
 <router-outlet />
 <app-cookie-banner />
-@defer (on idle) {
-  <app-sommelier-bot />
+@if (!esAdmin()) {
+  @defer (on idle) {
+    <app-sommelier-bot />
+  }
 }
