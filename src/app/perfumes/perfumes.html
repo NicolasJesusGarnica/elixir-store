@@ -509,22 +509,24 @@
                   <div class="min-w-0">
                     <span class="block text-[8.5px] font-bold uppercase tracking-[0.22em] text-[#8a6d42] truncate">Decant desde</span>
                     @if (volumenMinPrecio(p); as vMin) {
-                      @if (tienePromo(vMin.precioBs, vMin.precioAnteriorBs)) {
-                        <span class="mt-0.5 block text-xs text-neutral-400 line-through tabular-nums">
-                          Bs {{ vMin.precioAnteriorBs }}
+                      <div class="mt-0.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-nums">
+                        <span class="font-serif text-xl sm:text-2xl font-normal tracking-tight text-[#191410] whitespace-nowrap">
+                          Bs {{ vMin.precioBs }}
                         </span>
-                      }
-                      <span class="mt-0.5 block font-serif text-xl sm:text-2xl font-normal tracking-tight text-[#191410] whitespace-nowrap tabular-nums">
-                        Bs {{ vMin.precioBs }}
-                      </span>
+                        @if (tienePromo(vMin.precioBs, vMin.precioAnteriorBs)) {
+                          <span class="font-serif text-xs sm:text-sm font-medium text-neutral-500 line-through decoration-[#8a6d42]/75 decoration-[1.5px] whitespace-nowrap">
+                            Bs {{ vMin.precioAnteriorBs }}
+                          </span>
+                        }
+                      </div>
                     }
                     @if (p.completo?.precioBs) {
-                      <span class="mt-0.5 flex flex-wrap items-center gap-1 text-[9px] font-semibold text-neutral-600 tabular-nums">
+                      <span class="mt-0.5 flex flex-wrap items-center gap-1 text-[9.5px] font-semibold text-neutral-600 tabular-nums">
                         <span>Botella {{ p.completo.ml || 100 }}ml:</span>
-                        @if (tienePromo(p.completo.precioBs, p.completo.precioAnteriorBs)) {
-                          <span class="line-through text-neutral-400 font-normal">Bs {{ p.completo.precioAnteriorBs }}</span>
-                        }
                         <span>Bs {{ p.completo.precioBs }}</span>
+                        @if (tienePromo(p.completo.precioBs, p.completo.precioAnteriorBs)) {
+                          <span class="font-serif line-through text-neutral-500 decoration-[#8a6d42]/75 font-normal">Bs {{ p.completo.precioAnteriorBs }}</span>
+                        }
                       </span>
                     }
                   </div>
@@ -549,21 +551,22 @@
                 } @else if (p.completo?.precioBs) {
                   <div class="min-w-0">
                     <span class="block text-[8.5px] font-bold uppercase tracking-[0.22em] text-[#8a6d42] truncate">Botella Completa</span>
-                    @if (tienePromo(p.completo.precioBs, p.completo.precioAnteriorBs)) {
-                      <span class="mt-0.5 block text-xs text-neutral-400 line-through tabular-nums">
-                        Bs {{ p.completo.precioAnteriorBs }}
+                    <div class="mt-0.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-nums">
+                      <span class="font-serif text-xl sm:text-2xl font-normal tracking-tight text-[#191410] whitespace-nowrap">
+                        Bs {{ p.completo.precioBs }}
                       </span>
-                    }
-                    <span class="mt-0.5 block font-serif text-xl sm:text-2xl font-normal tracking-tight text-[#191410] whitespace-nowrap tabular-nums">
-                      Bs {{ p.completo.precioBs }}
-                    </span>
+                      @if (tienePromo(p.completo.precioBs, p.completo.precioAnteriorBs)) {
+                        <span class="font-serif text-xs sm:text-sm font-medium text-neutral-500 line-through decoration-[#8a6d42]/75 decoration-[1.5px] whitespace-nowrap">
+                          Bs {{ p.completo.precioAnteriorBs }}
+                        </span>
+                      }
+                    </div>
                     @if (volumenMinPrecio(p); as vMin) {
-                      <span class="mt-0.5 flex flex-wrap items-center gap-1 text-[9px] font-semibold text-[#8a6d42] tabular-nums">
-                        <span>Decant desde</span>
+                      <span class="mt-0.5 flex flex-wrap items-center gap-1 text-[9.5px] font-semibold text-[#8a6d42] tabular-nums">
+                        <span>Decant desde Bs {{ vMin.precioBs }}</span>
                         @if (tienePromo(vMin.precioBs, vMin.precioAnteriorBs)) {
-                          <span class="line-through text-neutral-400 font-normal">Bs {{ vMin.precioAnteriorBs }}</span>
+                          <span class="font-serif line-through text-neutral-500 decoration-[#8a6d42]/75 font-normal">Bs {{ vMin.precioAnteriorBs }}</span>
                         }
-                        <span>Bs {{ vMin.precioBs }}</span>
                       </span>
                     }
                   </div>
@@ -587,14 +590,16 @@
                   <div class="min-w-0">
                     <span class="block text-[8.5px] font-bold uppercase tracking-[0.22em] text-[#8a6d42] truncate">Decant desde</span>
                     @if (volumenMinPrecio(p); as vMin) {
-                      @if (tienePromo(vMin.precioBs, vMin.precioAnteriorBs)) {
-                        <span class="mt-0.5 block text-xs text-neutral-400 line-through tabular-nums">
-                          Bs {{ vMin.precioAnteriorBs }}
+                      <div class="mt-0.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-nums">
+                        <span class="font-serif text-xl sm:text-2xl font-normal tracking-tight text-[#191410] whitespace-nowrap">
+                          Bs {{ vMin.precioBs }}
                         </span>
-                      }
-                      <span class="mt-0.5 block font-serif text-xl sm:text-2xl font-normal tracking-tight text-[#191410] whitespace-nowrap tabular-nums">
-                        Bs {{ vMin.precioBs }}
-                      </span>
+                        @if (tienePromo(vMin.precioBs, vMin.precioAnteriorBs)) {
+                          <span class="font-serif text-xs sm:text-sm font-medium text-neutral-500 line-through decoration-[#8a6d42]/75 decoration-[1.5px] whitespace-nowrap">
+                            Bs {{ vMin.precioAnteriorBs }}
+                          </span>
+                        }
+                      </div>
                     }
                   </div>
 

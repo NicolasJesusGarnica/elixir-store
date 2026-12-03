@@ -154,26 +154,46 @@
           }
 
           <!-- Bloque de Precio y Medida: El perfume completo es el principal -->
-          <div class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-black/8 bg-white/70 p-4 sm:p-5 shadow-2xs backdrop-blur-sm">
+          <div class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-black/8 bg-white/85 p-4 sm:p-5 shadow-2xs backdrop-blur-sm">
             @if (modoCompra() === 'completo' && p.completo?.precioBs) {
               <div class="flex flex-col">
-                <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#8a6d42]">Botella Completa Sellada</span>
-                @if (tienePromo(p.completo?.precioBs, p.completo?.precioAnteriorBs)) {
-                  <div class="mt-1 flex items-center gap-2">
-                    <span class="font-sans text-base sm:text-lg text-neutral-400 line-through tabular-nums">
-                      Bs {{ p.completo?.precioAnteriorBs }}
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#8a6d42]">Botella Completa Sellada</span>
+                  @if (tienePromo(p.completo?.precioBs, p.completo?.precioAnteriorBs)) {
+                    <span class="inline-flex items-center gap-1 rounded-full bg-[#efe9e0] px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#6d5228]">
+                      <span class="size-1 rounded-full bg-[#C8A96A]"></span>
+                      Precio especial
+                    </span>
+                  }
+                </div>
+
+                <div class="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1.5 tabular-nums">
+                  <span class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-[#191410] leading-none">
+                    Bs {{ p.completo?.precioBs }}
+                  </span>
+
+                  @if (tienePromo(p.completo?.precioBs, p.completo?.precioAnteriorBs)) {
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-[#C8A96A]/45 bg-[#fbfaf7] px-3 py-1">
+                      <span class="text-[9px] font-bold uppercase tracking-[0.16em] text-[#8a6d42]">Antes</span>
+                      <span class="font-serif text-sm sm:text-base font-medium text-neutral-600 line-through decoration-[#8a6d42]/80 decoration-[1.5px]">
+                        Bs {{ p.completo?.precioAnteriorBs }}
+                      </span>
                     </span>
                     @if (p.mostrarDescuento) {
-                      <span class="rounded-full bg-[#191410] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#C8A96A] tabular-nums">
+                      <span class="rounded-full bg-[#191410] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#C8A96A]">
                         -{{ porcentajeDescuento(p.completo?.precioBs, p.completo?.precioAnteriorBs) }}%
                       </span>
                     }
-                  </div>
-                }
-                <div class="flex items-baseline gap-2 mt-0.5">
-                  <span class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#191410] tabular-nums">Bs {{ p.completo?.precioBs }}</span>
-                  <span class="text-xs text-neutral-600 font-sans">({{ p.completo?.ml || 100 }} ml frasco original)</span>
+                  } @else {
+                    <span class="text-xs text-neutral-600 font-sans">({{ p.completo?.ml || 100 }} ml frasco original)</span>
+                  }
                 </div>
+
+                @if (tienePromo(p.completo?.precioBs, p.completo?.precioAnteriorBs)) {
+                  <span class="mt-1.5 text-xs text-neutral-600 font-sans">
+                    Presentación original sellada de {{ p.completo?.ml || 100 }} ml
+                  </span>
+                }
               </div>
 
               <div class="flex items-center gap-2">
@@ -183,23 +203,43 @@
               </div>
             } @else if (modoCompra() === 'decant' && elegido(); as v) {
               <div class="flex flex-col">
-                <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#8a6d42]">Precio Decant</span>
-                @if (tienePromo(v.precioBs, v.precioAnteriorBs)) {
-                  <div class="mt-1 flex items-center gap-2">
-                    <span class="font-sans text-base sm:text-lg text-neutral-400 line-through tabular-nums">
-                      Bs {{ v.precioAnteriorBs }}
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#8a6d42]">Precio Decant</span>
+                  @if (tienePromo(v.precioBs, v.precioAnteriorBs)) {
+                    <span class="inline-flex items-center gap-1 rounded-full bg-[#efe9e0] px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#6d5228]">
+                      <span class="size-1 rounded-full bg-[#C8A96A]"></span>
+                      Precio especial
+                    </span>
+                  }
+                </div>
+
+                <div class="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1.5 tabular-nums">
+                  <span class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-[#191410] leading-none">
+                    Bs {{ v.precioBs }}
+                  </span>
+
+                  @if (tienePromo(v.precioBs, v.precioAnteriorBs)) {
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-[#C8A96A]/45 bg-[#fbfaf7] px-3 py-1">
+                      <span class="text-[9px] font-bold uppercase tracking-[0.16em] text-[#8a6d42]">Antes</span>
+                      <span class="font-serif text-sm sm:text-base font-medium text-neutral-600 line-through decoration-[#8a6d42]/80 decoration-[1.5px]">
+                        Bs {{ v.precioAnteriorBs }}
+                      </span>
                     </span>
                     @if (p.mostrarDescuento) {
-                      <span class="rounded-full bg-[#191410] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#C8A96A] tabular-nums">
+                      <span class="rounded-full bg-[#191410] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#C8A96A]">
                         -{{ porcentajeDescuento(v.precioBs, v.precioAnteriorBs) }}%
                       </span>
                     }
-                  </div>
-                }
-                <div class="flex items-baseline gap-2 mt-0.5">
-                  <span class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#191410] tabular-nums">Bs {{ v.precioBs }}</span>
-                  <span class="text-xs text-neutral-600 font-sans">(Bs {{ porMlTexto(v) }}/ml)</span>
+                  } @else {
+                    <span class="text-xs text-neutral-600 font-sans">(Bs {{ porMlTexto(v) }}/ml)</span>
+                  }
                 </div>
+
+                @if (tienePromo(v.precioBs, v.precioAnteriorBs)) {
+                  <span class="mt-1.5 text-xs text-neutral-600 font-sans">
+                    Atomizador de vidrio {{ v.ml }} ml · Bs {{ porMlTexto(v) }}/ml
+                  </span>
+                }
               </div>
 
               <div class="flex items-center gap-2">
@@ -274,19 +314,23 @@
                   </div>
 
                   <div class="flex flex-col items-end pl-3 shrink-0 tabular-nums">
-                    @if (tienePromo(p.completo?.precioBs, p.completo?.precioAnteriorBs)) {
-                      <span
-                        class="text-xs line-through"
-                        [class.text-white/50]="modoCompra() === 'completo'"
-                        [class.text-neutral-400]="modoCompra() !== 'completo'"
-                      >
-                        Bs {{ p.completo?.precioAnteriorBs }}
+                    <div class="flex flex-wrap items-baseline justify-end gap-2">
+                      @if (tienePromo(p.completo?.precioBs, p.completo?.precioAnteriorBs)) {
+                        <span
+                          class="font-serif text-sm font-medium line-through decoration-[1.5px]"
+                          [class.text-white/65]="modoCompra() === 'completo'"
+                          [class.decoration-[#C8A96A]/75]="modoCompra() === 'completo'"
+                          [class.text-neutral-500]="modoCompra() !== 'completo'"
+                          [class.decoration-[#8a6d42]/75]="modoCompra() !== 'completo'"
+                        >
+                          Bs {{ p.completo?.precioAnteriorBs }}
+                        </span>
+                      }
+                      <span class="font-serif text-xl sm:text-2xl font-bold leading-none" [class.text-white]="modoCompra() === 'completo'" [class.text-[#191410]]="modoCompra() !== 'completo'">
+                        Bs {{ p.completo?.precioBs }}
                       </span>
-                    }
-                    <span class="font-serif text-xl sm:text-2xl font-bold" [class.text-white]="modoCompra() === 'completo'" [class.text-[#191410]]="modoCompra() !== 'completo'">
-                      Bs {{ p.completo?.precioBs }}
-                    </span>
-                    <span class="text-[10px] uppercase tracking-wider font-semibold" [class.text-[#C8A96A]]="modoCompra() === 'completo'" [class.text-[#8a6d42]]="modoCompra() !== 'completo'">
+                    </div>
+                    <span class="mt-1 text-[10px] uppercase tracking-wider font-semibold" [class.text-[#C8A96A]]="modoCompra() === 'completo'" [class.text-[#8a6d42]]="modoCompra() !== 'completo'">
                       {{ modoCompra() === 'completo' ? '✓ Seleccionado' : 'Elegir botella' }}
                     </span>
                   </div>
@@ -310,30 +354,49 @@
                       (click)="seleccionarDecant(v.ml)"
                       [attr.aria-label]="'Decant de ' + v.ml + ' mililitros, Bs ' + v.precioBs"
                       [attr.aria-pressed]="modoCompra() === 'decant' && sel() === v.ml"
-                      class="group relative flex flex-col items-center justify-center rounded-xl border p-2.5 sm:py-3 transition-all duration-200 active:scale-95 text-center cursor-pointer"
+                      class="group relative flex min-h-[76px] flex-col items-center justify-between rounded-xl border px-2 py-3 transition-all duration-200 active:scale-[0.98] text-center cursor-pointer"
                       [class.border-[#C8A96A]]="modoCompra() === 'decant' && sel() === v.ml"
                       [class.bg-[#191410]]="modoCompra() === 'decant' && sel() === v.ml"
                       [class.text-white]="modoCompra() === 'decant' && sel() === v.ml"
                       [class.shadow-[0_8px_20px_-8px_rgba(200,169,106,0.35)]]="modoCompra() === 'decant' && sel() === v.ml"
-                      [class.border-black/10]="modoCompra() !== 'decant' || sel() !== v.ml"
-                      [class.bg-white]="modoCompra() !== 'decant' || sel() !== v.ml"
-                      [class.hover:border-[#C8A96A]/60]="modoCompra() !== 'decant' || sel() !== v.ml"
+                      [class.border-[#C8A96A]/55]="(modoCompra() !== 'decant' || sel() !== v.ml) && tienePromo(v.precioBs, v.precioAnteriorBs)"
+                      [class.bg-[#fbfaf7]]="(modoCompra() !== 'decant' || sel() !== v.ml) && tienePromo(v.precioBs, v.precioAnteriorBs)"
+                      [class.border-black/10]="(modoCompra() !== 'decant' || sel() !== v.ml) && !tienePromo(v.precioBs, v.precioAnteriorBs)"
+                      [class.bg-white]="(modoCompra() !== 'decant' || sel() !== v.ml) && !tienePromo(v.precioBs, v.precioAnteriorBs)"
+                      [class.hover:border-[#C8A96A]/70]="modoCompra() !== 'decant' || sel() !== v.ml"
                       [class.hover:bg-[#fbfaf7]]="modoCompra() !== 'decant' || sel() !== v.ml"
                     >
+                      @if (p.mostrarDescuento && tienePromo(v.precioBs, v.precioAnteriorBs)) {
+                        <span class="absolute -top-2 right-2 rounded-full bg-[#191410] border border-[#C8A96A]/50 px-1.5 py-0.2 text-[8.5px] font-bold text-[#C8A96A] tabular-nums shadow-2xs">
+                          -{{ porcentajeDescuento(v.precioBs, v.precioAnteriorBs) }}%
+                        </span>
+                      }
+
                       <div class="flex items-center gap-1">
-                        <span class="font-serif text-base sm:text-lg font-bold" [class.text-[#C8A96A]]="modoCompra() === 'decant' && sel() === v.ml" [class.text-[#191410]]="modoCompra() !== 'decant' || sel() !== v.ml">{{ v.ml }} ml</span>
+                        <span class="font-serif text-base sm:text-lg font-bold leading-none" [class.text-[#C8A96A]]="modoCompra() === 'decant' && sel() === v.ml" [class.text-[#191410]]="modoCompra() !== 'decant' || sel() !== v.ml">{{ v.ml }} ml</span>
                         @if (modoCompra() === 'decant' && sel() === v.ml) {
                           <span class="size-1.5 rounded-full bg-[#C8A96A]"></span>
+                        } @else if (tienePromo(v.precioBs, v.precioAnteriorBs)) {
+                          <span class="size-1.5 rounded-full bg-[#C8A96A]" title="Precio especial"></span>
                         }
                       </div>
-                      @if (tienePromo(v.precioBs, v.precioAnteriorBs)) {
+
+                      <div class="mt-2 flex flex-wrap items-baseline justify-center gap-x-1.5 gap-y-0.5 tabular-nums leading-none">
+                        @if (tienePromo(v.precioBs, v.precioAnteriorBs)) {
+                          <span
+                            class="font-serif text-[11px] sm:text-xs font-medium line-through decoration-[1.5px]"
+                            [class.text-white/60]="modoCompra() === 'decant' && sel() === v.ml"
+                            [class.decoration-[#C8A96A]/75]="modoCompra() === 'decant' && sel() === v.ml"
+                            [class.text-neutral-500]="modoCompra() !== 'decant' || sel() !== v.ml"
+                            [class.decoration-[#8a6d42]/75]="modoCompra() !== 'decant' || sel() !== v.ml"
+                          >Bs {{ v.precioAnteriorBs }}</span>
+                        }
                         <span
-                          class="mt-0.5 text-[10px] line-through tabular-nums"
-                          [class.text-white/45]="modoCompra() === 'decant' && sel() === v.ml"
-                          [class.text-neutral-400]="modoCompra() !== 'decant' || sel() !== v.ml"
-                        >Bs {{ v.precioAnteriorBs }}</span>
-                      }
-                      <span class="mt-0.5 text-xs font-semibold tabular-nums" [class.text-white/85]="modoCompra() === 'decant' && sel() === v.ml" [class.text-[#8a6d42]]="modoCompra() !== 'decant' || sel() !== v.ml">Bs {{ v.precioBs }}</span>
+                          class="font-serif text-sm sm:text-[15px] font-bold"
+                          [class.text-white]="modoCompra() === 'decant' && sel() === v.ml"
+                          [class.text-[#6d5228]]="modoCompra() !== 'decant' || sel() !== v.ml"
+                        >Bs {{ v.precioBs }}</span>
+                      </div>
                     </button>
                   }
                 </div>
@@ -362,9 +425,9 @@
                     <p class="text-xs text-neutral-500">Frasco sellado de fábrica original en caja con celofán</p>
                   </div>
                 </div>
-                <div class="text-right shrink-0 pl-3 tabular-nums">
+                <div class="flex flex-wrap items-baseline justify-end gap-2 shrink-0 pl-3 tabular-nums">
                   @if (tienePromo(p.completo?.precioBs, p.completo?.precioAnteriorBs)) {
-                    <span class="block text-xs text-neutral-400 line-through">Bs {{ p.completo?.precioAnteriorBs }}</span>
+                    <span class="font-serif text-sm font-medium text-neutral-500 line-through decoration-[#8a6d42]/75 decoration-[1.5px]">Bs {{ p.completo?.precioAnteriorBs }}</span>
                   }
                   <span class="font-serif text-xl sm:text-2xl font-bold text-[#191410]">Bs {{ p.completo?.precioBs }}</span>
                 </div>
@@ -626,14 +689,16 @@
                                 <span class="block text-[7.5px] font-bold uppercase tracking-[0.2em] text-[#8a6d42] truncate">
                                   Perfume {{ r.completo.ml || 100 }}ml
                                 </span>
-                                @if (tienePromo(r.completo.precioBs, r.completo.precioAnteriorBs)) {
-                                  <span class="block text-[11px] text-neutral-400 line-through tabular-nums">
-                                    Bs {{ r.completo.precioAnteriorBs }}
+                                <div class="flex flex-wrap items-baseline gap-1.5 tabular-nums">
+                                  <span class="font-serif text-base sm:text-lg font-semibold tracking-tight text-[#191410] whitespace-nowrap">
+                                    Bs {{ r.completo.precioBs }}
                                   </span>
-                                }
-                                <span class="font-serif text-base sm:text-lg font-semibold tracking-tight text-[#191410] whitespace-nowrap tabular-nums">
-                                  Bs {{ r.completo.precioBs }}
-                                </span>
+                                  @if (tienePromo(r.completo.precioBs, r.completo.precioAnteriorBs)) {
+                                    <span class="font-serif text-xs font-medium text-neutral-500 line-through decoration-[#8a6d42]/75 decoration-[1.5px]">
+                                      Bs {{ r.completo.precioAnteriorBs }}
+                                    </span>
+                                  }
+                                </div>
                               </div>
                               <span class="shrink-0 rounded-full border border-black/8 bg-black/[0.03] px-2 py-0.5 text-[7.5px] font-bold uppercase tracking-[0.14em] text-neutral-600">
                                 Frasco
@@ -662,16 +727,18 @@
                                 <span class="block text-[7.5px] font-bold uppercase tracking-[0.2em] text-[#8a6d42]">
                                   Decant Artesanal
                                 </span>
-                                @if (volumenMinPrecio(r); as vMinR) {
-                                  @if (tienePromo(vMinR.precioBs, vMinR.precioAnteriorBs)) {
-                                    <span class="block text-[11px] text-neutral-400 line-through tabular-nums">
-                                      Bs {{ vMinR.precioAnteriorBs }}
-                                    </span>
+                                <div class="flex flex-wrap items-baseline gap-1.5 tabular-nums">
+                                  <span class="font-serif text-base sm:text-lg font-semibold tracking-tight text-[#191410] whitespace-nowrap">
+                                    Bs {{ precioMin(r) }}
+                                  </span>
+                                  @if (volumenMinPrecio(r); as vMinR) {
+                                    @if (tienePromo(vMinR.precioBs, vMinR.precioAnteriorBs)) {
+                                      <span class="font-serif text-xs font-medium text-neutral-500 line-through decoration-[#8a6d42]/75 decoration-[1.5px]">
+                                        Bs {{ vMinR.precioAnteriorBs }}
+                                      </span>
+                                    }
                                   }
-                                }
-                                <span class="font-serif text-base sm:text-lg font-semibold tracking-tight text-[#191410] whitespace-nowrap tabular-nums">
-                                  Bs {{ precioMin(r) }}
-                                </span>
+                                </div>
                               </div>
                               <div class="flex items-center gap-0.5 shrink-0">
                                 @for (v of r.volumenes.slice(0, 3); track v.ml) {
