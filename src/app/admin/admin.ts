@@ -86,12 +86,16 @@ export class Admin implements OnDestroy {
     if (f === 'baja') l = l.filter((p) => !p.activo);
     if (f === 'nuevos') l = l.filter((p) => p.nuevo);
     if (f === 'destacados') l = l.filter((p) => p.destacado);
+    if (f === 'perfumes') l = l.filter((p) => Boolean(p.completo?.precioBs && p.completo.precioBs > 0));
+    if (f === 'decants') l = l.filter((p) => (p.volumenes?.length ?? 0) > 0);
     if (f === 'sinPrecio') l = l.filter((p) => !p.volumenes.length && !p.completo?.precioBs);
     if (t) l = l.filter((p) => `${p.nombre} ${p.marca}`.toLowerCase().includes(t));
     return l;
   });
 
-  readonly filtro = signal<'todos' | 'activos' | 'baja' | 'nuevos' | 'destacados' | 'sinPrecio'>('todos');
+  readonly filtro = signal<
+    'todos' | 'activos' | 'baja' | 'nuevos' | 'destacados' | 'perfumes' | 'decants' | 'sinPrecio'
+  >('todos');
 
   readonly stats = computed(() => {
     const l = this.svc.todos();
@@ -101,6 +105,8 @@ export class Admin implements OnDestroy {
       baja: l.filter((p) => !p.activo).length,
       nuevos: l.filter((p) => p.nuevo).length,
       destacados: l.filter((p) => p.destacado).length,
+      perfumes: l.filter((p) => Boolean(p.completo?.precioBs && p.completo.precioBs > 0)).length,
+      decants: l.filter((p) => (p.volumenes?.length ?? 0) > 0).length,
       sinPrecio: l.filter((p) => !p.volumenes.length && !p.completo?.precioBs).length,
     };
   });

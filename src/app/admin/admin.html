@@ -231,6 +231,32 @@
               </button>
             }
 
+            <span class="mx-0.5 hidden h-5 w-px bg-black/10 sm:inline-block" aria-hidden="true"></span>
+
+            @for (f of [
+              { k: 'perfumes', t: 'Perfumes', n: stats().perfumes },
+              { k: 'decants', t: 'Decants', n: stats().decants }
+            ]; track f.k) {
+              <button
+                type="button"
+                (click)="filtro.set(filtro() === f.k ? 'todos' : $any(f.k))"
+                [attr.aria-pressed]="filtro() === f.k"
+                class="inline-flex items-baseline gap-1.5 rounded-full border px-3.5 py-1.5 text-xs transition active:scale-[0.96]"
+                [class.border-transparent]="filtro() === f.k"
+                [class.bg-[#191410]]="filtro() === f.k"
+                [class.text-[#C8A96A]]="filtro() === f.k"
+                [class.shadow-2xs]="filtro() === f.k"
+                [class.border-black/15]="filtro() !== f.k"
+                [class.bg-white/60]="filtro() !== f.k"
+                [class.text-neutral-700]="filtro() !== f.k"
+                [class.hover:border-[#C8A96A]]="filtro() !== f.k"
+                [class.hover:bg-white]="filtro() !== f.k"
+              >
+                <span>{{ f.t }}</span>
+                <span class="font-serif text-sm tabular-nums">{{ f.n }}</span>
+              </button>
+            }
+
             @if (stats().sinPrecio > 0) {
               <button
                 type="button"
