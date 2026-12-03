@@ -315,14 +315,25 @@
                 <!-- Precios: Frasco Completo y Decants -->
                 <div class="mt-2 flex flex-wrap items-center gap-1.5">
                   @if (p.completo?.precioBs) {
-                    <span class="rounded-full bg-[#191410] px-2.5 py-0.5 text-[11px] font-bold text-[#C8A96A] border border-[#C8A96A]/40 shadow-2xs">
-                      Botella {{ p.completo.ml || 100 }}ml · Bs {{ p.completo.precioBs }}
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-[#191410] px-2.5 py-0.5 text-[11px] font-bold text-[#C8A96A] border border-[#C8A96A]/40 shadow-2xs tabular-nums">
+                      <span>Botella {{ p.completo.ml || 100 }}ml ·</span>
+                      @if (tienePromo(p.completo.precioBs, p.completo.precioAnteriorBs)) {
+                        <span class="line-through text-neutral-400 font-normal">Bs {{ p.completo.precioAnteriorBs }}</span>
+                      }
+                      <span>Bs {{ p.completo.precioBs }}</span>
+                      @if (p.mostrarDescuento && tienePromo(p.completo.precioBs, p.completo.precioAnteriorBs)) {
+                        <span class="rounded-full bg-[#C8A96A] px-1.5 py-0 text-[9px] font-bold text-[#191410]">-{{ porcentajeDescuento(p.completo.precioBs, p.completo.precioAnteriorBs) }}%</span>
+                      }
                     </span>
                   }
                   @if (p.volumenes.length) {
                     @for (v of p.volumenes; track v.ml) {
-                      <span class="rounded-full bg-[#f1ece3] px-2.5 py-0.5 text-[11px] font-medium text-[#191410] border border-black/5">
-                        {{ v.ml }}ml · Bs {{ v.precioBs }}
+                      <span class="inline-flex items-center gap-1 rounded-full bg-[#f1ece3] px-2.5 py-0.5 text-[11px] font-medium text-[#191410] border border-black/5 tabular-nums">
+                        <span>{{ v.ml }}ml ·</span>
+                        @if (tienePromo(v.precioBs, v.precioAnteriorBs)) {
+                          <span class="line-through text-neutral-400 text-[10px]">Bs {{ v.precioAnteriorBs }}</span>
+                        }
+                        <span>Bs {{ v.precioBs }}</span>
                       </span>
                     }
                   } @else if (!p.completo?.precioBs) {
@@ -550,21 +561,38 @@
                     <p class="text-xs text-neutral-500 line-clamp-1 mt-0.5">{{ b.subtitulo }}</p>
                   }
 
-                  <!-- Enlace al perfume -->
-                  <div class="mt-3 rounded-xl border border-black/6 bg-[#fbfaf7] p-2.5 flex items-center justify-between">
-                    <div class="min-w-0 pr-2">
-                      <span class="block text-[8px] font-bold uppercase tracking-[0.16em] text-[#8a6d42]">Destino al dar clic:</span>
-                      <p class="truncate text-xs font-semibold text-[#191410]">{{ getNombrePerfume(b.perfumeId) }}</p>
+                  <!-- Enlace al perfume o colección -->
+                  <div class="mt-3 rounded-xl border border-black/6 bg-[#fbfaf7] p-2.5 flex items-center justify-between gap-2">
+                    <div class="min-w-0 pr-1">
+                      <span class="flex items-center gap-1.5 text-[8px] font-bold uppercase tracking-[0.16em] text-[#8a6d42]">
+                        <span>Destino al dar clic:</span>
+                        @if (b.mostrarDescuento) {
+                          <span class="rounded-full bg-[#191410] px-1.5 py-0.2 text-[7.5px] text-[#C8A96A]">-% visible</span>
+                        }
+                      </span>
+                      <p class="truncate text-xs font-semibold text-[#191410]">{{ getNombreBannerDestino(b) }}</p>
                     </div>
 
-                    <a
-                      [routerLink]="['/perfumes', b.perfumeId]"
-                      target="_blank"
-                      class="grid size-7 shrink-0 place-items-center rounded-full bg-white text-neutral-600 border border-black/10 hover:text-[#C8A96A] hover:border-[#C8A96A] transition active:scale-95 shadow-2xs"
-                      title="Probar enlace"
-                    >
-                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                    </a>
+                    @if (bannerEsColeccion(b)) {
+                      <a
+                        [routerLink]="['/perfumes']"
+                        [queryParams]="{ novedad: b.id }"
+                        target="_blank"
+                        class="grid size-7 shrink-0 place-items-center rounded-full bg-white text-neutral-600 border border-black/10 hover:text-[#C8A96A] hover:border-[#C8A96A] transition active:scale-95 shadow-2xs"
+                        title="Abrir catálogo filtrado de esta novedad"
+                      >
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                      </a>
+                    } @else {
+                      <a
+                        [routerLink]="['/perfumes', idsDeBanner(b)[0] || b.perfumeId]"
+                        target="_blank"
+                        class="grid size-7 shrink-0 place-items-center rounded-full bg-white text-neutral-600 border border-black/10 hover:text-[#C8A96A] hover:border-[#C8A96A] transition active:scale-95 shadow-2xs"
+                        title="Probar enlace al perfume"
+                      >
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                      </a>
+                    }
                   </div>
                 </div>
               </div>
@@ -684,27 +712,196 @@
                 />
               </div>
 
-              <!-- Perfume Vinculado (Al hacer clic) -->
+              <!-- Buscador Visual Multi-Perfume (Estilo predictivo del menú principal) -->
               <div>
-                <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-[#6d5228] mb-1">
-                  Perfume destino al hacer clic *
-                </label>
-                <div class="relative">
-                  <select
-                    [ngModel]="b.perfumeId"
-                    (ngModelChange)="b.perfumeId = $event"
-                    class="w-full appearance-none rounded-2xl border border-black/15 bg-[#fbfaf7] px-3.5 py-2.5 pr-9 text-sm text-[#191410] outline-none transition focus:border-[#C8A96A] focus:bg-white cursor-pointer font-medium"
-                  >
-                    @for (p of svc.productos(); track p.id) {
-                      <option [value]="p.id">
-                        {{ p.marca }} — {{ p.nombre }} ({{ p.tipo }})
-                      </option>
-                    }
-                  </select>
-                  <svg class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-[#6d5228]">
+                    Perfumes vinculados al póster *
+                  </label>
+                  <span class="rounded-full bg-[#efe9e0] px-2.5 py-0.5 text-[10px] font-semibold text-[#6d5228] tabular-nums">
+                    {{ bannerIdsSeleccionados().length }} seleccionado{{ bannerIdsSeleccionados().length === 1 ? '' : 's' }}
+                  </span>
                 </div>
-                <p class="mt-1 text-[11px] text-neutral-500">
-                  Al pulsar sobre este póster, irá a: <strong class="text-[#8a6d42]">/perfumes/{{ b.perfumeId }}</strong>
+
+                <!-- Barra de búsqueda predictiva + Filtro de ofertas -->
+                <div class="relative">
+                  <div class="flex items-center gap-2">
+                    <div class="relative flex-1">
+                      <svg class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8a6d42]" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                      <input
+                        type="text"
+                        [ngModel]="bannerBusqueda()"
+                        (ngModelChange)="bannerBusqueda.set($event); bannerBuscadorAbierto.set(true)"
+                        (focus)="bannerBuscadorAbierto.set(true)"
+                        placeholder="Buscar por nombre, marca, nota o familia…"
+                        class="w-full rounded-2xl border border-black/15 bg-[#fbfaf7] pl-9 pr-9 py-2.5 text-sm text-[#191410] placeholder:text-neutral-400 outline-none transition-colors duration-200 focus:border-[#C8A96A] focus:bg-white"
+                      />
+                      @if (bannerBusqueda()) {
+                        <button
+                          type="button"
+                          (click)="bannerBusqueda.set('')"
+                          aria-label="Limpiar búsqueda"
+                          class="absolute right-2.5 top-1/2 -translate-y-1/2 grid size-6 place-items-center rounded-full text-neutral-400 hover:bg-black/5 hover:text-[#191410] transition active:scale-95"
+                        >
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                      }
+                    </div>
+
+                    <button
+                      type="button"
+                      (click)="bannerSoloEnOferta.set(!bannerSoloEnOferta()); bannerBuscadorAbierto.set(true)"
+                      [class.bg-[#191410]]="bannerSoloEnOferta()"
+                      [class.text-[#C8A96A]]="bannerSoloEnOferta()"
+                      [class.border-[#191410]]="bannerSoloEnOferta()"
+                      [class.bg-[#fbfaf7]]="!bannerSoloEnOferta()"
+                      [class.text-[#6d5228]]="!bannerSoloEnOferta()"
+                      class="shrink-0 rounded-2xl border border-black/15 px-3 py-2.5 text-[10px] font-bold uppercase tracking-[0.14em] transition-transform duration-150 hover:border-[#C8A96A] active:scale-[0.98]"
+                      title="Filtrar solo perfumes que ya tienen precio tachado"
+                    >
+                      En oferta
+                    </button>
+
+                    <button
+                      type="button"
+                      (click)="bannerBuscadorAbierto.set(!bannerBuscadorAbierto())"
+                      class="grid size-10 shrink-0 place-items-center rounded-2xl border border-black/15 bg-[#fbfaf7] text-neutral-600 transition hover:border-[#C8A96A] hover:text-[#191410] active:scale-[0.98]"
+                      [attr.aria-label]="bannerBuscadorAbierto() ? 'Ocultar lista de búsqueda' : 'Mostrar lista de búsqueda'"
+                    >
+                      <svg
+                        class="transition-transform duration-200"
+                        [class.rotate-180]="bannerBuscadorAbierto()"
+                        width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      ><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                  </div>
+
+                  <!-- Panel visual predictivo con foto, marca, nombre y precios -->
+                  @if (bannerBuscadorAbierto()) {
+                    <div class="mt-2 overflow-hidden rounded-2xl border border-[#C8A96A]/35 bg-[#191410] text-white shadow-[0_18px_40px_-12px_rgba(25,20,16,0.45)] animate-[elixir-fade_160ms_cubic-bezier(0.23,1,0.32,1)_both]">
+                      <div class="flex items-center justify-between border-b border-white/10 px-3.5 py-2 text-[10px] uppercase tracking-[0.18em] text-[#C8A96A]/85">
+                        <span>Toca uno o varios perfumes para agregar</span>
+                        <button
+                          type="button"
+                          (click)="bannerBuscadorAbierto.set(false)"
+                          class="rounded-full bg-white/10 px-2.5 py-0.5 text-[9px] font-semibold text-white/80 hover:bg-white/20 hover:text-white transition active:scale-95"
+                        >
+                          Listo
+                        </button>
+                      </div>
+
+                      <div class="max-h-64 overflow-y-auto divide-y divide-white/8">
+                        @for (p of bannerSugerencias(); track p.id) {
+                          <button
+                            type="button"
+                            (click)="togglePerfumeEnBanner(p.id)"
+                            [class.bg-[#C8A96A]/15]="esPerfumeEnBanner(p.id)"
+                            class="w-full flex items-center gap-3 px-3.5 py-2.5 text-left transition-colors duration-150 hover:bg-white/8 active:scale-[0.99]"
+                          >
+                            <div class="size-11 shrink-0 rounded-xl bg-white p-1 border border-white/15 grid place-items-center overflow-hidden">
+                              @if (p.imagenes[0]) {
+                                <img [src]="p.imagenes[0]" [alt]="p.nombre" class="size-full object-contain" />
+                              } @else {
+                                <span class="text-[9px] text-neutral-400">Sin foto</span>
+                              }
+                            </div>
+
+                            <div class="min-w-0 flex-1">
+                              <div class="flex items-center gap-1.5">
+                                <span class="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#C8A96A] truncate">{{ p.marca }}</span>
+                                @if (!p.activo) {
+                                  <span class="rounded-full bg-amber-500/20 px-1.5 py-0 text-[8px] font-semibold uppercase tracking-wider text-amber-300">De baja</span>
+                                }
+                                @if (perfumeTienePromo(p)) {
+                                  <span class="rounded-full bg-[#C8A96A] px-1.5 py-0 text-[8px] font-bold uppercase tracking-wider text-[#191410]">
+                                    -{{ maxDescuentoPerfume(p) }}%
+                                  </span>
+                                }
+                              </div>
+                              <p class="truncate font-serif text-sm text-white">{{ p.nombre }}</p>
+                              <div class="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] text-white/65 tabular-nums">
+                                @if (p.completo?.precioBs) {
+                                  <span class="inline-flex items-center gap-1">
+                                    <span class="text-white/45">{{ p.completo.ml || 100 }}ml:</span>
+                                    @if (tienePromo(p.completo.precioBs, p.completo.precioAnteriorBs)) {
+                                      <span class="line-through text-white/40">Bs {{ p.completo.precioAnteriorBs }}</span>
+                                    }
+                                    <span class="font-semibold text-[#C8A96A]">Bs {{ p.completo.precioBs }}</span>
+                                  </span>
+                                }
+                                @if (volumenMinPrecio(p); as vMin) {
+                                  <span class="inline-flex items-center gap-1">
+                                    <span class="text-white/45">Decant {{ vMin.ml }}ml:</span>
+                                    @if (tienePromo(vMin.precioBs, vMin.precioAnteriorBs)) {
+                                      <span class="line-through text-white/40">Bs {{ vMin.precioAnteriorBs }}</span>
+                                    }
+                                    <span class="font-semibold text-white/90">Bs {{ vMin.precioBs }}</span>
+                                  </span>
+                                }
+                              </div>
+                            </div>
+
+                            <span
+                              class="grid size-6 shrink-0 place-items-center rounded-full border transition-all duration-150"
+                              [class.border-[#C8A96A]]="esPerfumeEnBanner(p.id)"
+                              [class.bg-[#C8A96A]]="esPerfumeEnBanner(p.id)"
+                              [class.text-[#191410]]="esPerfumeEnBanner(p.id)"
+                              [class.border-white/25]="!esPerfumeEnBanner(p.id)"
+                              [class.text-transparent]="!esPerfumeEnBanner(p.id)"
+                            >
+                              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                            </span>
+                          </button>
+                        } @empty {
+                          <div class="px-4 py-6 text-center text-xs text-white/60">
+                            No hay perfumes que coincidan con esa búsqueda.
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  }
+                </div>
+
+                <!-- Chips de perfumes seleccionados -->
+                @if (bannerIdsSeleccionados().length > 0) {
+                  <div class="mt-2.5 flex flex-wrap gap-1.5">
+                    @for (id of bannerIdsSeleccionados(); track id) {
+                      @if (getPerfumePorId(id); as ps) {
+                        <span class="inline-flex items-center gap-1.5 rounded-full border border-[#C8A96A]/45 bg-[#fbfaf7] pl-1.5 pr-2 py-1 text-xs font-medium text-[#191410] shadow-2xs">
+                          @if (ps.imagenes[0]) {
+                            <img [src]="ps.imagenes[0]" [alt]="ps.nombre" class="size-5 rounded-full bg-white object-contain border border-black/8" />
+                          }
+                          <span class="max-w-[180px] truncate">{{ ps.marca }} · {{ ps.nombre }}</span>
+                          @if (perfumeTienePromo(ps)) {
+                            <span class="size-1.5 rounded-full bg-[#C8A96A]" title="Tiene precio promocional"></span>
+                          }
+                          <button
+                            type="button"
+                            (click)="quitarPerfumeDeBanner(id)"
+                            aria-label="Quitar perfume del póster"
+                            class="grid size-4 place-items-center rounded-full text-neutral-400 hover:bg-[#191410] hover:text-[#C8A96A] transition active:scale-90"
+                          >
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                          </button>
+                        </span>
+                      } @else {
+                        <span class="inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-neutral-100 px-2.5 py-1 text-xs text-neutral-700">
+                          <span>{{ id }}</span>
+                          <button type="button" (click)="quitarPerfumeDeBanner(id)" class="text-neutral-500 hover:text-red-600">×</button>
+                        </span>
+                      }
+                    }
+                  </div>
+                }
+
+                <p class="mt-1.5 text-[11px] text-neutral-500">
+                  @if (bannerIdsSeleccionados().length === 0) {
+                    <span class="text-red-600 font-medium">Seleccioná al menos 1 perfume.</span>
+                  } @else if (bannerIdsSeleccionados().length === 1) {
+                    Al pulsar sobre este póster, irá directo a: <strong class="text-[#8a6d42]">/perfumes/{{ bannerIdsSeleccionados()[0] }}</strong>
+                  } @else {
+                    Al pulsar sobre este póster, abrirá el catálogo filtrado con estos <strong class="text-[#8a6d42]">{{ bannerIdsSeleccionados().length }} perfumes</strong> (<code class="text-[10px]">/perfumes?novedad={{ b.id }}</code>).
+                  }
                 </p>
               </div>
 
@@ -784,24 +981,39 @@
                 </div>
               </div>
 
-              <!-- Activo en Tienda -->
-              <div class="flex items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  (click)="b.activo = !b.activo"
-                  class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none"
-                  [class.bg-[#191410]]="b.activo"
-                  [class.bg-neutral-300]="!b.activo"
-                >
-                  <span
-                    class="pointer-events-none inline-block size-5 transform rounded-full bg-[#C8A96A] shadow-lg ring-0 transition duration-200 ease-in-out"
-                    [class.translate-x-5]="b.activo"
-                    [class.translate-x-0]="!b.activo"
-                  ></span>
-                </button>
-                <span class="text-xs font-semibold text-[#191410]">
-                  {{ b.activo ? 'Banner activo en la tienda pública' : 'Banner pausado (oculto)' }}
-                </span>
+              <!-- Activo en Tienda + Porcentaje de descuento opcional -->
+              <div class="space-y-2.5 pt-1">
+                <div class="flex items-center gap-3">
+                  <button
+                    type="button"
+                    (click)="b.activo = !b.activo"
+                    class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none"
+                    [class.bg-[#191410]]="b.activo"
+                    [class.bg-neutral-300]="!b.activo"
+                  >
+                    <span
+                      class="pointer-events-none inline-block size-5 transform rounded-full bg-[#C8A96A] shadow-lg ring-0 transition duration-200 ease-in-out"
+                      [class.translate-x-5]="b.activo"
+                      [class.translate-x-0]="!b.activo"
+                    ></span>
+                  </button>
+                  <span class="text-xs font-semibold text-[#191410]">
+                    {{ b.activo ? 'Banner activo en la tienda pública' : 'Banner pausado (oculto)' }}
+                  </span>
+                </div>
+
+                <label class="flex items-start gap-2.5 rounded-2xl border border-black/8 bg-[#fbfaf7] px-3.5 py-2.5 cursor-pointer transition hover:border-[#C8A96A]/50">
+                  <input
+                    type="checkbox"
+                    [checked]="!!b.mostrarDescuento"
+                    (change)="toggleBannerMostrarDescuento($any($event.target).checked)"
+                    class="mt-0.5 size-4 rounded border-black/20 accent-[#191410] cursor-pointer"
+                  />
+                  <span class="min-w-0">
+                    <span class="block text-xs font-semibold text-[#191410]">Mostrar etiqueta de % descuento (opcional)</span>
+                    <span class="block text-[11px] text-neutral-500">Si se activa, los perfumes en oferta de esta campaña mostrarán también la pastilla "-XX%" además del precio tachado.</span>
+                  </span>
+                </label>
               </div>
             </div>
 
@@ -851,7 +1063,7 @@
                 <div class="mt-2 pt-2 border-t border-black/6 flex items-center justify-between text-[8.5px]">
                   <span class="uppercase tracking-wider text-neutral-400">Destino:</span>
                   <span class="font-medium text-[#8a6d42] truncate max-w-[120px]">
-                    {{ getNombrePerfume(b.perfumeId) }}
+                    {{ getNombreBannerDestino(b) }}
                   </span>
                 </div>
               </div>
@@ -1204,16 +1416,16 @@
 
               <!-- Inputs de Frasco Completo (si está activo) -->
               @if (b.completo?.precioBs !== null && b.completo?.precioBs !== undefined) {
-                <div class="mt-3.5 flex flex-wrap items-center gap-4 border-t border-black/6 pt-3.5">
+                <div class="mt-3.5 flex flex-wrap items-center gap-3.5 border-t border-black/6 pt-3.5">
                   <div class="flex items-center gap-2">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#8a6d42]">Tamaño Frasco:</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#8a6d42]">Tamaño:</span>
                     <div class="flex items-center gap-1.5 rounded-xl border border-black/10 bg-white px-3 py-1.5 focus-within:border-[#C8A96A]">
                       <input
                         type="number"
                         min="1"
                         [ngModel]="b.completo?.ml ?? 100"
                         (ngModelChange)="setCompleto('ml', $event)"
-                        class="w-14 bg-transparent text-center font-bold text-sm text-[#191410] outline-none"
+                        class="w-14 bg-transparent text-center font-bold text-sm text-[#191410] outline-none tabular-nums"
                         placeholder="100"
                       />
                       <span class="text-[10px] font-bold uppercase tracking-wider text-[#8a6d42]">ml</span>
@@ -1221,23 +1433,59 @@
                   </div>
 
                   <div class="flex items-center gap-2">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#8a6d42]">Precio Frasco:</span>
-                    <div class="flex items-center gap-1.5 rounded-xl border border-black/10 bg-white px-3 py-1.5 focus-within:border-[#C8A96A]">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-neutral-500">Antes (tachado):</span>
+                    <div class="flex items-center gap-1 rounded-xl border border-black/10 bg-[#fbfaf7] px-2.5 py-1.5 focus-within:border-[#C8A96A] focus-within:bg-white">
+                      <span class="text-[10px] font-semibold uppercase tracking-wider text-neutral-400">Bs</span>
+                      <input
+                        type="number"
+                        min="0"
+                        [ngModel]="b.completo?.precioAnteriorBs ?? null"
+                        (ngModelChange)="setCompleto('precioAnteriorBs', $event)"
+                        class="w-20 bg-transparent text-center text-sm text-neutral-600 line-through decoration-neutral-400 outline-none tabular-nums"
+                        placeholder="Opcional"
+                      />
+                      @if (b.completo?.precioAnteriorBs) {
+                        <button
+                          type="button"
+                          (click)="quitarPromoCompleto()"
+                          aria-label="Quitar precio tachado del frasco"
+                          title="Quitar promoción"
+                          class="grid size-4 place-items-center rounded-full text-neutral-400 hover:bg-black/10 hover:text-[#191410]"
+                        >×</button>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#8a6d42]">Precio Actual / Promo:</span>
+                    <div class="flex items-center gap-1.5 rounded-xl border border-[#C8A96A]/50 bg-white px-3 py-1.5 focus-within:border-[#191410]">
                       <span class="text-[10px] font-bold uppercase tracking-wider text-[#6d5228]">Bs</span>
                       <input
                         type="number"
                         min="0"
                         [ngModel]="b.completo?.precioBs ?? 0"
                         (ngModelChange)="setCompleto('precioBs', $event)"
-                        class="w-20 bg-transparent text-center font-bold text-sm text-[#191410] outline-none"
+                        class="w-20 bg-transparent text-center font-bold text-sm text-[#191410] outline-none tabular-nums"
                         placeholder="0"
                       />
                     </div>
                   </div>
 
-                  <span class="text-[11px] text-neutral-400 font-sans italic">
-                    (Aparecerá en el catálogo y ficha técnica)
-                  </span>
+                  @if (tienePromo(b.completo?.precioBs, b.completo?.precioAnteriorBs)) {
+                    <div class="inline-flex items-center gap-2 rounded-full border border-[#C8A96A]/50 bg-[#191410] px-3 py-1 text-xs tabular-nums">
+                      <span class="line-through text-neutral-400">Bs {{ b.completo?.precioAnteriorBs }}</span>
+                      <span class="font-bold text-[#C8A96A]">Bs {{ b.completo?.precioBs }}</span>
+                      @if (b.mostrarDescuento) {
+                        <span class="rounded-full bg-[#C8A96A] px-1.5 py-0.2 text-[10px] font-bold text-[#191410]">
+                          -{{ porcentajeDescuento(b.completo?.precioBs, b.completo?.precioAnteriorBs) }}%
+                        </span>
+                      }
+                    </div>
+                  } @else {
+                    <span class="text-[11px] text-neutral-400 font-sans italic">
+                      (Dejá "Antes" vacío si no está en descuento)
+                    </span>
+                  }
                 </div>
               }
             </div>
@@ -1251,7 +1499,7 @@
                   </div>
                   <div>
                     <h4 class="font-serif text-sm font-bold text-[#191410]">Decants de Muestra (Opcional)</h4>
-                    <p class="text-[11px] text-neutral-500">Fraccionados en atomizadores de vidrio (ej. 6, 10, 20 ml)</p>
+                    <p class="text-[11px] text-neutral-500">Fraccionados en atomizadores de vidrio (ej. 6, 10, 20 ml). También admiten precio anterior tachado.</p>
                   </div>
                 </div>
 
@@ -1268,14 +1516,14 @@
               @if (b.volumenes.length > 0) {
                 <div class="flex flex-wrap items-center gap-3 pt-2">
                   @for (v of b.volumenes; track $index) {
-                    <div class="flex items-center gap-2 rounded-2xl border border-black/10 bg-white p-2 shadow-xs transition hover:border-[#C8A96A]/60">
+                    <div class="flex flex-wrap items-center gap-2 rounded-2xl border border-black/10 bg-white p-2 shadow-xs transition hover:border-[#C8A96A]/60">
                       <!-- Input de ML -->
                       <div class="flex items-center gap-1.5 rounded-xl bg-[#efe9e0]/50 px-2.5 py-1.5">
                         <input
                           type="number"
                           [ngModel]="v.ml"
                           (ngModelChange)="setVol($index, 'ml', $event)"
-                          class="w-12 bg-transparent text-center font-bold text-sm text-[#191410] outline-none"
+                          class="w-11 bg-transparent text-center font-bold text-sm text-[#191410] outline-none tabular-nums"
                           placeholder="6"
                         />
                         <span class="text-[10px] font-bold uppercase tracking-wider text-[#8a6d42]">ml</span>
@@ -1283,17 +1531,44 @@
 
                       <span class="text-neutral-300">·</span>
 
-                      <!-- Input de Precio en Bs -->
-                      <div class="flex items-center gap-1.5 rounded-xl bg-[#fbfaf7] border border-black/8 px-2.5 py-1.5 focus-within:border-[#C8A96A]">
+                      <!-- Precio Anterior Tachado del decant -->
+                      <div class="flex items-center gap-1 rounded-xl bg-[#fbfaf7] border border-black/8 px-2 py-1.5 focus-within:border-[#C8A96A]" title="Precio normal anterior (opcional, se mostrará tachado)">
+                        <span class="text-[9px] font-bold uppercase tracking-wider text-neutral-400">Antes</span>
+                        <input
+                          type="number"
+                          min="0"
+                          [ngModel]="v.precioAnteriorBs ?? null"
+                          (ngModelChange)="setVol($index, 'precioAnteriorBs', $event)"
+                          class="w-14 bg-transparent text-center text-xs text-neutral-500 line-through outline-none tabular-nums"
+                          placeholder="—"
+                        />
+                        @if (v.precioAnteriorBs) {
+                          <button
+                            type="button"
+                            (click)="quitarPromoVol($index)"
+                            aria-label="Quitar precio tachado del decant"
+                            class="text-neutral-400 hover:text-[#191410] text-xs leading-none"
+                          >×</button>
+                        }
+                      </div>
+
+                      <!-- Input de Precio en Bs (Actual / Promo) -->
+                      <div class="flex items-center gap-1.5 rounded-xl bg-white border border-[#C8A96A]/45 px-2.5 py-1.5 focus-within:border-[#191410]">
                         <span class="text-[10px] font-bold uppercase tracking-wider text-[#6d5228]">Bs</span>
                         <input
                           type="number"
                           [ngModel]="v.precioBs"
                           (ngModelChange)="setVol($index, 'precioBs', $event)"
-                          class="w-16 bg-transparent text-center font-bold text-sm text-[#191410] outline-none"
+                          class="w-14 bg-transparent text-center font-bold text-sm text-[#191410] outline-none tabular-nums"
                           placeholder="0"
                         />
                       </div>
+
+                      @if (b.mostrarDescuento && tienePromo(v.precioBs, v.precioAnteriorBs)) {
+                        <span class="rounded-full bg-[#191410] px-2 py-0.5 text-[10px] font-bold text-[#C8A96A] tabular-nums">
+                          -{{ porcentajeDescuento(v.precioBs, v.precioAnteriorBs) }}%
+                        </span>
+                      }
 
                       <!-- Botón quitar volumen -->
                       <button
@@ -1314,6 +1589,20 @@
                 </div>
               }
             </div>
+
+            <!-- Toggle opcional de badge -XX% por producto -->
+            <label class="mt-3 flex items-start gap-2.5 rounded-2xl border border-black/8 bg-white/70 px-4 py-3 cursor-pointer transition hover:border-[#C8A96A]/50">
+              <input
+                type="checkbox"
+                [checked]="!!b.mostrarDescuento"
+                (change)="toggleMostrarDescuento($any($event.target).checked)"
+                class="mt-0.5 size-4 rounded border-black/20 accent-[#191410] cursor-pointer"
+              />
+              <span class="min-w-0">
+                <span class="block text-xs font-semibold text-[#191410]">Mostrar etiqueta de % descuento en tienda (opcional)</span>
+                <span class="block text-[11px] text-neutral-500">Si se marca, se mostrará "-XX%" además del precio anterior tachado. Si se deja desmarcado, solo aparecerá el precio tachado arriba y el precio promocional abajo.</span>
+              </span>
+            </label>
           </div>
 
           <!-- 06. Descriptores & Etiquetas -->

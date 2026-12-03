@@ -11,11 +11,23 @@ import { collection, doc, getDoc, getDocs, setDoc, writeBatch } from 'firebase/f
 import { auth, db } from '../core/firebase';
 import { limpiarUndefined } from '../core/firestore-sanitize';
 import { PerfumesService } from '../core/perfumes.service';
-import { Perfume, Volumen, AcordePrincipal, ClimaUso, obtenerColorAcorde } from '../core/perfume.model';
+import {
+  Perfume,
+  Volumen,
+  AcordePrincipal,
+  ClimaUso,
+  obtenerColorAcorde,
+  precioMin,
+  volumenMinPrecio,
+  tienePromo,
+  porcentajeDescuento,
+  perfumeTienePromo,
+  maxDescuentoPerfume,
+} from '../core/perfume.model';
 import { CartDrawer } from '../shared/cart-drawer';
 import { ConfirmService } from '../core/confirm.service';
 import { NovedadesService } from '../core/novedades.service';
-import { NovedadBanner } from '../core/novedad.model';
+import { NovedadBanner, idsDeBanner, bannerEsColeccion } from '../core/novedad.model';
 import CATALOGO from '../../assets/perfumes.json';
 import { ADMIN_EMAILS } from '../../environments';
 
@@ -353,19 +365,26 @@ export class Admin implements OnDestroy {
     });
   }
 
-  setCompleto(campo: 'ml' | 'precioBs', valor: string | number | null) {
+  setCompleto(campo: 'ml' | 'precioBs' | 'precioAnteriorBs', valor: string | number | null) {
     const b = this.borrador();
     if (!b) return;
     const completo = { ...(b.completo ?? { ml: 100, precioBs: null }) };
     if (campo === 'ml') {
       completo.ml = Number(valor) || 100;
-    } else {
+    } else if (campo === 'precioBs') {
       // Mientras la casilla de frasco completo siga activa, vaciar el campo numérico mantiene `0`
       // para no colapsar el input al editar; solo el checkbox lo pasa a `null`.
       const num = valor === '' || valor === null || valor === undefined ? 0 : Number(valor);
       completo.precioBs = !isNaN(num) && num >= 0 ? num : 0;
+    } else {
+      const num = valor === '' || valor === null || valor === undefined ? null : Number(valor);
+      completo.precioAnteriorBs = num !== null && !isNaN(num) && num > 0 ? num : null;
     }
     this.borrador.set({ ...b, completo });
+  }
+
+  quitarPromoCompleto() {
+    this.setCompleto('precioAnteriorBs', null);
   }
 
   toggleTieneCompleto(activar: boolean) {
@@ -378,16 +397,30 @@ export class Admin implements OnDestroy {
       }
     } else {
       completo.precioBs = null;
+      completo.precioAnteriorBs = null;
     }
     this.borrador.set({ ...b, completo });
   }
 
-  setVol(i: number, campo: 'ml' | 'precioBs', valor: string) {
+  setVol(i: number, campo: 'ml' | 'precioBs' | 'precioAnteriorBs', valor: string | number | null) {
     const b = this.borrador();
     if (!b) return;
     const v: Volumen = { ...b.volumenes[i] };
-    v[campo] = Number(valor);
+    if (campo === 'precioAnteriorBs') {
+      const num = valor === '' || valor === null || valor === undefined ? null : Number(valor);
+      v.precioAnteriorBs = num !== null && !isNaN(num) && num > 0 ? num : null;
+    } else {
+      v[campo] = Number(valor);
+    }
     this.borrador.set({ ...b, volumenes: b.volumenes.map((x, j) => (j === i ? v : x)) });
+  }
+
+  quitarPromoVol(i: number) {
+    this.setVol(i, 'precioAnteriorBs', null);
+  }
+
+  toggleMostrarDescuento(activar: boolean) {
+    this.borrador.update((b) => (b ? { ...b, mostrarDescuento: activar } : b));
   }
 
   addVolumen() {
@@ -405,6 +438,14 @@ export class Admin implements OnDestroy {
   }
 
   readonly obtenerColorAcorde = obtenerColorAcorde;
+  readonly precioMin = precioMin;
+  readonly volumenMinPrecio = volumenMinPrecio;
+  readonly tienePromo = tienePromo;
+  readonly porcentajeDescuento = porcentajeDescuento;
+  readonly perfumeTienePromo = perfumeTienePromo;
+  readonly maxDescuentoPerfume = maxDescuentoPerfume;
+  readonly idsDeBanner = idsDeBanner;
+  readonly bannerEsColeccion = bannerEsColeccion;
 
   agregarAcorde() {
     const b = this.borrador();
@@ -635,23 +676,37 @@ export class Admin implements OnDestroy {
     this.guardando.set(true);
     try {
       this.aviso.set('Guardando cambios…');
-      const volumenesValidos = (b.volumenes ?? [])
+      const volumenesValidos: Volumen[] = (b.volumenes ?? [])
         .filter((x) => x.ml > 0 && typeof x.precioBs === 'number' && x.precioBs >= 0)
-        .sort((x, y) => x.ml - y.ml);
+        .sort((x, y) => x.ml - y.ml)
+        .map((x) => {
+          const item: Volumen = { ml: Number(x.ml), precioBs: Number(x.precioBs) };
+          if (tienePromo(item.precioBs, x.precioAnteriorBs)) {
+            item.precioAnteriorBs = Number(x.precioAnteriorBs);
+          }
+          return item;
+        });
+
+      const precioCompleto =
+        b.completo && typeof b.completo.precioBs === 'number' && b.completo.precioBs > 0
+          ? Number(b.completo.precioBs)
+          : null;
 
       const completoValido = b.completo
         ? {
             ml: Number(b.completo.ml) || 100,
-            precioBs:
-              typeof b.completo.precioBs === 'number' && b.completo.precioBs > 0
-                ? b.completo.precioBs
+            precioBs: precioCompleto,
+            precioAnteriorBs:
+              precioCompleto !== null && tienePromo(precioCompleto, b.completo.precioAnteriorBs)
+                ? Number(b.completo.precioAnteriorBs)
                 : null,
           }
-        : { ml: 100, precioBs: null };
+        : { ml: 100, precioBs: null, precioAnteriorBs: null };
 
       await this.svc.guardar({
         ...b,
         id,
+        mostrarDescuento: Boolean(b.mostrarDescuento),
         volumenes: volumenesValidos,
         completo: completoValido,
       });
@@ -819,6 +874,98 @@ export class Admin implements OnDestroy {
   guardandoBanner = signal(false);
   subiendoBannerImg = signal(false);
 
+  // Buscador visual multi-perfume para Novedades (misma experiencia predictiva que SiteHeader)
+  bannerBusqueda = signal('');
+  bannerBuscadorAbierto = signal(false);
+  bannerSoloEnOferta = signal(false);
+
+  private normalizarBusqueda(s: string): string {
+    return (s || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+  }
+
+  bannerIdsSeleccionados = computed(() => {
+    const b = this.bannerBorrador();
+    return b ? idsDeBanner(b) : [];
+  });
+
+  bannerSugerencias = computed(() => {
+    const q = this.normalizarBusqueda(this.bannerBusqueda().trim());
+    const soloOferta = this.bannerSoloEnOferta();
+    let pool = this.svc.todos();
+    if (soloOferta) {
+      pool = pool.filter((p) => perfumeTienePromo(p));
+    }
+    if (q) {
+      const terminos = q.split(/\s+/).filter(Boolean);
+      pool = pool.filter((p) => {
+        const notas = p.notas
+          ? [...(p.notas.salida ?? []), ...(p.notas.corazon ?? []), ...(p.notas.fondo ?? [])]
+          : [];
+        const hay = this.normalizarBusqueda(
+          `${p.nombre} ${p.marca} ${p.genero} ${p.tipo} ${(p.etiquetas || []).join(' ')} ${notas.join(' ')}`
+        );
+        return terminos.every((t) => hay.includes(t));
+      });
+    }
+    return [...pool]
+      .sort((a, b) => {
+        const aAct = a.activo !== false ? 1 : 0;
+        const bAct = b.activo !== false ? 1 : 0;
+        if (aAct !== bAct) return bAct - aAct;
+        const aPromo = perfumeTienePromo(a) ? 1 : 0;
+        const bPromo = perfumeTienePromo(b) ? 1 : 0;
+        if (aPromo !== bPromo) return bPromo - aPromo;
+        return a.nombre.localeCompare(b.nombre, 'es');
+      })
+      .slice(0, 24);
+  });
+
+  esPerfumeEnBanner(id: string): boolean {
+    return this.bannerIdsSeleccionados().includes(id);
+  }
+
+  togglePerfumeEnBanner(id: string) {
+    const b = this.bannerBorrador();
+    if (!b) return;
+    const actuales = idsDeBanner(b);
+    const existe = actuales.includes(id);
+    const siguientes = existe ? actuales.filter((x) => x !== id) : [...actuales, id];
+    this.bannerBorrador.set({
+      ...b,
+      perfumeIds: siguientes,
+      perfumeId: siguientes[0] ?? '',
+    });
+  }
+
+  quitarPerfumeDeBanner(id: string) {
+    const b = this.bannerBorrador();
+    if (!b) return;
+    const siguientes = idsDeBanner(b).filter((x) => x !== id);
+    this.bannerBorrador.set({
+      ...b,
+      perfumeIds: siguientes,
+      perfumeId: siguientes[0] ?? '',
+    });
+  }
+
+  toggleBannerMostrarDescuento(activar: boolean) {
+    this.bannerBorrador.update((b) => (b ? { ...b, mostrarDescuento: activar } : b));
+  }
+
+  getPerfumePorId(id: string): Perfume | undefined {
+    return this.svc.todos().find((x) => x.id === id);
+  }
+
+  getNombreBannerDestino(b: NovedadBanner): string {
+    const ids = idsDeBanner(b);
+    if (!ids.length) return 'Sin perfumes asignados';
+    if (ids.length === 1) return this.getNombrePerfume(ids[0]);
+    return `Colección · ${ids.length} perfumes`;
+  }
+
   nuevoBanner() {
     const total = this.novedadesSvc.todosLosBanners().length;
     const primerPerfume = this.svc.productos()[0]?.id ?? '';
@@ -828,10 +975,15 @@ export class Admin implements OnDestroy {
       subtitulo: '',
       imagen: '',
       perfumeId: primerPerfume,
+      perfumeIds: primerPerfume ? [primerPerfume] : [],
       badge: 'Lanzamiento',
       orden: total + 1,
       activo: true,
+      mostrarDescuento: false,
     };
+    this.bannerBusqueda.set('');
+    this.bannerBuscadorAbierto.set(false);
+    this.bannerSoloEnOferta.set(false);
     this.editandoBanner.set('__nuevo__');
     this.bannerBorrador.set(b);
     if (typeof document !== 'undefined') {
@@ -844,8 +996,16 @@ export class Admin implements OnDestroy {
   }
 
   editarBanner(b: NovedadBanner) {
+    const ids = idsDeBanner(b);
+    const clon = structuredClone(b);
+    clon.perfumeIds = ids;
+    clon.perfumeId = ids[0] ?? '';
+    clon.mostrarDescuento = Boolean(b.mostrarDescuento);
+    this.bannerBusqueda.set('');
+    this.bannerBuscadorAbierto.set(false);
+    this.bannerSoloEnOferta.set(false);
     this.editandoBanner.set(b.id);
-    this.bannerBorrador.set(structuredClone(b));
+    this.bannerBorrador.set(clon);
     if (typeof document !== 'undefined') {
       document.body.style.overflow = 'hidden';
       setTimeout(() => {
@@ -863,8 +1023,17 @@ export class Admin implements OnDestroy {
           ? null
           : this.novedadesSvc.todosLosBanners().find((x) => x.id === b.id);
 
-      const huboCambios = original
-        ? JSON.stringify(original) !== JSON.stringify(b)
+      const origNorm = original
+        ? {
+            ...original,
+            perfumeIds: idsDeBanner(original),
+            perfumeId: idsDeBanner(original)[0] ?? '',
+            mostrarDescuento: Boolean(original.mostrarDescuento),
+          }
+        : null;
+
+      const huboCambios = origNorm
+        ? JSON.stringify(origNorm) !== JSON.stringify(b)
         : (b.titulo.trim() !== '' || b.imagen.trim() !== '');
 
       if (huboCambios) {
@@ -875,6 +1044,9 @@ export class Admin implements OnDestroy {
         if (!descartar) return;
       }
     }
+    this.bannerBusqueda.set('');
+    this.bannerBuscadorAbierto.set(false);
+    this.bannerSoloEnOferta.set(false);
     this.editandoBanner.set(null);
     this.bannerBorrador.set(null);
     if (typeof document !== 'undefined') {
@@ -893,15 +1065,24 @@ export class Admin implements OnDestroy {
       this.aviso.set('Por favor subí una imagen o pegá la URL del póster.');
       return;
     }
-    if (!b.perfumeId) {
-      this.aviso.set('Por favor seleccioná el perfume de destino para el clic.');
+    const ids = idsDeBanner(b);
+    if (!ids.length) {
+      this.aviso.set('Por favor seleccioná al menos un perfume de destino para el póster.');
       return;
     }
 
     this.guardandoBanner.set(true);
     try {
-      await this.novedadesSvc.guardar(b);
+      await this.novedadesSvc.guardar({
+        ...b,
+        perfumeId: ids[0],
+        perfumeIds: ids,
+        mostrarDescuento: Boolean(b.mostrarDescuento),
+      });
       this.aviso.set(`✓ Banner "${b.titulo}" guardado exitosamente.`);
+      this.bannerBusqueda.set('');
+      this.bannerBuscadorAbierto.set(false);
+      this.bannerSoloEnOferta.set(false);
       this.editandoBanner.set(null);
       this.bannerBorrador.set(null);
       if (typeof document !== 'undefined') {

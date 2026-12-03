@@ -59,6 +59,47 @@
 </section>
 
 <main id="catalogo" class="mx-auto max-w-[1400px] px-6 pb-24 pt-10 scroll-mt-24 md:scroll-mt-28">
+  @if (bannerNovedad(); as bn) {
+    <section class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-3xl border border-[#C8A96A]/45 bg-[#191410] p-4 sm:p-6 text-white shadow-[0_20px_45px_-18px_rgba(25,20,16,0.35)]">
+      <div class="flex items-center gap-4 min-w-0">
+        @if (bn.imagen) {
+          <img
+            [src]="bn.imagen"
+            [alt]="bn.titulo"
+            class="h-16 w-14 shrink-0 rounded-2xl border border-[#C8A96A]/40 object-cover"
+          />
+        }
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#C8A96A]/45 bg-[#C8A96A]/15 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.2em] text-[#C8A96A]">
+              <span class="size-1.5 rounded-full bg-[#C8A96A]"></span>
+              {{ bn.badge || 'Selección de Novedad' }}
+            </span>
+            <span class="text-[11px] font-medium text-white/60 tabular-nums">
+              {{ resultados().length }} fragancia{{ resultados().length === 1 ? '' : 's' }}
+            </span>
+          </div>
+          <h2 class="mt-1 font-serif text-xl sm:text-2xl font-normal text-white truncate">
+            {{ bn.titulo }}
+          </h2>
+          @if (bn.subtitulo) {
+            <p class="mt-0.5 text-xs sm:text-sm text-white/70 line-clamp-1">
+              {{ bn.subtitulo }}
+            </p>
+          }
+        </div>
+      </div>
+
+      <button
+        type="button"
+        (click)="quitarNovedad()"
+        class="shrink-0 rounded-full border border-[#C8A96A]/50 bg-[#C8A96A]/15 px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#C8A96A] transition-all duration-200 hover:bg-[#C8A96A] hover:text-[#191410] active:scale-[0.98]"
+      >
+        Ver todo el catálogo
+      </button>
+    </section>
+  }
+
   <!-- ATELIER DE FILTROS & BÚSQUEDA ELEVADO (LUXURY CONTROLS) -->
   <section class="relative z-30 rounded-3xl border border-black/8 bg-white/85 p-5 sm:p-7 shadow-[0_16px_40px_-20px_rgba(25,20,16,0.06)] backdrop-blur-md transition-all duration-300">
     
@@ -430,6 +471,10 @@
               <span class="absolute right-2.5 top-2.5 rounded-full bg-black/75 px-2.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.18em] text-white/90 backdrop-blur-md">
                 Agotado
               </span>
+            } @else if ((bannerNovedad()?.mostrarDescuento || p.mostrarDescuento) && maxDescuentoPerfume(p) > 0) {
+              <span class="absolute right-2.5 top-2.5 rounded-full bg-[#191410] px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#C8A96A] shadow-md tabular-nums">
+                -{{ maxDescuentoPerfume(p) }}%
+              </span>
             }
           </div>
 
@@ -463,10 +508,23 @@
                   <!-- MODO DECANTS: Decant artesanal como protagonista -->
                   <div class="min-w-0">
                     <span class="block text-[8.5px] font-bold uppercase tracking-[0.22em] text-[#8a6d42] truncate">Decant desde</span>
-                    <span class="mt-0.5 block font-serif text-xl sm:text-2xl font-normal tracking-tight text-[#191410] whitespace-nowrap">Bs {{ precioMin(p) }}</span>
+                    @if (volumenMinPrecio(p); as vMin) {
+                      @if (tienePromo(vMin.precioBs, vMin.precioAnteriorBs)) {
+                        <span class="mt-0.5 block text-xs text-neutral-400 line-through tabular-nums">
+                          Bs {{ vMin.precioAnteriorBs }}
+                        </span>
+                      }
+                      <span class="mt-0.5 block font-serif text-xl sm:text-2xl font-normal tracking-tight text-[#191410] whitespace-nowrap tabular-nums">
+                        Bs {{ vMin.precioBs }}
+                      </span>
+                    }
                     @if (p.completo?.precioBs) {
-                      <span class="mt-0.5 block text-[9px] font-semibold text-neutral-600 truncate">
-                        Botella {{ p.completo.ml || 100 }}ml: Bs {{ p.completo.precioBs }}
+                      <span class="mt-0.5 flex flex-wrap items-center gap-1 text-[9px] font-semibold text-neutral-600 tabular-nums">
+                        <span>Botella {{ p.completo.ml || 100 }}ml:</span>
+                        @if (tienePromo(p.completo.precioBs, p.completo.precioAnteriorBs)) {
+                          <span class="line-through text-neutral-400 font-normal">Bs {{ p.completo.precioAnteriorBs }}</span>
+                        }
+                        <span>Bs {{ p.completo.precioBs }}</span>
                       </span>
                     }
                   </div>
@@ -491,10 +549,21 @@
                 } @else if (p.completo?.precioBs) {
                   <div class="min-w-0">
                     <span class="block text-[8.5px] font-bold uppercase tracking-[0.22em] text-[#8a6d42] truncate">Botella Completa</span>
-                    <span class="mt-0.5 block font-serif text-xl sm:text-2xl font-normal tracking-tight text-[#191410] whitespace-nowrap">Bs {{ p.completo.precioBs }}</span>
-                    @if (p.volumenes.length > 0) {
-                      <span class="mt-0.5 block text-[9px] font-semibold text-[#8a6d42] truncate">
-                        Decant desde Bs {{ precioMin(p) }}
+                    @if (tienePromo(p.completo.precioBs, p.completo.precioAnteriorBs)) {
+                      <span class="mt-0.5 block text-xs text-neutral-400 line-through tabular-nums">
+                        Bs {{ p.completo.precioAnteriorBs }}
+                      </span>
+                    }
+                    <span class="mt-0.5 block font-serif text-xl sm:text-2xl font-normal tracking-tight text-[#191410] whitespace-nowrap tabular-nums">
+                      Bs {{ p.completo.precioBs }}
+                    </span>
+                    @if (volumenMinPrecio(p); as vMin) {
+                      <span class="mt-0.5 flex flex-wrap items-center gap-1 text-[9px] font-semibold text-[#8a6d42] tabular-nums">
+                        <span>Decant desde</span>
+                        @if (tienePromo(vMin.precioBs, vMin.precioAnteriorBs)) {
+                          <span class="line-through text-neutral-400 font-normal">Bs {{ vMin.precioAnteriorBs }}</span>
+                        }
+                        <span>Bs {{ vMin.precioBs }}</span>
                       </span>
                     }
                   </div>
@@ -517,7 +586,16 @@
                 } @else if (p.volumenes.length > 0) {
                   <div class="min-w-0">
                     <span class="block text-[8.5px] font-bold uppercase tracking-[0.22em] text-[#8a6d42] truncate">Decant desde</span>
-                    <span class="mt-0.5 block font-serif text-xl sm:text-2xl font-normal tracking-tight text-[#191410] whitespace-nowrap">Bs {{ precioMin(p) }}</span>
+                    @if (volumenMinPrecio(p); as vMin) {
+                      @if (tienePromo(vMin.precioBs, vMin.precioAnteriorBs)) {
+                        <span class="mt-0.5 block text-xs text-neutral-400 line-through tabular-nums">
+                          Bs {{ vMin.precioAnteriorBs }}
+                        </span>
+                      }
+                      <span class="mt-0.5 block font-serif text-xl sm:text-2xl font-normal tracking-tight text-[#191410] whitespace-nowrap tabular-nums">
+                        Bs {{ vMin.precioBs }}
+                      </span>
+                    }
                   </div>
 
                   <div class="flex flex-col items-end gap-1 shrink-0">

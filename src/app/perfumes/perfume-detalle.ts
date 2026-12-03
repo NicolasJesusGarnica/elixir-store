@@ -28,6 +28,9 @@ import {
   mejorVolumen,
   nombreCorto,
   obtenerColorAcorde,
+  volumenMinPrecio,
+  tienePromo,
+  porcentajeDescuento,
 } from '../core/perfume.model';
 import { SeoService, datosProducto } from '../core/seo.service';
 import { SITE } from '../../environments';
@@ -83,6 +86,9 @@ export class PerfumeDetalle implements OnDestroy {
   readonly porMl = porMl;
   readonly nombreCorto = nombreCorto;
   readonly obtenerColorAcorde = obtenerColorAcorde;
+  readonly volumenMinPrecio = volumenMinPrecio;
+  readonly tienePromo = tienePromo;
+  readonly porcentajeDescuento = porcentajeDescuento;
 
   readonly id = toSignal(this.route.paramMap.pipe(map((p) => p.get('id') ?? '')), {
     initialValue: '',

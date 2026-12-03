@@ -1,6 +1,6 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { collection, getDocs, doc, setDoc, updateDoc, deleteDoc } from 'firebase/firestore';
-import { NovedadBanner } from './novedad.model';
+import { NovedadBanner, idsDeBanner } from './novedad.model';
 import { db } from './firebase';
 import { limpiarUndefined } from './firestore-sanitize';
 
@@ -166,7 +166,14 @@ export class NovedadesService {
    */
   async guardar(banner: NovedadBanner): Promise<void> {
     const nuevoOrden = Math.max(1, Math.round(Number(banner.orden) || 1));
-    const bannerActualizado: NovedadBanner = { ...banner, orden: nuevoOrden };
+    const ids = idsDeBanner(banner);
+    const bannerActualizado: NovedadBanner = limpiarUndefined({
+      ...banner,
+      perfumeId: ids[0] ?? banner.perfumeId ?? '',
+      perfumeIds: ids,
+      mostrarDescuento: Boolean(banner.mostrarDescuento),
+      orden: nuevoOrden,
+    });
 
     const lista = [...this.todos()];
     const indiceActual = lista.findIndex((b) => b.id === banner.id);

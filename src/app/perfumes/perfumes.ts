@@ -7,8 +7,22 @@ import { SiteHeader } from '../shared/site-header';
 import { CartDrawer } from '../shared/cart-drawer';
 import { SiteFooter } from '../shared/site-footer';
 import { PerfumesService } from '../core/perfumes.service';
+import { NovedadesService } from '../core/novedades.service';
+import { idsDeBanner } from '../core/novedad.model';
 import { CartService } from '../core/cart.service';
-import { Genero, Tipo, Perfume, precioMin, porMl, mejorVolumen, nombreCorto } from '../core/perfume.model';
+import {
+  Genero,
+  Tipo,
+  Perfume,
+  precioMin,
+  porMl,
+  mejorVolumen,
+  nombreCorto,
+  volumenMinPrecio,
+  tienePromo,
+  porcentajeDescuento,
+  maxDescuentoPerfume,
+} from '../core/perfume.model';
 import { ordenarPorPopularidadVariada } from '../core/popularidad';
 import { SeoService } from '../core/seo.service';
 import { SITE } from '../../environments';
@@ -42,11 +56,16 @@ function normalizar(texto: string): string {
 })
 export class Perfumes {
   readonly svc = inject(PerfumesService);
+  readonly novedadesSvc = inject(NovedadesService);
   readonly cart = inject(CartService);
   readonly precioMin = precioMin;
   readonly porMl = porMl;
   readonly mejorVolumen = mejorVolumen;
   readonly nombreCorto = nombreCorto;
+  readonly volumenMinPrecio = volumenMinPrecio;
+  readonly tienePromo = tienePromo;
+  readonly porcentajeDescuento = porcentajeDescuento;
+  readonly maxDescuentoPerfume = maxDescuentoPerfume;
 
   private route = inject(ActivatedRoute);
   private router = inject(Router);
@@ -74,8 +93,20 @@ export class Perfumes {
   precioDesde = signal<number | null>(null);
   precioHasta = signal<number | null>(null);
   etiqueta = signal<string | null>(null);
+  novedadId = signal<string | null>(null);
   readonly agregadoId = signal<string | null>(null);
   private agregadoTimer: ReturnType<typeof setTimeout> | null = null;
+
+  readonly bannerNovedad = computed(() => {
+    const id = this.novedadId();
+    if (!id) return null;
+    return this.novedadesSvc.todosLosBanners().find((b) => b.id === id) ?? null;
+  });
+
+  readonly bannerPerfumeIds = computed(() => {
+    const b = this.bannerNovedad();
+    return b ? idsDeBanner(b) : [];
+  });
 
   readonly hayFiltrosActivos = computed(() => {
     return (
@@ -85,7 +116,8 @@ export class Perfumes {
       this.genero() !== 'todos' ||
       this.precioDesde() !== null ||
       this.precioHasta() !== null ||
-      Boolean(this.etiqueta())
+      Boolean(this.etiqueta()) ||
+      Boolean(this.novedadId())
     );
   });
 
@@ -160,6 +192,7 @@ export class Perfumes {
     if (this.precioDesde() !== null) next.set('min', String(this.precioDesde()));
     if (this.precioHasta() !== null) next.set('max', String(this.precioHasta()));
     if (this.etiqueta()) next.set('etiqueta', this.etiqueta() as string);
+    if (this.novedadId()) next.set('novedad', this.novedadId() as string);
     if (this.pagina() > 1) next.set('pagina', String(this.pagina()));
 
     const ruta = this.esModoDecants() ? '/decants' : '/perfumes';
@@ -217,6 +250,8 @@ export class Perfumes {
     const terminos = normalizar(this.q().trim()).split(/\s+/).filter(Boolean);
     const min = this.precioDesde();
     const max = this.precioHasta();
+    const idsBanner = this.novedadId() ? this.bannerPerfumeIds() : null;
+    const setBanner = idsBanner ? new Set(idsBanner) : null;
     // Todas las palabras tienen que aparecer: "polo azul" no trae los polo.
     const coincide = terminos.length
       ? (p: Perfume) => {
@@ -226,6 +261,7 @@ export class Perfumes {
       : () => true;
 
     let out: Perfume[] = this.baseProductos().filter((p) => {
+      if (setBanner && !setBanner.has(p.id)) return false;
       if (this.marca() !== 'todas' && normalizar(p.marca) !== normalizar(this.marca())) return false;
       if (this.tipo() !== 'todos' && normalizar(p.tipo) !== normalizar(this.tipo())) return false;
       if (this.genero() !== 'todos' && normalizar(p.genero) !== normalizar(this.genero())) return false;
@@ -256,6 +292,7 @@ export class Perfumes {
     // alguna: es preferible 5 resultados aproximados antes que una pantalla vacía.
     if (out.length === 0 && terminos.length > 1) {
       out = this.baseProductos().filter((p) => {
+        if (setBanner && !setBanner.has(p.id)) return false;
         if (this.marca() !== 'todas' && normalizar(p.marca) !== normalizar(this.marca())) return false;
         if (this.tipo() !== 'todos' && normalizar(p.tipo) !== normalizar(this.tipo())) return false;
         if (this.genero() !== 'todos' && normalizar(p.genero) !== normalizar(this.genero())) return false;
@@ -278,7 +315,12 @@ export class Perfumes {
         out.sort((a, b) => a.nombre.localeCompare(b.nombre));
         break;
       default:
-        out = ordenarPorPopularidadVariada(out);
+        if (idsBanner && idsBanner.length > 0) {
+          const rank = new Map(idsBanner.map((id, idx) => [id, idx]));
+          out.sort((a, b) => (rank.get(a.id) ?? 999) - (rank.get(b.id) ?? 999));
+        } else {
+          out = ordenarPorPopularidadVariada(out);
+        }
     }
     return out;
   });
@@ -318,6 +360,13 @@ export class Perfumes {
     this.precioDesde.set(null);
     this.precioHasta.set(null);
     this.etiqueta.set(null);
+    this.novedadId.set(null);
+    this.pagina.set(1);
+    this.escribirUrl();
+  }
+
+  quitarNovedad() {
+    this.novedadId.set(null);
     this.pagina.set(1);
     this.escribirUrl();
   }
@@ -331,6 +380,7 @@ export class Perfumes {
   private aplicarParams(p: { get(nombre: string): string | null }): void {
     const q = p.get('q') ?? '';
     const etiqueta = p.get('etiqueta') ?? '';
+    const novedad = p.get('novedad') ?? '';
     const orden = p.get('orden') ?? '';
     const min = p.get('min');
     const max = p.get('max');
@@ -342,6 +392,7 @@ export class Perfumes {
 
     if (normalizar(this.q()) !== normalizar(q)) this.q.set(q);
     if (etiqueta !== (this.etiqueta() ?? '')) this.etiqueta.set(etiqueta || null);
+    if (novedad !== (this.novedadId() ?? '')) this.novedadId.set(novedad || null);
     if (tipo !== this.tipo()) this.tipo.set(tipo as Tipo | 'todos');
     if (genero !== this.genero()) this.genero.set(genero as Genero | 'todos');
     if (marca !== this.marca()) this.marca.set(marca);
@@ -484,7 +535,7 @@ export class Perfumes {
 
     let prevFiltros: string | null = null;
     effect(() => {
-      const actual = `${this.q()}|${this.marca()}|${this.tipo()}|${this.genero()}|${this.orden()}|${this.precioDesde()}|${this.precioHasta()}|${this.etiqueta()}`;
+      const actual = `${this.q()}|${this.marca()}|${this.tipo()}|${this.genero()}|${this.orden()}|${this.precioDesde()}|${this.precioHasta()}|${this.etiqueta()}|${this.novedadId()}`;
       if (prevFiltros !== null && prevFiltros !== actual) {
         untracked(() => {
           if (this.pagina() !== 1) {
@@ -508,6 +559,7 @@ export class Perfumes {
       void this.precioDesde();
       void this.precioHasta();
       void this.etiqueta();
+      void this.novedadId();
       void this.pagina();
 
       // ...pero la escritura se aplaza: escribir en la URL en cada tecla
@@ -521,9 +573,19 @@ export class Perfumes {
       const total = this.resultados().length;
       const desde = this.precioMinGlobal();
       const esDecants = this.esModoDecants();
+      const bn = this.bannerNovedad();
       const ruta = esDecants ? '/decants' : '/perfumes';
 
-      if (esDecants) {
+      if (bn) {
+        this.seo.aplicar({
+          titulo: `${bn.titulo} (${total} fragancias) | ${SITE.nombre}`,
+          descripcion:
+            bn.subtitulo ||
+            `Explora la selección especial ${bn.titulo} con ${total} fragancias originales en ${SITE.nombre}.`,
+          imagen: bn.imagen || SITE.imagen,
+          ruta,
+        });
+      } else if (esDecants) {
         this.seo.aplicar({
           titulo: this.q().trim()
             ? `Decants “${this.q().trim()}” — ${total} resultado${total === 1 ? '' : 's'} | ${SITE.nombre}`

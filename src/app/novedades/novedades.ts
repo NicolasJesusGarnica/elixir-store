@@ -4,8 +4,17 @@ import { SiteHeader } from '../shared/site-header';
 import { CartDrawer } from '../shared/cart-drawer';
 import { SiteFooter } from '../shared/site-footer';
 import { NovedadesService } from '../core/novedades.service';
+import { idsDeBanner } from '../core/novedad.model';
 import { PerfumesService } from '../core/perfumes.service';
-import { precioMin, nombreCorto } from '../core/perfume.model';
+import {
+  Perfume,
+  precioMin,
+  nombreCorto,
+  volumenMinPrecio,
+  tienePromo,
+  porcentajeDescuento,
+  maxDescuentoPerfume,
+} from '../core/perfume.model';
 import { SeoService } from '../core/seo.service';
 import { SITE } from '../../environments';
 
@@ -21,6 +30,10 @@ export class Novedades implements OnDestroy {
 
   readonly precioMin = precioMin;
   readonly nombreCorto = nombreCorto;
+  readonly volumenMinPrecio = volumenMinPrecio;
+  readonly tienePromo = tienePromo;
+  readonly porcentajeDescuento = porcentajeDescuento;
+  readonly maxDescuentoPerfume = maxDescuentoPerfume;
 
   readonly banners = this.novedadesSvc.banners;
   readonly activoIdx = signal(this.recuperarIndiceInicial());
@@ -33,11 +46,23 @@ export class Novedades implements OnDestroy {
     return list[idx] ?? list[0];
   });
 
-  /** Perfume vinculado a la novedad activa para extraer notas, precios y decants */
+  /** Todos los perfumes activos vinculados al póster activo (1 o varios) */
+  readonly perfumesDeBannerActivo = computed(() => {
+    const b = this.bannerActivo();
+    if (!b) return [] as Perfume[];
+    const mapa = new Map(this.perfumesSvc.productos().map((p) => [p.id, p]));
+    return idsDeBanner(b)
+      .map((id) => mapa.get(id))
+      .filter((p): p is Perfume => Boolean(p));
+  });
+
+  readonly esColeccionActiva = computed(() => this.perfumesDeBannerActivo().length > 1);
+
+  /** Perfume vinculado a la novedad activa cuando es un póster individual */
   readonly perfumeActivo = computed(() => {
     const b = this.bannerActivo();
     if (!b) return null;
-    return this.getPerfume(b.perfumeId) ?? null;
+    return this.perfumesDeBannerActivo()[0] ?? this.getPerfume(b.perfumeId) ?? null;
   });
 
   readonly bannerPrev = computed(() => {

@@ -4,6 +4,8 @@ export type Tipo = 'Árabe' | 'Diseñador' | 'Nicho';
 export interface Volumen {
   ml: number;
   precioBs: number;
+  /** Precio regular anterior (tachado) cuando el decant está en promoción */
+  precioAnteriorBs?: number | null;
 }
 
 export interface AcordePrincipal {
@@ -39,8 +41,10 @@ export interface Perfume {
   imagenes: string[];
   /** Decants con precio confirmado. */
   volumenes: Volumen[];
-  /** Perfume completo: precio pendiente. */
-  completo: { ml: number; precioBs: number | null };
+  /** Perfume completo: precio actual y opcional precio anterior tachado. */
+  completo: { ml: number; precioBs: number | null; precioAnteriorBs?: number | null };
+  /** Si es true, muestra badge opcional con porcentaje de descuento (ej. -20%). */
+  mostrarDescuento?: boolean;
   activo: boolean;
   nuevo: boolean;
   destacado: boolean;
@@ -100,6 +104,46 @@ export function mejorVolumen(volumenes: Volumen[]): Volumen | null {
 export function mejorPrecioMl(p: Perfume): number {
   const v = mejorVolumen(p.volumenes);
   return v ? porMl(v) : 0;
+}
+
+/** True cuando existe un precio normal anterior estrictamente mayor al precio actual (> 0). */
+export function tienePromo(precioActual?: number | null, precioAnterior?: number | null): boolean {
+  return (
+    typeof precioActual === 'number' &&
+    precioActual > 0 &&
+    typeof precioAnterior === 'number' &&
+    precioAnterior > precioActual
+  );
+}
+
+/** Calcula el porcentaje de descuento redondeado (ej. 20 para -20%). */
+export function porcentajeDescuento(
+  precioActual?: number | null,
+  precioAnterior?: number | null
+): number {
+  if (!tienePromo(precioActual, precioAnterior)) return 0;
+  return Math.max(1, Math.round((((precioAnterior as number) - (precioActual as number)) / (precioAnterior as number)) * 100));
+}
+
+/** Decant con el menor precio actual (o null si no tiene decants). */
+export function volumenMinPrecio(p: Perfume): Volumen | null {
+  if (!p.volumenes?.length) return null;
+  return p.volumenes.reduce((a, b) => (b.precioBs < a.precioBs ? b : a));
+}
+
+/** True si el frasco completo o al menos un decant tiene precio anterior tachado activo. */
+export function perfumeTienePromo(p: Perfume): boolean {
+  if (tienePromo(p.completo?.precioBs, p.completo?.precioAnteriorBs)) return true;
+  return (p.volumenes ?? []).some((v) => tienePromo(v.precioBs, v.precioAnteriorBs));
+}
+
+/** Mayor porcentaje de descuento disponible entre frasco completo y decants. */
+export function maxDescuentoPerfume(p: Perfume): number {
+  const descuentos = [
+    porcentajeDescuento(p.completo?.precioBs, p.completo?.precioAnteriorBs),
+    ...(p.volumenes ?? []).map((v) => porcentajeDescuento(v.precioBs, v.precioAnteriorBs)),
+  ];
+  return descuentos.length ? Math.max(...descuentos) : 0;
 }
 
 export const PALETA_ACORDES: Record<string, string> = {

@@ -2,7 +2,7 @@ import { Component, ElementRef, HostListener, computed, inject, signal } from '@
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { CartService } from '../core/cart.service';
 import { PerfumesService } from '../core/perfumes.service';
-import { Perfume, precioMin } from '../core/perfume.model';
+import { Perfume, precioMin, volumenMinPrecio, tienePromo } from '../core/perfume.model';
 
 function normalizar(texto: string): string {
   return texto
@@ -22,6 +22,8 @@ export class SiteHeader {
   private router = inject(Router);
   private el = inject(ElementRef);
   readonly precioMin = precioMin;
+  readonly volumenMinPrecio = volumenMinPrecio;
+  readonly tienePromo = tienePromo;
 
   menuOpen = signal(false);
   query = signal('');

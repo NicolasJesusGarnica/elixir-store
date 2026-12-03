@@ -333,6 +333,7 @@ export class PerfumesService {
           completo: data.completo,
           volumenes: data.volumenes,
           activo: data.activo,
+          mostrarDescuento: data.mostrarDescuento,
           stock_inventario: data.stock_inventario,
         });
       }
@@ -352,6 +353,7 @@ export class PerfumesService {
         completo: p.completo,
         volumenes: p.volumenes,
         activo: p.activo,
+        mostrarDescuento: p.mostrarDescuento,
         stock_inventario: p.stock_inventario,
       });
       localStorage.setItem(CACHE_KEY, JSON.stringify(obj));
