@@ -456,35 +456,44 @@
               }
             </a>
 
-            <!-- Badges Flotantes de Colección y Línea Vertical Roja de Oferta -->
-            <div class="pointer-events-none absolute left-0 top-2.5 z-20 flex flex-col items-start gap-1.5">
-              @if (promoPrincipal(p, esModoDecants()); as promo) {
-                <div class="inline-flex items-stretch overflow-hidden rounded-r-lg bg-gradient-to-b from-[#DC2626] to-[#991B1B] text-white shadow-[0_8px_18px_-6px_rgba(185,28,28,0.55)]">
-                  <span class="w-1 shrink-0 bg-[#EF4444]"></span>
-                  <div class="flex flex-col items-start px-2 py-1.5 leading-tight tabular-nums">
-                    <span class="text-[7px] font-bold uppercase tracking-[0.18em] text-red-100">
-                      {{ promo.etiqueta }}@if ((bannerNovedad()?.mostrarDescuento || p.mostrarDescuento) && promo.porcentaje > 0) { · -{{ promo.porcentaje }}%}
-                    </span>
-                    <span class="mt-0.5 font-serif text-[10px] font-medium text-white/85 line-through decoration-white decoration-[1.5px]">
-                      Bs {{ promo.anterior }}
-                    </span>
-                    <span class="font-serif text-sm font-bold leading-none text-white">
+            <!-- Cinta diagonal roja de oferta + Badges de colección -->
+            @if (promoPrincipal(p, esModoDecants()); as promo) {
+              <div class="pointer-events-none absolute left-0 top-0 z-20 size-28 overflow-hidden rounded-tl-2xl">
+                <div class="absolute left-[-44px] top-[20px] w-[164px] -rotate-45 bg-gradient-to-r from-[#991B1B] via-[#DC2626] to-[#B91C1C] py-1 text-center text-white shadow-[0_8px_18px_-6px_rgba(153,27,27,0.6)] ring-1 ring-white/20">
+                  <div class="flex flex-col items-center justify-center leading-none tabular-nums">
+                    <div class="flex items-center gap-1">
+                      <span class="font-serif text-[9.5px] font-medium text-white/95 line-through decoration-white decoration-[1.5px]">
+                        Bs {{ promo.anterior }}
+                      </span>
+                      @if ((bannerNovedad()?.mostrarDescuento || p.mostrarDescuento) && promo.porcentaje > 0) {
+                        <span class="font-sans text-[8px] font-bold text-amber-200">-{{ promo.porcentaje }}%</span>
+                      }
+                    </div>
+                    <span class="mt-0.5 font-serif text-[13px] font-bold text-white">
                       Bs {{ promo.actual }}
                     </span>
                   </div>
                 </div>
-              }
-              @if (p.nuevo) {
-                <span class="ml-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#191410] px-2.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.2em] text-[#C8A96A] shadow-md backdrop-blur-md">
-                  <span class="size-1.5 rounded-full bg-[#C8A96A] animate-pulse"></span>
-                  Nuevo
-                </span>
-              } @else if (p.destacado) {
-                <span class="ml-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#C8A96A]/40 bg-white/95 px-2.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.2em] text-[#191410] shadow-xs backdrop-blur-md">
-                  ★ Destacado
-                </span>
-              }
-            </div>
+              </div>
+            }
+            @if (p.nuevo) {
+              <span
+                class="pointer-events-none absolute left-2.5 z-20 inline-flex items-center gap-1.5 rounded-full bg-[#191410] px-2.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.2em] text-[#C8A96A] shadow-md backdrop-blur-md"
+                [class.top-2.5]="!promoPrincipal(p, esModoDecants())"
+                [class.bottom-2.5]="!!promoPrincipal(p, esModoDecants())"
+              >
+                <span class="size-1.5 rounded-full bg-[#C8A96A] animate-pulse"></span>
+                Nuevo
+              </span>
+            } @else if (p.destacado) {
+              <span
+                class="pointer-events-none absolute left-2.5 z-20 inline-flex items-center gap-1.5 rounded-full border border-[#C8A96A]/40 bg-white/95 px-2.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.2em] text-[#191410] shadow-xs backdrop-blur-md"
+                [class.top-2.5]="!promoPrincipal(p, esModoDecants())"
+                [class.bottom-2.5]="!!promoPrincipal(p, esModoDecants())"
+              >
+                ★ Destacado
+              </span>
+            }
             @if (!p.activo) {
               <span class="absolute right-2.5 top-2.5 rounded-full bg-black/75 px-2.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.18em] text-white/90 backdrop-blur-md">
                 Agotado
