@@ -245,20 +245,22 @@
                   }
                 </div>
 
-                <div class="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1.5 tabular-nums">
+                <div class="mt-1.5 flex flex-wrap gap-x-3 gap-y-1.5 tabular-nums"
+                     [class.items-center]="tienePromo(p.completo?.precioBs, p.completo?.precioAnteriorBs)"
+                     [class.items-baseline]="!tienePromo(p.completo?.precioBs, p.completo?.precioAnteriorBs)">
                   <span class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-[#191410] leading-none">
                     Bs {{ p.completo?.precioBs }}
                   </span>
 
                   @if (tienePromo(p.completo?.precioBs, p.completo?.precioAnteriorBs)) {
-                    <span class="inline-flex items-center gap-1.5 rounded-full border border-[#C8A96A]/45 bg-[#fbfaf7] px-3 py-1">
-                      <span class="text-[9px] font-bold uppercase tracking-[0.16em] text-[#8a6d42]">Antes</span>
-                      <span class="font-serif text-sm sm:text-base font-medium text-neutral-600 line-through decoration-[#8a6d42]/80 decoration-[1.5px]">
+                    <span class="inline-flex items-baseline gap-1.5 rounded-full border border-[#C8A96A]/45 bg-[#fbfaf7] px-3 py-1.5 leading-none">
+                      <span class="text-[9px] font-bold uppercase tracking-[0.16em] leading-none text-[#8a6d42]">Antes</span>
+                      <span class="font-serif text-sm sm:text-base font-medium leading-none text-neutral-600 line-through decoration-[#8a6d42]/80 decoration-[1.5px]">
                         Bs {{ p.completo?.precioAnteriorBs }}
                       </span>
                     </span>
                     @if (p.mostrarDescuento) {
-                      <span class="rounded-full bg-[#191410] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#C8A96A]">
+                      <span class="inline-flex items-center rounded-full bg-[#191410] px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider leading-none text-[#C8A96A]">
                         -{{ porcentajeDescuento(p.completo?.precioBs, p.completo?.precioAnteriorBs) }}%
                       </span>
                     }
@@ -291,20 +293,22 @@
                   }
                 </div>
 
-                <div class="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1.5 tabular-nums">
+                <div class="mt-1.5 flex flex-wrap gap-x-3 gap-y-1.5 tabular-nums"
+                     [class.items-center]="tienePromo(v.precioBs, v.precioAnteriorBs)"
+                     [class.items-baseline]="!tienePromo(v.precioBs, v.precioAnteriorBs)">
                   <span class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-[#191410] leading-none">
                     Bs {{ v.precioBs }}
                   </span>
 
                   @if (tienePromo(v.precioBs, v.precioAnteriorBs)) {
-                    <span class="inline-flex items-center gap-1.5 rounded-full border border-[#C8A96A]/45 bg-[#fbfaf7] px-3 py-1">
-                      <span class="text-[9px] font-bold uppercase tracking-[0.16em] text-[#8a6d42]">Antes</span>
-                      <span class="font-serif text-sm sm:text-base font-medium text-neutral-600 line-through decoration-[#8a6d42]/80 decoration-[1.5px]">
+                    <span class="inline-flex items-baseline gap-1.5 rounded-full border border-[#C8A96A]/45 bg-[#fbfaf7] px-3 py-1.5 leading-none">
+                      <span class="text-[9px] font-bold uppercase tracking-[0.16em] leading-none text-[#8a6d42]">Antes</span>
+                      <span class="font-serif text-sm sm:text-base font-medium leading-none text-neutral-600 line-through decoration-[#8a6d42]/80 decoration-[1.5px]">
                         Bs {{ v.precioAnteriorBs }}
                       </span>
                     </span>
                     @if (p.mostrarDescuento) {
-                      <span class="rounded-full bg-[#191410] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#C8A96A]">
+                      <span class="inline-flex items-center rounded-full bg-[#191410] px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider leading-none text-[#C8A96A]">
                         -{{ porcentajeDescuento(v.precioBs, v.precioAnteriorBs) }}%
                       </span>
                     }

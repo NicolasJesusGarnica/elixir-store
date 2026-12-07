@@ -250,19 +250,21 @@
                               <span class="block text-[8.5px] font-bold uppercase tracking-[0.24em] text-[#8a6d42]">
                                 Perfume Original · Frasco {{ p.completo.ml ? p.completo.ml + 'ml' : 'Sellado' }}
                               </span>
-                              <div class="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 tabular-nums">
-                                <span class="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-[#191410]">
+                              <div class="mt-1 flex flex-wrap gap-x-2.5 gap-y-1.5 tabular-nums"
+                                   [class.items-center]="tienePromo(p.completo.precioBs, p.completo.precioAnteriorBs)"
+                                   [class.items-baseline]="!tienePromo(p.completo.precioBs, p.completo.precioAnteriorBs)">
+                                <span class="font-serif text-3xl sm:text-4xl font-medium tracking-tight leading-none text-[#191410]">
                                   Bs {{ p.completo.precioBs }}
                                 </span>
                                 @if (tienePromo(p.completo.precioBs, p.completo.precioAnteriorBs)) {
-                                  <span class="inline-flex items-center gap-1 rounded-full border border-[#C8A96A]/45 bg-[#fbfaf7] px-2.5 py-0.5">
-                                    <span class="text-[8.5px] font-bold uppercase tracking-[0.14em] text-[#8a6d42]">Antes</span>
-                                    <span class="font-serif text-sm font-medium text-neutral-600 line-through decoration-[#8a6d42]/80 decoration-[1.5px]">
+                                  <span class="inline-flex items-baseline gap-1.5 rounded-full border border-[#C8A96A]/45 bg-[#fbfaf7] px-2.5 py-1 leading-none">
+                                    <span class="text-[8.5px] font-bold uppercase tracking-[0.14em] leading-none text-[#8a6d42]">Antes</span>
+                                    <span class="font-serif text-sm font-medium leading-none text-neutral-600 line-through decoration-[#8a6d42]/80 decoration-[1.5px]">
                                       Bs {{ p.completo.precioAnteriorBs }}
                                     </span>
                                   </span>
                                   @if (b.mostrarDescuento || p.mostrarDescuento) {
-                                    <span class="rounded-full bg-[#191410] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[#C8A96A]">
+                                    <span class="inline-flex items-center rounded-full bg-[#191410] px-2 py-1 text-[9.5px] font-bold uppercase tracking-wider leading-none text-[#C8A96A]">
                                       -{{ porcentajeDescuento(p.completo.precioBs, p.completo.precioAnteriorBs) }}%
                                     </span>
                                   }
@@ -276,19 +278,21 @@
                               <span class="block text-[8.5px] font-bold uppercase tracking-[0.24em] text-[#8a6d42]">
                                 Decant desde {{ vMin.ml }}ml
                               </span>
-                              <div class="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 tabular-nums">
-                                <span class="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-[#191410]">
+                              <div class="mt-1 flex flex-wrap gap-x-2.5 gap-y-1.5 tabular-nums"
+                                   [class.items-center]="tienePromo(vMin.precioBs, vMin.precioAnteriorBs)"
+                                   [class.items-baseline]="!tienePromo(vMin.precioBs, vMin.precioAnteriorBs)">
+                                <span class="font-serif text-3xl sm:text-4xl font-medium tracking-tight leading-none text-[#191410]">
                                   Bs {{ vMin.precioBs }}
                                 </span>
                                 @if (tienePromo(vMin.precioBs, vMin.precioAnteriorBs)) {
-                                  <span class="inline-flex items-center gap-1 rounded-full border border-[#C8A96A]/45 bg-[#fbfaf7] px-2.5 py-0.5">
-                                    <span class="text-[8.5px] font-bold uppercase tracking-[0.14em] text-[#8a6d42]">Antes</span>
-                                    <span class="font-serif text-sm font-medium text-neutral-600 line-through decoration-[#8a6d42]/80 decoration-[1.5px]">
+                                  <span class="inline-flex items-baseline gap-1.5 rounded-full border border-[#C8A96A]/45 bg-[#fbfaf7] px-2.5 py-1 leading-none">
+                                    <span class="text-[8.5px] font-bold uppercase tracking-[0.14em] leading-none text-[#8a6d42]">Antes</span>
+                                    <span class="font-serif text-sm font-medium leading-none text-neutral-600 line-through decoration-[#8a6d42]/80 decoration-[1.5px]">
                                       Bs {{ vMin.precioAnteriorBs }}
                                     </span>
                                   </span>
                                   @if (b.mostrarDescuento || p.mostrarDescuento) {
-                                    <span class="rounded-full bg-[#191410] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[#C8A96A]">
+                                    <span class="inline-flex items-center rounded-full bg-[#191410] px-2 py-1 text-[9.5px] font-bold uppercase tracking-wider leading-none text-[#C8A96A]">
                                       -{{ porcentajeDescuento(vMin.precioBs, vMin.precioAnteriorBs) }}%
                                     </span>
                                   }
