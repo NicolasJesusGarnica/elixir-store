@@ -25,6 +25,7 @@ import {
   tieneCompletoActivo,
   tieneDecantsActivos,
   volumenesActivos,
+  promoPrincipal,
 } from '../core/perfume.model';
 import { ordenarPorPopularidadVariada } from '../core/popularidad';
 import { SeoService } from '../core/seo.service';
@@ -72,6 +73,7 @@ export class Perfumes {
   readonly tieneCompletoActivo = tieneCompletoActivo;
   readonly tieneDecantsActivos = tieneDecantsActivos;
   readonly volumenesActivos = volumenesActivos;
+  readonly promoPrincipal = promoPrincipal;
 
   private route = inject(ActivatedRoute);
   private router = inject(Router);

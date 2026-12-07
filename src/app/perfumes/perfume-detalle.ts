@@ -34,6 +34,8 @@ import {
   tieneCompletoActivo,
   tieneDecantsActivos,
   volumenesActivos,
+  promoPrincipal,
+  PromoDestacada,
 } from '../core/perfume.model';
 import { SeoService, datosProducto } from '../core/seo.service';
 import { SITE } from '../../environments';
@@ -95,6 +97,7 @@ export class PerfumeDetalle implements OnDestroy {
   readonly tieneCompletoActivo = tieneCompletoActivo;
   readonly tieneDecantsActivos = tieneDecantsActivos;
   readonly volumenesActivos = volumenesActivos;
+  readonly promoPrincipal = promoPrincipal;
 
   readonly id = toSignal(this.route.paramMap.pipe(map((p) => p.get('id') ?? '')), {
     initialValue: '',
@@ -349,6 +352,34 @@ export class PerfumeDetalle implements OnDestroy {
     if (this.modoCompra() !== 'decant') return null;
     const ml = this.sel();
     return this.vols().find((v) => v.ml === ml) ?? null;
+  });
+
+  /** Promoción visible en la línea vertical roja sobre la imagen (prioriza el formato elegido). */
+  readonly promoImagen = computed<PromoDestacada | null>(() => {
+    const p = this.producto();
+    if (!p) return null;
+    if (
+      this.modoCompra() === 'completo' &&
+      tieneCompletoActivo(p) &&
+      tienePromo(p.completo.precioBs, p.completo.precioAnteriorBs)
+    ) {
+      return {
+        etiqueta: 'Oferta',
+        anterior: p.completo.precioAnteriorBs as number,
+        actual: p.completo.precioBs as number,
+        porcentaje: porcentajeDescuento(p.completo.precioBs, p.completo.precioAnteriorBs),
+      };
+    }
+    const v = this.elegido();
+    if (this.modoCompra() === 'decant' && v && tienePromo(v.precioBs, v.precioAnteriorBs)) {
+      return {
+        etiqueta: `Oferta ${v.ml}ml`,
+        anterior: v.precioAnteriorBs as number,
+        actual: v.precioBs,
+        porcentaje: porcentajeDescuento(v.precioBs, v.precioAnteriorBs),
+      };
+    }
+    return promoPrincipal(p, this.modoCompra() === 'decant');
   });
 
   menos() { this.cantidad.update((n) => Math.max(1, n - 1)); }

@@ -17,6 +17,7 @@ import {
   tieneCompletoActivo,
   tieneDecantsActivos,
   volumenesActivos,
+  promoPrincipal,
 } from '../core/perfume.model';
 import { SeoService } from '../core/seo.service';
 import { SITE } from '../../environments';
@@ -40,6 +41,7 @@ export class Novedades implements OnDestroy {
   readonly tieneCompletoActivo = tieneCompletoActivo;
   readonly tieneDecantsActivos = tieneDecantsActivos;
   readonly volumenesActivos = volumenesActivos;
+  readonly promoPrincipal = promoPrincipal;
 
   readonly banners = this.novedadesSvc.banners;
   readonly activoIdx = signal(this.recuperarIndiceInicial());

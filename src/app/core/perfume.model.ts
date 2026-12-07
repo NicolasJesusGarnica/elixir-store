@@ -173,6 +173,47 @@ export function maxDescuentoPerfume(p: Perfume): number {
   return descuentos.length ? Math.max(...descuentos) : 0;
 }
 
+export interface PromoDestacada {
+  etiqueta: string;
+  anterior: number;
+  actual: number;
+  porcentaje: number;
+}
+
+/**
+ * Devuelve la promoción principal a destacar visualmente sobre la imagen del producto.
+ * En modo decants prioriza el decant en oferta; en catálogo general prioriza la botella.
+ */
+export function promoPrincipal(p: Perfume, preferirDecant = false): PromoDestacada | null {
+  const botellaPromo =
+    tieneCompletoActivo(p) && tienePromo(p.completo?.precioBs, p.completo?.precioAnteriorBs)
+      ? {
+          etiqueta: 'Oferta',
+          anterior: p.completo.precioAnteriorBs as number,
+          actual: p.completo.precioBs as number,
+          porcentaje: porcentajeDescuento(p.completo.precioBs, p.completo.precioAnteriorBs),
+        }
+      : null;
+
+  const volsPromo = volumenesActivos(p)
+    .filter((v) => tienePromo(v.precioBs, v.precioAnteriorBs))
+    .sort((a, b) => a.precioBs - b.precioBs);
+
+  const decantPromo = volsPromo[0]
+    ? {
+        etiqueta: `Oferta ${volsPromo[0].ml}ml`,
+        anterior: volsPromo[0].precioAnteriorBs as number,
+        actual: volsPromo[0].precioBs,
+        porcentaje: porcentajeDescuento(volsPromo[0].precioBs, volsPromo[0].precioAnteriorBs),
+      }
+    : null;
+
+  if (preferirDecant) {
+    return decantPromo ?? botellaPromo;
+  }
+  return botellaPromo ?? decantPromo;
+}
+
 export const PALETA_ACORDES: Record<string, string> = {
   sweet: '#FF384D',
   dulce: '#FF384D',

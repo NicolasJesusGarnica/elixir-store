@@ -11,6 +11,7 @@ import {
   volumenesActivos,
   precioMin,
   precioMax,
+  promoPrincipal,
 } from './perfume.model';
 import { idsDeBanner, bannerEsColeccion } from './novedad.model';
 
@@ -144,5 +145,27 @@ describe('Pausar botella completa o decants sin perder precios', () => {
     expect(precioMax(p)).toBe(115);
     expect(maxDescuentoPerfume(p)).toBe(23);
     expect(p.completo.precioBs).toBe(420);
+  });
+
+  it('elige la promocion destacada segun preferencia de botella o decant con promoPrincipal', () => {
+    const ambos = perfumeBase({
+      completo: { ml: 100, precioBs: 420, precioAnteriorBs: 500 },
+      volumenes: [
+        { ml: 6, precioBs: 55 },
+        { ml: 20, precioBs: 115, precioAnteriorBs: 150 },
+      ],
+    });
+    expect(promoPrincipal(ambos, false)).toEqual({
+      etiqueta: 'Oferta',
+      anterior: 500,
+      actual: 420,
+      porcentaje: 16,
+    });
+    expect(promoPrincipal(ambos, true)).toEqual({
+      etiqueta: 'Oferta 20ml',
+      anterior: 150,
+      actual: 115,
+      porcentaje: 23,
+    });
   });
 });

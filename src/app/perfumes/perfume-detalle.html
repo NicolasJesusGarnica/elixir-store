@@ -75,12 +75,34 @@
                 [style.transform]="zoomActivo() ? 'scale(2.2)' : 'scale(1)'"
               />
 
-              @if (p.nuevo) {
-                <span class="pointer-events-none absolute left-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-full bg-[#191410] px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#C8A96A] shadow-lg backdrop-blur-md">
-                  <span class="size-1.5 rounded-full bg-[#C8A96A] animate-pulse"></span>
-                  Nuevo
-                </span>
-              }
+              <div
+                class="pointer-events-none absolute left-0 top-4 z-20 flex flex-col items-start gap-2 transition-opacity duration-200"
+                [class.opacity-0]="zoomActivo()"
+              >
+                @if (promoImagen(); as promo) {
+                  <div class="inline-flex items-stretch overflow-hidden rounded-r-xl bg-gradient-to-b from-[#DC2626] to-[#991B1B] text-white shadow-[0_12px_28px_-8px_rgba(185,28,28,0.55)] ring-1 ring-white/15">
+                    <span class="w-1.5 shrink-0 bg-[#EF4444]"></span>
+                    <div class="flex flex-col items-start px-3 py-2.5 leading-tight tabular-nums">
+                      <span class="text-[8.5px] font-bold uppercase tracking-[0.2em] text-red-100">
+                        {{ promo.etiqueta }}@if (p.mostrarDescuento && promo.porcentaje > 0) { · -{{ promo.porcentaje }}%}
+                      </span>
+                      <span class="mt-1 font-serif text-xs sm:text-sm font-medium text-white/85 line-through decoration-white/95 decoration-[1.5px]">
+                        Bs {{ promo.anterior }}
+                      </span>
+                      <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-white leading-none">
+                        Bs {{ promo.actual }}
+                      </span>
+                    </div>
+                  </div>
+                }
+
+                @if (p.nuevo) {
+                  <span class="ml-4 inline-flex items-center gap-1.5 rounded-full bg-[#191410] px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#C8A96A] shadow-lg backdrop-blur-md">
+                    <span class="size-1.5 rounded-full bg-[#C8A96A] animate-pulse"></span>
+                    Nuevo
+                  </span>
+                }
+              </div>
 
               <!-- Botón / Badge de Zoom -->
               <button
@@ -657,16 +679,34 @@
                           />
                         </a>
 
-                        @if (r.nuevo) {
-                          <span class="absolute left-2.5 top-2.5 z-20 inline-flex items-center gap-1.5 rounded-full bg-[#191410] px-2.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.2em] text-[#C8A96A] shadow-md backdrop-blur-md">
-                            <span class="size-1 rounded-full bg-[#C8A96A] animate-pulse"></span>
-                            Nuevo
-                          </span>
-                        } @else if (r.destacado) {
-                          <span class="absolute left-2.5 top-2.5 z-20 inline-flex items-center gap-1.5 rounded-full border border-[#C8A96A]/40 bg-white/95 px-2.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.2em] text-[#191410] shadow-xs backdrop-blur-md">
-                            ★ Destacado
-                          </span>
-                        }
+                        <div class="pointer-events-none absolute left-0 top-2.5 z-20 flex flex-col items-start gap-1.5">
+                          @if (promoPrincipal(r); as promoR) {
+                            <div class="inline-flex items-stretch overflow-hidden rounded-r-lg bg-gradient-to-b from-[#DC2626] to-[#991B1B] text-white shadow-[0_8px_18px_-6px_rgba(185,28,28,0.55)]">
+                              <span class="w-1 shrink-0 bg-[#EF4444]"></span>
+                              <div class="flex flex-col items-start px-2 py-1.5 leading-tight tabular-nums">
+                                <span class="text-[7px] font-bold uppercase tracking-[0.18em] text-red-100">
+                                  Oferta@if (r.mostrarDescuento && promoR.porcentaje > 0) { · -{{ promoR.porcentaje }}%}
+                                </span>
+                                <span class="mt-0.5 font-serif text-[10px] font-medium text-white/85 line-through decoration-white decoration-[1.5px]">
+                                  Bs {{ promoR.anterior }}
+                                </span>
+                                <span class="font-serif text-sm font-bold leading-none text-white">
+                                  Bs {{ promoR.actual }}
+                                </span>
+                              </div>
+                            </div>
+                          }
+                          @if (r.nuevo) {
+                            <span class="ml-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#191410] px-2.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.2em] text-[#C8A96A] shadow-md backdrop-blur-md">
+                              <span class="size-1 rounded-full bg-[#C8A96A] animate-pulse"></span>
+                              Nuevo
+                            </span>
+                          } @else if (r.destacado) {
+                            <span class="ml-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#C8A96A]/40 bg-white/95 px-2.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.2em] text-[#191410] shadow-xs backdrop-blur-md">
+                              ★ Destacado
+                            </span>
+                          }
+                        </div>
                       </div>
 
                       <!-- Información Editorial -->
