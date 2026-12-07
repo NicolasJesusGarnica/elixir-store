@@ -76,24 +76,24 @@
               />
 
               @if (promoImagen(); as promo) {
-                <!-- Cinta diagonal roja en la esquina superior izquierda -->
+                <!-- Cinta diagonal premium de OFERTA en esquina superior izquierda -->
                 <div
-                  class="pointer-events-none absolute left-0 top-0 z-20 size-36 sm:size-40 overflow-hidden rounded-tl-3xl transition-opacity duration-200"
+                  class="pointer-events-none absolute left-0 top-0 z-20 size-44 overflow-hidden rounded-tl-3xl transition-opacity duration-200"
                   [class.opacity-0]="zoomActivo()"
                 >
-                  <div class="absolute left-[-54px] top-[28px] sm:left-[-50px] sm:top-[32px] w-[215px] -rotate-45 bg-gradient-to-r from-[#991B1B] via-[#DC2626] to-[#B91C1C] py-1.5 sm:py-2 text-center text-white shadow-[0_10px_24px_-6px_rgba(153,27,27,0.65)] ring-1 ring-white/25">
+                  <div class="absolute left-[-69px] top-[29px] w-[250px] -rotate-45 border-y border-[#E5C98B]/65 bg-gradient-to-r from-[#6B1218] via-[#B91C1C] to-[#7F1D1D] py-2 text-center font-sans text-white shadow-[0_8px_20px_-6px_rgba(25,20,16,0.45)]">
                     <div class="flex flex-col items-center justify-center leading-none tabular-nums">
-                      <div class="flex items-center gap-1">
-                        <span class="font-serif text-[11px] sm:text-xs font-medium text-white/95 line-through decoration-white decoration-[1.5px]">
+                      <span class="text-[8.5px] sm:text-[9px] font-bold uppercase tracking-[0.26em] text-[#F5DFA9]">
+                        Oferta@if (p.mostrarDescuento && promo.porcentaje > 0) { · -{{ promo.porcentaje }}%}
+                      </span>
+                      <div class="mt-1 flex items-baseline justify-center gap-1.5">
+                        <span class="text-[11px] sm:text-xs font-medium text-white/80 line-through decoration-[#F5DFA9]/90 decoration-[1.5px]">
                           Bs {{ promo.anterior }}
                         </span>
-                        @if (p.mostrarDescuento && promo.porcentaje > 0) {
-                          <span class="font-sans text-[9px] font-bold text-amber-200">-{{ promo.porcentaje }}%</span>
-                        }
+                        <span class="text-sm sm:text-base font-bold tracking-tight text-white">
+                          Bs {{ promo.actual }}
+                        </span>
                       </div>
-                      <span class="mt-0.5 font-serif text-base sm:text-lg font-bold tracking-tight text-white">
-                        Bs {{ promo.actual }}
-                      </span>
                     </div>
                   </div>
                 </div>
@@ -687,20 +687,20 @@
                         </a>
 
                         @if (promoPrincipal(r); as promoR) {
-                          <div class="pointer-events-none absolute left-0 top-0 z-20 size-28 overflow-hidden rounded-tl-2xl">
-                            <div class="absolute left-[-44px] top-[20px] w-[164px] -rotate-45 bg-gradient-to-r from-[#991B1B] via-[#DC2626] to-[#B91C1C] py-1 text-center text-white shadow-[0_8px_18px_-6px_rgba(153,27,27,0.6)] ring-1 ring-white/20">
+                          <div class="pointer-events-none absolute left-0 top-0 z-20 size-32 overflow-hidden rounded-tl-2xl">
+                            <div class="absolute left-[-53px] top-[21px] w-[190px] -rotate-45 border-y border-[#E5C98B]/60 bg-gradient-to-r from-[#6B1218] via-[#B91C1C] to-[#7F1D1D] py-1.5 text-center font-sans text-white shadow-[0_6px_16px_-6px_rgba(25,20,16,0.45)]">
                               <div class="flex flex-col items-center justify-center leading-none tabular-nums">
-                                <div class="flex items-center gap-1">
-                                  <span class="font-serif text-[9.5px] font-medium text-white/95 line-through decoration-white decoration-[1.5px]">
+                                <span class="text-[7.5px] font-bold uppercase tracking-[0.24em] text-[#F5DFA9]">
+                                  Oferta@if (r.mostrarDescuento && promoR.porcentaje > 0) { · -{{ promoR.porcentaje }}%}
+                                </span>
+                                <div class="mt-0.5 flex items-baseline justify-center gap-1.5">
+                                  <span class="text-[10px] font-medium text-white/80 line-through decoration-[#F5DFA9]/90 decoration-[1.5px]">
                                     Bs {{ promoR.anterior }}
                                   </span>
-                                  @if (r.mostrarDescuento && promoR.porcentaje > 0) {
-                                    <span class="font-sans text-[8px] font-bold text-amber-200">-{{ promoR.porcentaje }}%</span>
-                                  }
+                                  <span class="text-xs sm:text-[13px] font-bold tracking-tight text-white">
+                                    Bs {{ promoR.actual }}
+                                  </span>
                                 </div>
-                                <span class="mt-0.5 font-serif text-[13px] font-bold text-white">
-                                  Bs {{ promoR.actual }}
-                                </span>
                               </div>
                             </div>
                           </div>

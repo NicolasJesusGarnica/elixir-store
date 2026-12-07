@@ -456,22 +456,22 @@
               }
             </a>
 
-            <!-- Cinta diagonal roja de oferta + Badges de colección -->
+            <!-- Cinta diagonal premium de OFERTA + Badges de colección -->
             @if (promoPrincipal(p, esModoDecants()); as promo) {
-              <div class="pointer-events-none absolute left-0 top-0 z-20 size-28 overflow-hidden rounded-tl-2xl">
-                <div class="absolute left-[-44px] top-[20px] w-[164px] -rotate-45 bg-gradient-to-r from-[#991B1B] via-[#DC2626] to-[#B91C1C] py-1 text-center text-white shadow-[0_8px_18px_-6px_rgba(153,27,27,0.6)] ring-1 ring-white/20">
+              <div class="pointer-events-none absolute left-0 top-0 z-20 size-32 overflow-hidden rounded-tl-2xl">
+                <div class="absolute left-[-53px] top-[21px] w-[190px] -rotate-45 border-y border-[#E5C98B]/60 bg-gradient-to-r from-[#6B1218] via-[#B91C1C] to-[#7F1D1D] py-1.5 text-center font-sans text-white shadow-[0_6px_16px_-6px_rgba(25,20,16,0.45)]">
                   <div class="flex flex-col items-center justify-center leading-none tabular-nums">
-                    <div class="flex items-center gap-1">
-                      <span class="font-serif text-[9.5px] font-medium text-white/95 line-through decoration-white decoration-[1.5px]">
+                    <span class="text-[7.5px] font-bold uppercase tracking-[0.24em] text-[#F5DFA9]">
+                      Oferta@if ((bannerNovedad()?.mostrarDescuento || p.mostrarDescuento) && promo.porcentaje > 0) { · -{{ promo.porcentaje }}%}
+                    </span>
+                    <div class="mt-0.5 flex items-baseline justify-center gap-1.5">
+                      <span class="text-[10px] font-medium text-white/80 line-through decoration-[#F5DFA9]/90 decoration-[1.5px]">
                         Bs {{ promo.anterior }}
                       </span>
-                      @if ((bannerNovedad()?.mostrarDescuento || p.mostrarDescuento) && promo.porcentaje > 0) {
-                        <span class="font-sans text-[8px] font-bold text-amber-200">-{{ promo.porcentaje }}%</span>
-                      }
+                      <span class="text-xs sm:text-[13px] font-bold tracking-tight text-white">
+                        Bs {{ promo.actual }}
+                      </span>
                     </div>
-                    <span class="mt-0.5 font-serif text-[13px] font-bold text-white">
-                      Bs {{ promo.actual }}
-                    </span>
                   </div>
                 </div>
               </div>
