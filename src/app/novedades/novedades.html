@@ -7,8 +7,13 @@
 
     <main class="relative mx-auto max-w-[1400px] px-4 sm:px-6 pt-3 pb-12 sm:pt-4 sm:pb-16">
       
-      <!-- Encabezado Editorial Novedades idéntico a la referencia -->
+      <!-- Encabezado Editorial Novedades con acento Edición Navidad -->
       <header class="relative text-center pt-2 pb-3 sm:pb-4">
+        <p class="mb-1 inline-flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-[0.28em] text-[#991B1B]">
+          <svg class="size-2.5 text-[#C8A96A]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/></svg>
+          <span>Edición Navidad</span>
+          <svg class="size-2.5 text-[#C8A96A]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/></svg>
+        </p>
         <div class="inline-flex items-center justify-center gap-3 sm:gap-6">
           <span class="h-px w-10 sm:w-20 bg-gradient-to-r from-transparent via-[#C8A96A] to-[#8a6d42]/70" aria-hidden="true"></span>
           <h1 class="font-serif text-base sm:text-2xl font-light tracking-[0.32em] text-[#8a6d42] uppercase">
@@ -17,7 +22,7 @@
           <span class="h-px w-10 sm:w-20 bg-gradient-to-l from-transparent via-[#C8A96A] to-[#8a6d42]/70" aria-hidden="true"></span>
         </div>
         <p class="mt-1 text-xs text-neutral-500 max-w-md mx-auto font-sans font-light tracking-wide px-4">
-          Lanzamientos exclusivos en frascos originales y decants artesanales de autor.
+          Lanzamientos exclusivos y selecciones navideñas en frascos originales y decants artesanales.
         </p>
       </header>
 
@@ -76,8 +81,9 @@
                           <div class="pointer-events-none absolute left-0 top-0 z-20 size-44 overflow-hidden rounded-tl-[2.2rem] sm:rounded-tl-[2.6rem]">
                             <div class="absolute left-[-69px] top-[29px] w-[250px] -rotate-45 border-y border-[#E5C98B]/65 bg-gradient-to-r from-[#6B1218] via-[#B91C1C] to-[#7F1D1D] py-2 text-center font-sans text-white shadow-[0_8px_20px_-6px_rgba(25,20,16,0.45)]">
                               <div class="flex flex-col items-center justify-center leading-none tabular-nums">
-                                <span class="text-[8.5px] font-bold uppercase tracking-[0.26em] text-[#F5DFA9]">
-                                  Oferta@if ((b.mostrarDescuento || pa.mostrarDescuento) && promoHero.porcentaje > 0) { · -{{ promoHero.porcentaje }}%}
+                                <span class="inline-flex items-center gap-1 text-[8px] font-bold uppercase tracking-[0.22em] text-[#F5DFA9]">
+                                  <svg class="size-2 shrink-0 text-[#F5DFA9]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/></svg>
+                                  <span>Oferta Navidad@if ((b.mostrarDescuento || pa.mostrarDescuento) && promoHero.porcentaje > 0) { · -{{ promoHero.porcentaje }}%}</span>
                                 </span>
                                 <div class="mt-1 flex items-baseline justify-center gap-1.5">
                                   <span class="text-[11px] font-medium text-white/80 line-through decoration-[#F5DFA9]/90 decoration-[1.5px]">
@@ -440,8 +446,9 @@
                   <div class="pointer-events-none absolute left-0 top-0 z-20 size-32 overflow-hidden rounded-tl-2xl">
                     <div class="absolute left-[-53px] top-[21px] w-[190px] -rotate-45 border-y border-[#E5C98B]/60 bg-gradient-to-r from-[#6B1218] via-[#B91C1C] to-[#7F1D1D] py-1.5 text-center font-sans text-white shadow-[0_6px_16px_-6px_rgba(25,20,16,0.45)]">
                       <div class="flex flex-col items-center justify-center leading-none tabular-nums">
-                        <span class="text-[7.5px] font-bold uppercase tracking-[0.24em] text-[#F5DFA9]">
-                          Oferta@if (p.mostrarDescuento && promoCard.porcentaje > 0) { · -{{ promoCard.porcentaje }}%}
+                        <span class="inline-flex items-center gap-1 text-[7px] font-bold uppercase tracking-[0.2em] text-[#F5DFA9]">
+                          <svg class="size-2 shrink-0 text-[#F5DFA9]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/></svg>
+                          <span>Oferta@if (p.mostrarDescuento && promoCard.porcentaje > 0) { · -{{ promoCard.porcentaje }}%}</span>
                         </span>
                         <div class="mt-0.5 flex items-baseline justify-center gap-1.5">
                           <span class="text-[10px] font-medium text-white/80 line-through decoration-[#F5DFA9]/90 decoration-[1.5px]">

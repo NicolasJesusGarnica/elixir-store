@@ -83,8 +83,9 @@
                 >
                   <div class="absolute left-[-69px] top-[29px] w-[250px] -rotate-45 border-y border-[#E5C98B]/65 bg-gradient-to-r from-[#6B1218] via-[#B91C1C] to-[#7F1D1D] py-2 text-center font-sans text-white shadow-[0_8px_20px_-6px_rgba(25,20,16,0.45)]">
                     <div class="flex flex-col items-center justify-center leading-none tabular-nums">
-                      <span class="text-[8.5px] sm:text-[9px] font-bold uppercase tracking-[0.26em] text-[#F5DFA9]">
-                        Oferta@if (p.mostrarDescuento && promo.porcentaje > 0) { · -{{ promo.porcentaje }}%}
+                      <span class="inline-flex items-center gap-1 text-[8px] sm:text-[8.5px] font-bold uppercase tracking-[0.22em] text-[#F5DFA9]">
+                        <svg class="size-2 shrink-0 text-[#F5DFA9]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/></svg>
+                        <span>Oferta Navidad@if (p.mostrarDescuento && promo.porcentaje > 0) { · -{{ promo.porcentaje }}%}</span>
                       </span>
                       <div class="mt-1 flex items-baseline justify-center gap-1.5">
                         <span class="text-[11px] sm:text-xs font-medium text-white/80 line-through decoration-[#F5DFA9]/90 decoration-[1.5px]">
@@ -690,8 +691,9 @@
                           <div class="pointer-events-none absolute left-0 top-0 z-20 size-32 overflow-hidden rounded-tl-2xl">
                             <div class="absolute left-[-53px] top-[21px] w-[190px] -rotate-45 border-y border-[#E5C98B]/60 bg-gradient-to-r from-[#6B1218] via-[#B91C1C] to-[#7F1D1D] py-1.5 text-center font-sans text-white shadow-[0_6px_16px_-6px_rgba(25,20,16,0.45)]">
                               <div class="flex flex-col items-center justify-center leading-none tabular-nums">
-                                <span class="text-[7.5px] font-bold uppercase tracking-[0.24em] text-[#F5DFA9]">
-                                  Oferta@if (r.mostrarDescuento && promoR.porcentaje > 0) { · -{{ promoR.porcentaje }}%}
+                                <span class="inline-flex items-center gap-1 text-[7px] font-bold uppercase tracking-[0.2em] text-[#F5DFA9]">
+                                  <svg class="size-2 shrink-0 text-[#F5DFA9]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/></svg>
+                                  <span>Oferta@if (r.mostrarDescuento && promoR.porcentaje > 0) { · -{{ promoR.porcentaje }}%}</span>
                                 </span>
                                 <div class="mt-0.5 flex items-baseline justify-center gap-1.5">
                                   <span class="text-[10px] font-medium text-white/80 line-through decoration-[#F5DFA9]/90 decoration-[1.5px]">
