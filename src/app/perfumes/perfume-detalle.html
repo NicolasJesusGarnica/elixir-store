@@ -62,7 +62,7 @@
               (click)="abrirLightbox()"
               class="group relative aspect-[4/5] w-full max-w-[500px] rounded-3xl border border-black/8 bg-white shadow-[0_20px_50px_-25px_rgba(25,20,16,0.08)] select-none transition-all duration-300 cursor-zoom-in"
             >
-              @if (promoImagen()) {
+              @if (esNavidad && promoImagen()) {
                 <!-- Gorrito de Navidad grande sobresaliendo por fuera de la esquina superior izquierda -->
                 <svg
                   class="pointer-events-none absolute -left-7 -top-3.5 z-30 h-[68px] w-[104px] -rotate-45 drop-shadow-[0_6px_12px_rgba(25,20,16,0.28)] transition-opacity duration-200"
@@ -726,7 +726,7 @@
                     <article class="group relative flex flex-col rounded-3xl border border-black/8 bg-white/85 p-3 sm:p-3.5 shadow-xs transition-all duration-300 hover:border-[#C8A96A]/60 hover:bg-white hover:shadow-[0_20px_45px_-18px_rgba(200,169,106,0.22)] backdrop-blur-xs">
                       <!-- Wrapper relativo externo para permitir que el gorrito sobresalga suavemente -->
                       <div class="relative">
-                        @if (promoPrincipal(r)) {
+                        @if (esNavidad && promoPrincipal(r)) {
                           <svg
                             class="pointer-events-none absolute -left-5 -top-3 z-30 h-[44px] w-[66px] -rotate-45 drop-shadow-[0_4px_8px_rgba(25,20,16,0.25)]"
                             viewBox="0 0 80 54"

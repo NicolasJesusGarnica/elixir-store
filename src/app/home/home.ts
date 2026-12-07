@@ -4,6 +4,7 @@ import { SiteHeader } from '../shared/site-header';
 import { CartDrawer } from '../shared/cart-drawer';
 import { PerfumesService } from '../core/perfumes.service';
 import { SeoService, datosNegocio } from '../core/seo.service';
+import { esTemporadaNavidad } from '../core/temporada';
 import { SITE } from '../../environments';
 
 @Component({
@@ -14,6 +15,7 @@ import { SITE } from '../../environments';
 export class Home {
   private svc = inject(PerfumesService);
   private seo = inject(SeoService);
+  readonly esNavidad = esTemporadaNavidad();
 
   /** Cifras que salen del catalogo real, no de una promesa. */
   readonly totalFragancias = computed(() => this.svc.productos().length);

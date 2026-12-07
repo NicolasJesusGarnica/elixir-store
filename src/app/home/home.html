@@ -1,4 +1,9 @@
-<div class="relative min-h-[100svh] sm:h-[100dvh] sm:overflow-hidden bg-[#fbfaf7] sm:bg-[url('/assets/fondo_inicio.webp')] sm:bg-cover sm:bg-[position:65%_center] md:bg-center sm:bg-no-repeat overflow-x-hidden">
+<div class="relative min-h-[100svh] sm:h-[100dvh] sm:overflow-hidden bg-[#fbfaf7] overflow-x-hidden">
+  <!-- Fondo de portada de escritorio (cambia automáticamente a edición navideña hasta Reyes) -->
+  <div
+    class="pointer-events-none absolute inset-0 hidden sm:block bg-cover bg-[position:65%_center] md:bg-center bg-no-repeat"
+    [style.backgroundImage]="'url(' + (esNavidad ? '/assets/fondo_inicio_navidad.webp' : '/assets/fondo_inicio.webp') + ')'"
+  ></div>
   <!-- Sutil velo ambiental solo en tablet horizontal estrecho -->
   <div class="pointer-events-none absolute inset-0 hidden sm:block md:hidden bg-black/5"></div>
 
@@ -9,7 +14,7 @@
     <div class="relative w-full overflow-hidden bg-[#191410] sm:hidden">
       <div class="relative h-[185px] xs:h-[205px] w-full">
         <img
-          src="/assets/fondo_inicio_mobile.webp"
+          [src]="esNavidad ? '/assets/fondo_inicio_mobile_navidad.webp' : '/assets/fondo_inicio_mobile.webp'"
           alt="Colección de perfumes originales Elixir sobre piedra travertino y terciopelo"
           width="1060"
           height="720"

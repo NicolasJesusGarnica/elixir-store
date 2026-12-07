@@ -29,6 +29,7 @@ import {
 } from '../core/perfume.model';
 import { ordenarPorPopularidadVariada } from '../core/popularidad';
 import { SeoService } from '../core/seo.service';
+import { esTemporadaNavidad } from '../core/temporada';
 import { SITE } from '../../environments';
 
 type Orden = 'destacados' | 'menor' | 'mayor' | 'az';
@@ -59,6 +60,7 @@ function normalizar(texto: string): string {
   templateUrl: './perfumes.html',
 })
 export class Perfumes {
+  readonly esNavidad = esTemporadaNavidad();
   readonly svc = inject(PerfumesService);
   readonly novedadesSvc = inject(NovedadesService);
   readonly cart = inject(CartService);

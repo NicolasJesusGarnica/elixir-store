@@ -437,7 +437,7 @@
           
           <!-- Wrapper relativo externo para permitir que el gorrito navideño sobresalga suavemente -->
           <div class="relative">
-            @if (promoPrincipal(p, esModoDecants())) {
+            @if (esNavidad && promoPrincipal(p, esModoDecants())) {
               <svg
                 class="pointer-events-none absolute -left-5 -top-3 z-30 h-[44px] w-[66px] -rotate-45 drop-shadow-[0_4px_8px_rgba(25,20,16,0.25)]"
                 viewBox="0 0 80 54"

@@ -3,6 +3,8 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { CartService } from '../core/cart.service';
 import { PerfumesService } from '../core/perfumes.service';
 import { Perfume, precioMin, volumenMinPrecio, tienePromo, tieneCompletoActivo, tieneDecantsActivos } from '../core/perfume.model';
+import { esTemporadaNavidad } from '../core/temporada';
+import { GorroNavidad } from './gorro-navidad';
 
 function normalizar(texto: string): string {
   return texto
@@ -13,7 +15,7 @@ function normalizar(texto: string): string {
 
 @Component({
   selector: 'app-site-header',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, GorroNavidad],
   templateUrl: './site-header.html',
 })
 export class SiteHeader {
@@ -26,6 +28,7 @@ export class SiteHeader {
   readonly tienePromo = tienePromo;
   readonly tieneCompletoActivo = tieneCompletoActivo;
   readonly tieneDecantsActivos = tieneDecantsActivos;
+  readonly esNavidad = esTemporadaNavidad();
 
   menuOpen = signal(false);
   query = signal('');

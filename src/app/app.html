@@ -1,6 +1,11 @@
 <router-outlet />
 <app-cookie-banner />
 @if (!esAdmin()) {
+  @if (esNavidad) {
+    @defer (on idle) {
+      <app-nieve-navidad />
+    }
+  }
   @defer (on idle) {
     <app-sommelier-bot />
   }

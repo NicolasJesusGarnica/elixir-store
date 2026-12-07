@@ -38,6 +38,7 @@ import {
   PromoDestacada,
 } from '../core/perfume.model';
 import { SeoService, datosProducto } from '../core/seo.service';
+import { esTemporadaNavidad } from '../core/temporada';
 import { SITE } from '../../environments';
 
 /**
@@ -98,6 +99,7 @@ export class PerfumeDetalle implements OnDestroy {
   readonly tieneDecantsActivos = tieneDecantsActivos;
   readonly volumenesActivos = volumenesActivos;
   readonly promoPrincipal = promoPrincipal;
+  readonly esNavidad = esTemporadaNavidad();
 
   readonly id = toSignal(this.route.paramMap.pipe(map((p) => p.get('id') ?? '')), {
     initialValue: '',

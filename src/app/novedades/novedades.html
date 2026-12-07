@@ -56,7 +56,7 @@
                   <div class="lg:col-span-5 flex justify-center">
                     <div class="group relative w-full max-w-[340px] sm:max-w-[360px] aspect-[389/473] rounded-[2.2rem] sm:rounded-[2.6rem] border border-[#C8A96A]/40 bg-gradient-to-b from-[#241c16] via-[#191410] to-[#100c09] shadow-[0_22px_45px_-10px_rgba(25,20,16,0.35)] transition-all duration-500 hover:border-[#C8A96A]/80 hover:shadow-[0_25px_60px_-10px_rgba(200,169,106,0.3)]">
                       @if (!esColeccionActiva() && perfumeActivo(); as pa) {
-                        @if (promoPrincipal(pa)) {
+                        @if (esNavidad && promoPrincipal(pa)) {
                           <svg
                             class="pointer-events-none absolute -left-7 -top-3.5 z-30 h-[68px] w-[104px] -rotate-45 drop-shadow-[0_6px_12px_rgba(25,20,16,0.32)]"
                             viewBox="0 0 80 54"
@@ -441,7 +441,7 @@
               
               <!-- Podio de Imagen -->
               <div class="relative">
-                @if (promoPrincipal(p)) {
+                @if (esNavidad && promoPrincipal(p)) {
                   <svg
                     class="pointer-events-none absolute -left-5 -top-3 z-30 h-[44px] w-[66px] -rotate-45 drop-shadow-[0_4px_8px_rgba(25,20,16,0.25)]"
                     viewBox="0 0 80 54"

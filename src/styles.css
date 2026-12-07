@@ -135,7 +135,35 @@ html {
   animation: elixir-cart-glow 0.6s ease-out both;
 }
 
+/* Nieve sutil de temporada navideña (solo transform + opacity en GPU) */
+@keyframes elixir-copo-caida {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  12% {
+    opacity: var(--elixir-op, 0.35);
+  }
+  88% {
+    opacity: var(--elixir-op, 0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--elixir-dx, 14px), 108vh, 0) rotate(140deg);
+  }
+}
+
+.elixir-copo {
+  position: absolute;
+  top: -20px;
+  will-change: transform, opacity;
+  animation: elixir-copo-caida linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .elixir-nieve {
+    display: none;
+  }
   html {
     scroll-behavior: auto;
   }

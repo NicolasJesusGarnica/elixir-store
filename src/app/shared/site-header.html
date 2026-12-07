@@ -3,8 +3,11 @@
     <button (click)="menuOpen.set(!menuOpen())" aria-label="Menú" class="grid size-11 shrink-0 place-items-center rounded-full text-[#C8A96A] transition hover:bg-white/5 active:scale-95 md:hidden">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
-    <a routerLink="/" aria-label="Elixir, inicio" class="flex shrink-0 items-center transition active:scale-[0.98]">
+    <a routerLink="/" aria-label="Elixir, inicio" class="relative flex shrink-0 items-center transition active:scale-[0.98]">
       <img src="/assets/logo-white.webp" alt="Elixir" width="68" height="44" class="h-8 w-auto object-contain sm:h-9 md:h-11" />
+      @if (esNavidad) {
+        <app-gorro-navidad svgClass="pointer-events-none absolute -top-2.5 left-1/2 -translate-x-[35%] h-4 sm:h-4.5 md:h-5 w-auto rotate-[14deg] drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]" />
+      }
     </a>
     <a
       routerLink="/"

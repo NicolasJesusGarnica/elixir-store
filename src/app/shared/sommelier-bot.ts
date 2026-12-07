@@ -3,10 +3,12 @@ import { Router, RouterLink } from '@angular/router';
 import { SommelierService } from '../core/sommelier.service';
 import { CartService } from '../core/cart.service';
 import { Perfume, precioMin } from '../core/perfume.model';
+import { esTemporadaNavidad } from '../core/temporada';
+import { GorroNavidad } from './gorro-navidad';
 
 @Component({
   selector: 'app-sommelier-bot',
-  imports: [RouterLink],
+  imports: [RouterLink, GorroNavidad],
   templateUrl: './sommelier-bot.html',
 })
 export class SommelierBot {
@@ -18,6 +20,7 @@ export class SommelierBot {
 
   readonly inputTexto = signal('');
   readonly precioMin = precioMin;
+  readonly esNavidad = esTemporadaNavidad();
   readonly agregadoId = signal<string | null>(null);
 
   /** Ocultar en la ruta /admin para no interferir con las herramientas de gestión */

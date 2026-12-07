@@ -20,6 +20,7 @@ import {
   promoPrincipal,
 } from '../core/perfume.model';
 import { SeoService } from '../core/seo.service';
+import { esTemporadaNavidad } from '../core/temporada';
 import { SITE } from '../../environments';
 
 @Component({
@@ -42,6 +43,7 @@ export class Novedades implements OnDestroy {
   readonly tieneDecantsActivos = tieneDecantsActivos;
   readonly volumenesActivos = volumenesActivos;
   readonly promoPrincipal = promoPrincipal;
+  readonly esNavidad = esTemporadaNavidad();
 
   readonly banners = this.novedadesSvc.banners;
   readonly activoIdx = signal(this.recuperarIndiceInicial());

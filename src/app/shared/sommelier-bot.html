@@ -7,7 +7,12 @@
       aria-label="Abrir Elixir Chat IA"
       class="fixed bottom-4 right-3.5 sm:bottom-6 sm:right-8 z-40 flex items-center gap-1.5 sm:gap-2.5 rounded-full border border-[#C8A96A]/60 bg-[#16120E] px-3 py-2.5 sm:px-4 sm:py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#C8A96A] shadow-[0_12px_35px_-5px_rgba(0,0,0,0.85)] backdrop-blur-md transition-all duration-300 hover:border-[#C8A96A] hover:bg-[#201913] hover:scale-105 active:scale-95 group"
     >
-      <img src="/assets/atelier-monogram.webp" alt="Elixir" class="size-4 object-contain brightness-95 transition-transform duration-300 group-hover:scale-110" />
+      <span class="relative inline-flex shrink-0">
+        <img src="/assets/atelier-monogram.webp" alt="Elixir" class="size-4 object-contain brightness-95 transition-transform duration-300 group-hover:scale-110" />
+        @if (esNavidad) {
+          <app-gorro-navidad svgClass="pointer-events-none absolute -top-2.5 -left-1.5 h-3.5 w-auto -rotate-12 drop-shadow-[0_2px_3px_rgba(0,0,0,0.65)]" />
+        }
+      </span>
       <span class="sm:hidden">Elixir IA</span>
       <span class="hidden sm:inline">Elixir Chat IA</span>
       <span class="relative flex size-2 items-center justify-center">
