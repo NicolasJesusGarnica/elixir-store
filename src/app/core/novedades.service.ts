@@ -71,21 +71,36 @@ export function normalizarOrdenes(lista: NovedadBanner[]): { normalizados: Noved
   return { normalizados, huboCambios };
 }
 
-function cargarBannersIniciales(): NovedadBanner[] {
-  if (typeof window !== 'undefined') {
+export function resolverBannersDeCache(raw: string | null): NovedadBanner[] {
+  if (raw !== null) {
     try {
-      const guardado = localStorage.getItem(CLAVE_CACHE_BANNERS);
-      if (guardado) {
-        const parsed = JSON.parse(guardado);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          return normalizarOrdenes(parsed).normalizados;
-        }
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        // Respeta incluso un arreglo vacío `[]`: si el admin eliminó todos los banners,
+        // no deben reaparecer los `BANNERS_INICIALES`.
+        return normalizarOrdenes(parsed).normalizados;
       }
     } catch {
       /* fallback */
     }
   }
   return normalizarOrdenes(BANNERS_INICIALES).normalizados;
+}
+
+function cargarBannersIniciales(): NovedadBanner[] {
+  if (typeof window === 'undefined') {
+    return normalizarOrdenes(BANNERS_INICIALES).normalizados;
+  }
+  try {
+    return resolverBannersDeCache(localStorage.getItem(CLAVE_CACHE_BANNERS));
+  } catch {
+    return normalizarOrdenes(BANNERS_INICIALES).normalizados;
+  }
+}
+
+export function combinarBannersFirestore(docs: NovedadBanner[]): NovedadBanner[] {
+  // Firestore es la fuente de verdad: si está vacía, retorna [] para no revivir banners borrados.
+  return normalizarOrdenes(docs).normalizados;
 }
 
 function guardarEnCache(banners: NovedadBanner[]): void {
@@ -122,14 +137,22 @@ export class NovedadesService {
     if (typeof window === 'undefined') return;
     try {
       const snap = await getDocs(collection(db(), COLECCION));
-      if (!snap.empty) {
-        const datos = snap.docs.map((d) => ({ id: d.id, ...d.data() }) as NovedadBanner);
-        const { normalizados } = normalizarOrdenes(datos);
-        this.todos.set(normalizados);
-        guardarEnCache(normalizados);
-      }
+      const datos = snap.docs.map((d) => ({ id: d.id, ...d.data() }) as NovedadBanner);
+      const normalizados = combinarBannersFirestore(datos);
+      this.todos.set(normalizados);
+      guardarEnCache(normalizados);
     } catch (e) {
       console.warn('[Elixir] Novedades en vivo no disponibles:', (e as { code?: string })?.code);
+    }
+  }
+
+  private async actualizarOrdenSeguro(id: string, orden: number): Promise<void> {
+    try {
+      await updateDoc(doc(db(), COLECCION, id), { orden });
+    } catch (e) {
+      const code = (e as { code?: string })?.code;
+      // Si un banner de respaldo local no existe en Firestore, no debe romper el flujo.
+      if (code !== 'not-found') throw e;
     }
   }
 
@@ -139,6 +162,7 @@ export class NovedadesService {
    */
   async sincronizarOrdenesSiHayDuplicados(): Promise<boolean> {
     if (typeof window === 'undefined') return false;
+    await this.refrescar();
     const { normalizados, huboCambios } = normalizarOrdenes(this.todos());
     if (!huboCambios) return false;
 
@@ -148,7 +172,7 @@ export class NovedadesService {
           const antes = this.todos().find((x) => x.id === b.id);
           return antes && antes.orden !== b.orden;
         })
-        .map((b) => updateDoc(doc(db(), COLECCION, b.id), { orden: b.orden }));
+        .map((b) => this.actualizarOrdenSeguro(b.id, b.orden));
 
       await Promise.all(promesas);
       this.todos.set(normalizados);
@@ -229,9 +253,7 @@ export class NovedadesService {
     // Persistir los otros banners cuyo orden fue modificado por el intercambio
     for (const [otroId, ordenOtro] of bannersModificados.entries()) {
       const ordenFinal = normalizados.find((b) => b.id === otroId)?.orden ?? ordenOtro;
-      promesas.push(
-        updateDoc(doc(db(), COLECCION, otroId), { orden: ordenFinal })
-      );
+      promesas.push(this.actualizarOrdenSeguro(otroId, ordenFinal));
     }
 
     await Promise.all(promesas);
@@ -265,7 +287,7 @@ export class NovedadesService {
 
     const promesas = normalizados
       .filter((b) => b.id === actual.id || b.id === adyacente.id)
-      .map((b) => updateDoc(doc(db(), COLECCION, b.id), { orden: b.orden }));
+      .map((b) => this.actualizarOrdenSeguro(b.id, b.orden));
 
     await Promise.all(promesas);
 
@@ -285,18 +307,19 @@ export class NovedadesService {
     const restantes = this.todos().filter((b) => b.id !== id);
     const { normalizados, huboCambios } = normalizarOrdenes(restantes);
 
+    // Reflejamos la eliminación en memoria y caché inmediatamente tras borrar en Firestore.
+    this.todos.set(normalizados);
+    guardarEnCache(normalizados);
+
     if (huboCambios) {
       const promesas = normalizados
         .filter((b) => {
           const antes = restantes.find((r) => r.id === b.id);
           return antes && antes.orden !== b.orden;
         })
-        .map((b) => updateDoc(doc(db(), COLECCION, b.id), { orden: b.orden }));
+        .map((b) => this.actualizarOrdenSeguro(b.id, b.orden));
       await Promise.all(promesas);
     }
-
-    this.todos.set(normalizados);
-    guardarEnCache(normalizados);
   }
 
   private upsertLocal(b: NovedadBanner) {
