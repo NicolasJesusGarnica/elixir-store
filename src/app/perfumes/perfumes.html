@@ -456,10 +456,21 @@
               }
             </a>
 
-            <!-- Cinta diagonal premium de OFERTA + Badges de colección -->
+            <!-- Cinta diagonal navideña de OFERTA con gorrito + Badges de colección -->
             @if (promoPrincipal(p, esModoDecants()); as promo) {
-              <div class="pointer-events-none absolute left-0 top-0 z-20 size-32 overflow-hidden rounded-tl-2xl">
-                <div class="absolute left-[-53px] top-[21px] w-[190px] -rotate-45 border-y border-[#E5C98B]/60 bg-gradient-to-r from-[#6B1218] via-[#B91C1C] to-[#7F1D1D] py-1.5 text-center font-sans text-white shadow-[0_6px_16px_-6px_rgba(25,20,16,0.45)]">
+              <div class="pointer-events-none absolute left-0 top-0 z-20 size-36 overflow-hidden rounded-tl-2xl">
+                <div class="absolute left-[-49px] top-[26px] w-[190px] -rotate-45 border-y border-[#E5C98B]/60 bg-gradient-to-r from-[#6B1218] via-[#B91C1C] to-[#7F1D1D] py-1.5 text-center font-sans text-white shadow-[0_6px_16px_-6px_rgba(25,20,16,0.45)]">
+                  <svg
+                    class="pointer-events-none absolute -top-[15px] left-1/2 -translate-x-1/2 h-[18px] w-7 drop-shadow-[0_1px_3px_rgba(25,20,16,0.2)]"
+                    viewBox="0 0 44 28"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path d="M10 21 C12 9, 20 3, 29 5 C33 6, 36 10, 38 14 C34 11, 29 12, 29 16 C29 18, 30 20, 31 21 Z" fill="#B91C1C" stroke="#7F1D1D" stroke-width="1" stroke-linejoin="round"/>
+                    <path d="M13 20 C15 11, 21 6, 28 6.5 C24 9, 22 14, 23 20 Z" fill="#DC2626" opacity="0.65"/>
+                    <rect x="7" y="19.5" width="26" height="6.5" rx="3.25" fill="#FAF6EE" stroke="#C8A96A" stroke-width="1"/>
+                    <circle cx="38.5" cy="14.5" r="3.6" fill="#FAF6EE" stroke="#C8A96A" stroke-width="1"/>
+                  </svg>
                   <div class="flex flex-col items-center justify-center leading-none tabular-nums">
                     <span class="text-[7.5px] font-bold uppercase tracking-[0.24em] text-[#F5DFA9]">
                       Oferta@if ((bannerNovedad()?.mostrarDescuento || p.mostrarDescuento) && promo.porcentaje > 0) { · -{{ promo.porcentaje }}%}
