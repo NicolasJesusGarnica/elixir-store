@@ -435,81 +435,86 @@
       @for (p of visibles(); track p.id; let i = $index) {
         <li [id]="'perfume-' + p.id" class="group relative flex flex-col rounded-3xl border border-black/8 bg-white/85 p-3 sm:p-3.5 transition-all duration-300 hover:border-[#C8A96A]/60 hover:bg-white hover:shadow-[0_20px_40px_-16px_rgba(200,169,106,0.2)] backdrop-blur-xs scroll-mt-28">
           
-          <!-- Contenedor Podio de Imagen Proporcionado -->
-          <div class="relative h-[230px] sm:h-[255px] lg:h-[270px] w-full overflow-hidden rounded-2xl bg-white border border-black/5 p-2 sm:p-2.5 flex items-center justify-center transition-all duration-300 group-hover:border-[#C8A96A]/40 group-hover:shadow-xs">
-            <a [routerLink]="['/perfumes', p.id]" (click)="guardarPosicion(p.id)" class="relative block size-full" [attr.aria-label]="p.nombre">
-              @if (p.imagenes[0]) {
-                <img
-                  [src]="p.imagenes[0]"
-                  [alt]="p.nombre"
-                  width="400"
-                  height="500"
-                  [attr.loading]="i < 3 ? 'eager' : 'lazy'"
-                  [attr.fetchpriority]="i < 3 ? 'high' : null"
-                  decoding="async"
-                  class="size-full object-contain drop-shadow-[0_8px_16px_rgba(25,20,16,0.08)] transition-transform duration-500 ease-out group-hover:scale-[1.04] group-hover:-translate-y-1"
-                />
-              } @else {
-                <div class="grid size-full place-items-center text-neutral-300">
-                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
-                </div>
-              }
-            </a>
+          <!-- Wrapper relativo externo para permitir que el gorrito navideño sobresalga suavemente -->
+          <div class="relative">
+            @if (promoPrincipal(p, esModoDecants())) {
+              <svg
+                class="pointer-events-none absolute -left-5 -top-3 z-30 h-[44px] w-[66px] -rotate-45 drop-shadow-[0_4px_8px_rgba(25,20,16,0.25)]"
+                viewBox="0 0 80 54"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path d="M17 39 C19 19, 32 7, 48 8 C58 9, 64 16, 67 25 C61 19, 55 19, 53 25 C52 29, 54 34, 57 39 Z" fill="#B91C1C" stroke="#7F1D1D" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M22 36 C24 21, 34 12, 46 11 C39 16, 36 25, 37 36 Z" fill="#EF4444" opacity="0.45"/>
+                <path d="M14 40 C13 36, 17 33, 21 35 C24 32, 29 32, 32 35 C36 32, 41 32, 44 35 C48 32, 53 33, 56 35 C60 34, 62 38, 60 42 C58 46, 53 46, 49 45 C44 47, 39 46, 36 45 C31 47, 26 46, 23 45 C18 46, 14 44, 14 40 Z" fill="#FDFBF7" stroke="#C8A96A" stroke-width="1.3" stroke-linejoin="round"/>
+                <path d="M67 21 C70 20, 73 22, 73 25 C75 27, 74 31, 71 32 C69 35, 65 34, 63 31 C61 29, 61 25, 64 23 C65 21, 66 21, 67 21 Z" fill="#FDFBF7" stroke="#C8A96A" stroke-width="1.3" stroke-linejoin="round"/>
+              </svg>
+            }
+            <!-- Contenedor Podio de Imagen Proporcionado -->
+            <div class="relative h-[230px] sm:h-[255px] lg:h-[270px] w-full overflow-hidden rounded-2xl bg-white border border-black/5 p-2 sm:p-2.5 flex items-center justify-center transition-all duration-300 group-hover:border-[#C8A96A]/40 group-hover:shadow-xs">
+              <a [routerLink]="['/perfumes', p.id]" (click)="guardarPosicion(p.id)" class="relative block size-full" [attr.aria-label]="p.nombre">
+                @if (p.imagenes[0]) {
+                  <img
+                    [src]="p.imagenes[0]"
+                    [alt]="p.nombre"
+                    width="400"
+                    height="500"
+                    [attr.loading]="i < 3 ? 'eager' : 'lazy'"
+                    [attr.fetchpriority]="i < 3 ? 'high' : null"
+                    decoding="async"
+                    class="size-full object-contain drop-shadow-[0_8px_16px_rgba(25,20,16,0.08)] transition-transform duration-500 ease-out group-hover:scale-[1.04] group-hover:-translate-y-1"
+                  />
+                } @else {
+                  <div class="grid size-full place-items-center text-neutral-300">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
+                  </div>
+                }
+              </a>
 
-            <!-- Cinta diagonal navideña de OFERTA con gorrito ilustrado + Badges de colección -->
-            @if (promoPrincipal(p, esModoDecants()); as promo) {
-              <div class="pointer-events-none absolute left-0 top-0 z-20 size-40 overflow-hidden rounded-tl-2xl">
-                <div class="absolute left-[-51px] top-[33px] w-[210px] -rotate-45 border-y border-[#E5C98B]/65 bg-gradient-to-r from-[#6B1218] via-[#B91C1C] to-[#7F1D1D] py-1.5 text-center font-sans text-white shadow-[0_6px_16px_-6px_rgba(25,20,16,0.45)]">
-                  <svg
-                    class="pointer-events-none absolute -top-[24px] left-1/2 -translate-x-1/2 h-[30px] w-[46px] drop-shadow-[0_2px_4px_rgba(25,20,16,0.25)]"
-                    viewBox="0 0 80 54"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path d="M17 39 C19 19, 32 7, 48 8 C58 9, 64 16, 67 25 C61 19, 55 19, 53 25 C52 29, 54 34, 57 39 Z" fill="#B91C1C" stroke="#7F1D1D" stroke-width="1.5" stroke-linejoin="round"/>
-                    <path d="M22 36 C24 21, 34 12, 46 11 C39 16, 36 25, 37 36 Z" fill="#EF4444" opacity="0.45"/>
-                    <path d="M14 40 C13 36, 17 33, 21 35 C24 32, 29 32, 32 35 C36 32, 41 32, 44 35 C48 32, 53 33, 56 35 C60 34, 62 38, 60 42 C58 46, 53 46, 49 45 C44 47, 39 46, 36 45 C31 47, 26 46, 23 45 C18 46, 14 44, 14 40 Z" fill="#FDFBF7" stroke="#C8A96A" stroke-width="1.4" stroke-linejoin="round"/>
-                    <path d="M67 21 C70 20, 73 22, 73 25 C75 27, 74 31, 71 32 C69 35, 65 34, 63 31 C61 29, 61 25, 64 23 C65 21, 66 21, 67 21 Z" fill="#FDFBF7" stroke="#C8A96A" stroke-width="1.4" stroke-linejoin="round"/>
-                  </svg>
-                  <div class="flex flex-col items-center justify-center leading-none tabular-nums">
-                    <span class="text-[7.5px] font-bold uppercase tracking-[0.24em] text-[#F5DFA9]">
-                      Oferta@if ((bannerNovedad()?.mostrarDescuento || p.mostrarDescuento) && promo.porcentaje > 0) { · -{{ promo.porcentaje }}%}
-                    </span>
-                    <div class="mt-0.5 flex items-baseline justify-center gap-1.5">
-                      <span class="text-[10px] font-medium text-white/80 line-through decoration-[#F5DFA9]/90 decoration-[1.5px]">
-                        Bs {{ promo.anterior }}
+              <!-- Cinta diagonal de OFERTA + Badges de colección -->
+              @if (promoPrincipal(p, esModoDecants()); as promo) {
+                <div class="pointer-events-none absolute left-0 top-0 z-20 size-36 overflow-hidden rounded-tl-2xl">
+                  <div class="absolute left-[-55px] top-[24px] w-[190px] -rotate-45 border-y border-[#E5C98B]/65 bg-gradient-to-r from-[#6B1218] via-[#B91C1C] to-[#7F1D1D] py-1.5 text-center font-sans text-white shadow-[0_6px_16px_-6px_rgba(25,20,16,0.45)]">
+                    <div class="flex flex-col items-center justify-center leading-none tabular-nums">
+                      <span class="text-[7.5px] font-bold uppercase tracking-[0.24em] text-[#F5DFA9]">
+                        Oferta@if ((bannerNovedad()?.mostrarDescuento || p.mostrarDescuento) && promo.porcentaje > 0) { · -{{ promo.porcentaje }}%}
                       </span>
-                      <span class="text-xs sm:text-[13px] font-bold tracking-tight text-white">
-                        Bs {{ promo.actual }}
-                      </span>
+                      <div class="mt-0.5 flex items-baseline justify-center gap-1.5">
+                        <span class="text-[10px] font-medium text-white/80 line-through decoration-[#F5DFA9]/90 decoration-[1.5px]">
+                          Bs {{ promo.anterior }}
+                        </span>
+                        <span class="text-xs sm:text-[13px] font-bold tracking-tight text-white">
+                          Bs {{ promo.actual }}
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            }
-            @if (p.nuevo) {
-              <span
-                class="pointer-events-none absolute left-2.5 z-20 inline-flex items-center gap-1.5 rounded-full bg-[#191410] px-2.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.2em] text-[#C8A96A] shadow-md backdrop-blur-md"
-                [class.top-2.5]="!promoPrincipal(p, esModoDecants())"
-                [class.bottom-2.5]="!!promoPrincipal(p, esModoDecants())"
-              >
-                <span class="size-1.5 rounded-full bg-[#C8A96A] animate-pulse"></span>
-                Nuevo
-              </span>
-            } @else if (p.destacado) {
-              <span
-                class="pointer-events-none absolute left-2.5 z-20 inline-flex items-center gap-1.5 rounded-full border border-[#C8A96A]/40 bg-white/95 px-2.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.2em] text-[#191410] shadow-xs backdrop-blur-md"
-                [class.top-2.5]="!promoPrincipal(p, esModoDecants())"
-                [class.bottom-2.5]="!!promoPrincipal(p, esModoDecants())"
-              >
-                ★ Destacado
-              </span>
-            }
-            @if (!p.activo) {
-              <span class="absolute right-2.5 top-2.5 rounded-full bg-black/75 px-2.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.18em] text-white/90 backdrop-blur-md">
-                Agotado
-              </span>
-            }
+              }
+              @if (p.nuevo) {
+                <span
+                  class="pointer-events-none absolute left-2.5 z-20 inline-flex items-center gap-1.5 rounded-full bg-[#191410] px-2.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.2em] text-[#C8A96A] shadow-md backdrop-blur-md"
+                  [class.top-2.5]="!promoPrincipal(p, esModoDecants())"
+                  [class.bottom-2.5]="!!promoPrincipal(p, esModoDecants())"
+                >
+                  <span class="size-1.5 rounded-full bg-[#C8A96A] animate-pulse"></span>
+                  Nuevo
+                </span>
+              } @else if (p.destacado) {
+                <span
+                  class="pointer-events-none absolute left-2.5 z-20 inline-flex items-center gap-1.5 rounded-full border border-[#C8A96A]/40 bg-white/95 px-2.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.2em] text-[#191410] shadow-xs backdrop-blur-md"
+                  [class.top-2.5]="!promoPrincipal(p, esModoDecants())"
+                  [class.bottom-2.5]="!!promoPrincipal(p, esModoDecants())"
+                >
+                  ★ Destacado
+                </span>
+              }
+              @if (!p.activo) {
+                <span class="absolute right-2.5 top-2.5 rounded-full bg-black/75 px-2.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.18em] text-white/90 backdrop-blur-md">
+                  Agotado
+                </span>
+              }
+            </div>
           </div>
 
           <!-- Cuerpo de Información Editorial -->
