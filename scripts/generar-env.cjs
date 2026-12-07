@@ -40,8 +40,8 @@ export const SITE = {
   lema: 'El Lujo Tiene Aroma',
   descripcion:
     'Perfumería de autor en Bolivia. Decants de 6, 10 y 20 ml del perfume original y frasco completo. Envíos a todo el país y pago contra entrega.',
-  imagen: 'https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/brand/elixir-og-e.jpg',
-  thumbnail: 'https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/brand/elixir-thumb-e.jpg',
+  imagen: 'https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/brand/elixir-og-e-light.jpg',
+  thumbnail: 'https://pub-0ebf947f5aae4640acf31cf3822fa62a.r2.dev/brand/elixir-thumb-e-light.jpg',
   whatsapp: '59164380547',
   instagram: 'https://www.instagram.com/elixir_bolivia/',
   tiktok: 'https://www.tiktok.com/@elixir_bolivia',
